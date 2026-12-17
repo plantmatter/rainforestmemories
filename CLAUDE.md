@@ -68,7 +68,7 @@
 - 그림: 도마뱀 `gecko-ink.png` (받은 로고에서 잘라 진하게 한 흰색 + 투명 가림판) · 테두리 `frame-*.png` · 종이 결 `paper.jpg` · `card-paper.jpg` (tools/make_textures.py)
   **로고 그림을 잘라 장식으로 쓰지 않음** (사장님 지시 2026-12-17)
 - 사진 판 = 사장님 사진 `home-photo.jpg` (2026-12-17 · 이끼 낀 콘크리트 벽과 잎 · 2000×1333 · 위치 정보 없음 확인) — 바꿀 때는 EXIF(GPS) 지우고 `?v=` 올리기 · 모바일은 `object-position: 64%` 로 벽 모서리 쪽을 보여 줌
-- 숫자 줄(탐사 · 식물 수)과 카드(최근 탐사)는 DB 에서 읽음 · 손글씨 줄 'notes from the forest floor' · 도장 'KOREA' 등 글귀는 임시 — 사장님이 바꾸라 하면 index.html 에서
+- 숫자 줄(탐사 · 식물 수)과 카드(최근 탐사)는 DB 에서 읽음 · 도장 = 둘레 'BOTANICAL FIELD NOTES · EST. 2026' + 가운데 'KOREA' (사장님 지시 2026-12-18) · 손글씨 줄 'notes from the forest floor' 등 남은 글귀는 임시 — 사장님이 바꾸라 하면 index.html 에서
 
 ## 예시 데이터 (2026-12-18 · 화면 확인용)
 
