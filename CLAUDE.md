@@ -1,9 +1,12 @@
 # RAINFOREST MEMORIES — 작업 메모 (Claude Code 가 자동으로 읽음)
 
-사장님 개인 탐사 아카이브 · 도메인 rainforestmemories.com (2026-12 구매 · 아직 연결 전)
+사장님 개인 탐사 아카이브 · **https://rainforestmemories.com** (2026-12-17 구매 · 2026-12-18 연결 · 호스팅케이알 도메인)
 만든 이 = **Gecko in the Library · Vivarium Atelier** (사장님 로고) · plantmatter.kr 과는 다른 사이트
 
-- 저장소 plantmatter/rainforestmemories (**비공개** — GitHub Pages 로 띄우려면 공개로 바꾸거나 유료 요금제 · plantmatter-web 은 공개)
+- 저장소 plantmatter/rainforestmemories (**공개** · 2026-12-18 사장님 허락) — GitHub Pages: 브랜치 `claude/practical-hawking-htqdik` `/ (root)` · 도메인 파일 `CNAME` · Enforce HTTPS 켬
+  DNS (호스팅케이알 › 네임서버/DNS › DNS 레코드 관리): A @ 185.199.108~111.153 4줄 · CNAME www → plantmatter.github.io
+  GitHub Pages 화면에서 도메인을 Remove/다시 Save 하면 GitHub 가 CNAME 을 지웠다 다시 만드는 커밋을 올림 → 푸시가 거부되면 fetch 후 merge
+  Pages 화면의 빨간 'DNS check unsuccessful' 은 예전 확인 결과가 남은 것일 수 있음 — 사이트가 열리면 Remove 누르지 말 것 (누르면 인증서부터 다시 해서 잠깐 404)
 - Supabase 프로젝트 **Rainforest Memories** (`xalkwawbdusqrdrrqjsm` · 서울 · 무료) — plantmatter(`qssrtzvipwvxcfszxomo`)와 따로 씀
 - 빌드 없는 정적 사이트: 모든 페이지 공통 `assets/js/rm.js` (언어 · 머리/바닥 · DB 읽기 · 학명 · 지역 지도 · 날짜)
   첫 화면 · 탐사 목록 · 식물 목록 = `lists.js` · 탐사 화면 `/expedition/?id=` = `expedition.js` · 식물 화면 `/plant/?id=` = `plant.js` · 소개 = `about.js`
