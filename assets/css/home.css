@@ -69,7 +69,7 @@ p, h1 { margin: 0; }
 
 /* 꽃바구니 자리 = 도마뱀 로고 */
 .gecko {
-  left: calc(541 * var(--u)); top: calc(206 * var(--u)); width: calc(118 * var(--u)); aspect-ratio: 320 / 412;
+  left: calc(548 * var(--u)); top: calc(222 * var(--u)); width: calc(104 * var(--u)); aspect-ratio: 320 / 412;
   background: var(--ink-deep);
   -webkit-mask: url(/assets/img/gecko-ink.png?v=1) center / contain no-repeat; mask: url(/assets/img/gecko-ink.png?v=1) center / contain no-repeat;
 }
@@ -156,7 +156,7 @@ p, h1 { margin: 0; }
   .paper .art { height: calc(846 * var(--u)); }
   .frame { --fx: 10; --fy: 24; --fw: 580; --fs: 400; }
   .kicker { top: calc(264 * var(--u)); font-size: calc(14 * var(--u)); letter-spacing: .24em; }
-  .gecko { left: calc(244 * var(--u)); top: calc(106 * var(--u)); width: calc(112 * var(--u)); }
+  .gecko { left: calc(251 * var(--u)); top: calc(122 * var(--u)); width: calc(98 * var(--u)); }
   .title { top: calc(296 * var(--u)); font-size: calc(84 * var(--u)); line-height: .98; white-space: normal; }
   .title span { display: block; }
   .stamp { left: calc(436 * var(--u)); top: calc(332 * var(--u)); width: calc(104 * var(--u)); }
