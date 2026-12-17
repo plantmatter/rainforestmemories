@@ -25,7 +25,6 @@ p, h1 { margin: 0; }
 /* 글꼴 묶음 (SVG 안 글씨에도 씀) */
 .t-sans { font-family: var(--sans); font-weight: 500; fill: currentColor; }
 .t-serif { font-family: var(--serif); font-stretch: 62%; font-weight: 400; font-variation-settings: 'opsz' 48; fill: currentColor; }
-.t-mono { font-family: var(--serif); font-stretch: 50%; font-weight: 400; font-variation-settings: 'opsz' 72; fill: currentColor; }
 
 /* ---------- 위 · 아래 띠 ---------- */
 .band { background: var(--band); color: var(--cream); }
@@ -140,7 +139,6 @@ p, h1 { margin: 0; }
 
 .clip { position: absolute; left: calc(-7 * var(--cu)); top: calc(30 * var(--cu)); width: calc(140 * var(--cu)); filter: drop-shadow(calc(.8 * var(--cu)) calc(1.8 * var(--cu)) calc(1 * var(--cu)) rgba(0, 0, 0, .32)); }
 
-.mono--w { left: calc(1140 * var(--u)); top: calc(722 * var(--u)); width: calc(40 * var(--u)); color: #f2eee4; filter: drop-shadow(0 0 calc(2 * var(--u)) rgba(0, 0, 0, .25)); }
 
 /* ---------- 모바일 (600 기준으로 다시 배치) ---------- */
 @media (max-width: 819px) {
@@ -168,7 +166,6 @@ p, h1 { margin: 0; }
   .photo__img { object-position: 64% 50%; }   /* 벽 모서리와 잎이 보이게 */
   .card { left: calc(40 * var(--u)); top: calc(96 * var(--u)); }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
-  .mono--w { left: calc(530 * var(--u)); top: calc(774 * var(--u)); width: calc(44 * var(--u)); }
 }
 
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
