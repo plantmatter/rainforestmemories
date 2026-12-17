@@ -70,6 +70,8 @@ def placeholder(w, h, out):
 if __name__ == '__main__':
     import sys
     if 'photo' not in sys.argv[1:]:
-        paper(1800, 1350, (238, 234, 222), 'assets/img/paper.jpg')
-        paper(1000, 720, (236, 229, 216), 'assets/img/card-paper.jpg', mottle=4.2, grain=2.8, nfib=1100, nspeck=300, warm=(1.0, .97, .88))
-    placeholder(1800, 1200, 'assets/img/photo-placeholder.jpg')
+        # 검은 티끌(점)은 넣지 않음 — 사장님 지시 2026-12-18 '점 같은 거로 이상한 효과 노노'
+        paper(1800, 1350, (238, 234, 222), 'assets/img/paper.jpg', nspeck=0)
+        paper(1000, 720, (236, 229, 216), 'assets/img/card-paper.jpg', mottle=4.2, grain=2.8, nfib=1100, nspeck=0, warm=(1.0, .97, .88))
+    if 'photo' in sys.argv[1:]:   # 임시 사진 (지금은 사장님 사진을 씀)
+        placeholder(1800, 1200, 'assets/img/photo-placeholder.jpg')

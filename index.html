@@ -14,21 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Sacramento&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=1">
+<link rel="stylesheet" href="/assets/css/home.css?v=2">
 </head>
 <body class="home" data-page="home">
 
-<!-- 인쇄 잉크 느낌: 글씨 · 그림 가장자리가 살짝 번지고(displace) 군데군데 옅게 닳음(wear) -->
 <svg class="defs" aria-hidden="true" focusable="false">
-  <filter id="ink" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale=".8" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11" result="w"/>
-    <feColorMatrix in="w" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 9.1" result="wear"/>
-    <feComposite in="d" in2="wear" operator="in"/>
-  </filter>
-  <!-- 카드 지도 = 옛 판화 지도처럼 가는 가로 줄 -->
-  <pattern id="stip" patternUnits="userSpaceOnUse" width="8" height="2.5"><rect width="8" height="1.55" fill="#2a3824"/></pattern>
   <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#7d7a73"/><stop offset=".45" stop-color="#4b4944"/><stop offset="1" stop-color="#2c2b28"/>
   </linearGradient>
