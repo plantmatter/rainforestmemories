@@ -40,6 +40,16 @@ p, h1 { margin: 0; }
 .band a, .band button { color: inherit; text-decoration: none; opacity: .72; transition: opacity .2s; }
 .band a:hover, .band button:hover, .band button[aria-pressed='true'] { opacity: 1; }
 .band__nav { display: flex; gap: calc(38 * var(--u)); }
+/* 위 띠 = 올리브색 찢긴 종이 띠 (사장님 지시 2026-12-18 · 시안 · tools/make_band_paper.py)
+   띠 높이는 그대로, 아래 찢긴 면(그림 폭의 2.28%)만 크림색 종이 위로 걸침 · 비율 그대로(cover · 아래 기준 · 양 끝은 화면 밖)
+   모바일은 그림이 높이에 맞춰지므로 찢긴 면 깊이 = 3.5vw (띠 16.67vw 기준) · 띠 뒤 종이색은 혹시 생길 틈이 진녹색으로 비치지 않게 */
+.band--top { position: relative; z-index: 2; background: #ebe6d9; color: var(--ink-deep); }
+.band--top::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -2.3vw; z-index: -1; pointer-events: none;
+  background: url(/assets/img/band-olive.webp?v=2) center bottom / cover no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(20, 26, 16, .28));
+}
+.band--top a { opacity: .86; }
 /* 언어 설정 = 아래 띠 오른쪽 'READ IN …' 버튼 → 오른쪽에서 열리는 창 (plantmatter.kr 처럼 · 사장님 지시 2026-12-18 · 위 띠의 KO · EN · JA 는 없앰) */
 .band__lang { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; border: 0; background: none; cursor: pointer;
   font: 300 10px/1 var(--pm-font); letter-spacing: .185em; text-transform: inherit; color: inherit; }
@@ -188,6 +198,7 @@ p, h1 { margin: 0; }
   :root { --u: min(calc(100vw / 600), 1.2px); }
   .band__in { padding: 0 20px; font-size: 10.5px; letter-spacing: .2em; }
   .band__nav { gap: 18px; }
+  .band--top::before { bottom: -3.5vw; }
   .drawer__panel { width: calc(100% - 16px); padding: 0 24px 0 calc(24px + max(9vw - 1px, 5.3vh)); } /* 왼쪽에 찢긴 면이 보이게 조금 덜 덮음 */
   .drawer__head { height: 72px; }
   .band--bot .band__in { flex-direction: column; justify-content: center; gap: 8px; height: 76px; }
