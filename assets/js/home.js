@@ -6,14 +6,31 @@
   const R = window.RM;
   const $ = (s) => document.querySelector(s);
 
-  /* ---------- 언어 (아래 띠 오른쪽 'Read in Korean · Read in Japanese' — 지금 언어가 아닌 두 언어) ----------
-     누르면 rm.js 가 언어를 바꾸고 기기에 기억 (rm-lang) · 글씨는 메뉴처럼 세 언어 모두 영어 */
-  const LANG_NAME = { ko: 'Korean', en: 'English', ja: 'Japanese' };
-  const drawLang = () => {
-    const box = $('[data-lang-links]'); if (!box) return;
-    box.innerHTML = ['ko', 'en', 'ja'].filter((l) => l !== R.lang)
-      .map((l) => `<button type="button" data-lang="${l}">Read in ${LANG_NAME[l]}</button>`).join('<i aria-hidden="true">·</i>');
+  /* ---------- 언어 설정 (plantmatter.kr 처럼) ----------
+     아래 띠 오른쪽 = 지금 언어 'READ IN …' → 누르면 오른쪽에서 창이 열림 → 고르고 [적용하기]
+     바꾼 언어는 rm.js 가 기기에 기억 (rm-lang) · 버튼 글씨는 메뉴처럼 세 언어 모두 영어 */
+  const LT = {
+    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기' },
+    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close' },
+    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる' },
   };
+  const drawer = $('#lang-drawer'); const opener = $('[data-lang-open]'); const sel = $('#lang-select');
+  const drawLang = () => {
+    const L = LT[R.lang] || LT.en;
+    $('[data-lang-label]').textContent = L.btn;
+    drawer.querySelectorAll('[data-l]').forEach((el) => { el.textContent = L[el.dataset.l]; });
+    drawer.querySelector('.drawer__close').setAttribute('aria-label', L.close);
+  };
+  const setDrawer = (open) => {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    opener.setAttribute('aria-expanded', String(open));
+    if (open) { sel.value = R.lang; setTimeout(() => sel.focus(), 250); } else opener.focus();
+  };
+  opener.addEventListener('click', () => setDrawer(true));
+  drawer.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
+  $('#lang-form').addEventListener('submit', (e) => { e.preventDefault(); R.setLang(sel.value); setDrawer(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
   drawLang();
   R.onLang(drawLang);
 

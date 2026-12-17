@@ -212,20 +212,24 @@
     }
   };
   const listeners = [];
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-lang]');
-    if (!b || b.dataset.lang === lang) return;
-    lang = b.dataset.lang;
+  /* 언어 바꾸기 — 기기에 기억 (rm-lang) · 주소의 ?lang= 은 지움 */
+  const setLang = (l) => {
+    if (!LANGS.includes(l) || l === lang) return;
+    lang = l;
     try { localStorage.setItem('rm-lang', lang); } catch (er) {}
     const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
     renderChrome();
     listeners.forEach((fn) => fn(lang));
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang]');
+    if (b) setLang(b.dataset.lang);
   });
 
   window.RM = {
     get lang() { return lang; }, t, tx, esc, paras, db, taxonText, taxonHtml, plantName,
     fillMaps, fmtDate, fmtRange, dayCount, fmtTime, num, range, img, seal, lockup,
-    onLang: (fn) => listeners.push(fn),
+    onLang: (fn) => listeners.push(fn), setLang,
     param: (k) => new URLSearchParams(location.search).get(k),
     msg: (el, key) => { el.innerHTML = `<p class="msg">${esc(t(key))}</p>`; },
   };

@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Sacramento&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=12">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Sacramento&family=Figtree:wght@300&family=Noto+Sans+KR:wght@300&family=Noto+Sans+JP:wght@300&display=swap">
+<link rel="stylesheet" href="/assets/css/home.css?v=14">
 </head>
 <body class="home" data-page="home">
 
@@ -102,12 +102,35 @@
 <footer class="band band--bot">
   <div class="band__in">
     <span>© Gecko in the Library</span>
-    <!-- 언어 바꾸기 = 여기 (지금 언어가 아닌 두 언어 · home.js) -->
-    <span class="band__lang" role="group" aria-label="Language" data-lang-links></span>
+    <!-- 언어 설정 = plantmatter.kr 처럼: 지금 언어 'READ IN …' → 누르면 오른쪽에서 창이 열림 (home.js) -->
+    <button class="band__lang" type="button" data-lang-open aria-controls="lang-drawer" aria-expanded="false"><span data-lang-label>Read in English</span><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>
   </div>
 </footer>
 
-<script src="/assets/js/rm.js?v=1"></script>
-<script src="/assets/js/home.js?v=2"></script>
+<!-- 언어 설정 창 (오른쪽에서 열림 · 고르고 적용) -->
+<div class="drawer" id="lang-drawer" aria-hidden="true">
+  <div class="drawer__dim" data-drawer-close></div>
+  <section class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="lang-title">
+    <header class="drawer__head">
+      <h2 id="lang-title" data-l="title">Language</h2>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </header>
+    <form class="drawer__body" id="lang-form">
+      <label class="drawer__label" for="lang-select" data-l="label">Select language</label>
+      <div class="select">
+        <select id="lang-select" name="lang">
+          <option value="ko" lang="ko">한국어</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+        <svg class="select__chev" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
+      </div>
+      <button class="drawer__apply" type="submit" data-l="apply">Apply</button>
+    </form>
+  </section>
+</div>
+
+<script src="/assets/js/rm.js?v=2"></script>
+<script src="/assets/js/home.js?v=3"></script>
 </body>
 </html>

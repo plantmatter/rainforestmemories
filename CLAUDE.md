@@ -17,7 +17,9 @@
 
 - **한국어 · 영어 · 일본어** — 화면 글은 rm.js `I18N` · DB 글 칸은 jsonb `{ko, en, ja}` (비어 있으면 한국어 → 영어 → 일본어 순)
 - 언어는 `?lang=` → 기기에 기억(`rm-lang`) → 브라우저 언어 순 · 상단 메뉴(Expeditions · Plants · About)와 작은 영어 라벨은 세 언어 모두 영어
-- **언어 바꾸기 = 아래 띠 오른쪽 'Read in Korean · Read in Japanese'** (지금 언어가 아닌 두 언어 · 영어 글씨 · home.js `drawLang`) — 위 띠의 KO · EN · JA 버튼은 없앰 (사장님 지시 2026-12-18)
+- **언어 설정 = plantmatter.kr 처럼** (사장님 지시 2026-12-18): 아래 띠 오른쪽 지금 언어 'READ IN ENGLISH ›' → 누르면 오른쪽에서 창(언어 설정 · 한국어/English/日本語 고르기 · [적용하기]) — home.js `LT` · `setDrawer` · rm.js `setLang`
+  위 띠의 KO · EN · JA 버튼은 없앰 · 버튼 글씨는 세 언어 모두 영어 (Read in Korean · English · Japanese) · 창 안 글씨는 그 언어로
+  **아래 띠 · 언어 설정 창 글꼴과 크기도 plantmatter.kr 과 같게** (Figtree + Noto Sans KR/JP 300 · 아래 띠 10px · 창 제목 20px · 안내 14px · 고르기 16px · 버튼 15px · 창 폭 560px · home.css `--pm-font`)
   지금 메인 화면은 글이 영어 포스터라 언어를 바꿔도 달라지는 곳이 거의 없음 — 다른 페이지를 다시 만들면 거기서 쓰임
 
 ## 기록 올리는 방법 (사장님 지시 2026-12-18)
@@ -64,7 +66,7 @@
 - **나무 액자는 넣지 않음** — 종이 판을 수료증 액자처럼 나무 틀에 넣어 봤다가 (그린 나무 · 사진 속 실제 나무 모두) 사장님 지시로 되돌림 (2026-12-18 "별로다 · 액자 이전으로 복귀")
 - 짜임 (포스터 1200 기준 위치 그대로 · 단위 `--u` = 화면 너비 ÷ 1200, 최대 1.2px · 819px 이하는 600 기준으로 다시 배치):
   위 띠(숲 초록 #2a3827 · 메뉴) → 종이 판 1200×912 (수료증 테두리 안에: **꽃바구니 자리 = 도마뱀 로고** · 로고 바로 아래 작은 글씨 'Written by GECKO IN THE LIBRARY' ('Written by' 는 소문자 그대로 · 이름만 대문자 · 사장님 지시 2026-12-18) · 제목 RAINFOREST MEMORIES · 흐린 회색 도장 · 'SINCE 2026' 글씨만 (가운데 RM 모노그램은 뺌 · 사장님 지시 2026-12-18) · 손글씨 줄 + 밑줄 · 두 줄 대문자)
-  → 사진 판 1200×800 (사진 + 클립으로 꽂은 찢은 종이 카드 'The Field Book' = 가장 최근 탐사로 이어짐 · 지역 모양 · 지역 이름 두 줄 · 오른쪽 아래 흰 RM 은 뺌 · 사장님 지시 2026-12-18) → 아래 띠 (왼쪽 '© Gecko in the Library' (연도는 뺌) · 'Gecko in the Library · Vivarium Atelier' 줄은 지움 · 오른쪽 = 언어 바꾸기 'Read in …' · 사장님 지시 2026-12-18)
+  → 사진 판 1200×800 (사진 + 클립으로 꽂은 찢은 종이 카드 'The Field Book' = 가장 최근 탐사로 이어짐 · 지역 모양 · 지역 이름 두 줄 · 오른쪽 아래 흰 RM 은 뺌 · 사장님 지시 2026-12-18) → 아래 띠 (왼쪽 '© Gecko in the Library' (연도는 뺌) · 'Gecko in the Library · Vivarium Atelier' 줄은 지움 · 오른쪽 = 언어 설정 버튼 'READ IN …' · 사장님 지시 2026-12-18)
 - 글꼴: 제목 · 카드 = Roboto Serif (wdth 50 · opsz 144 — 참고 이미지 글씨와 나란히 비교해 고름) · 손글씨 Sacramento · 작은 대문자 Jost 500
 - **글씨는 깔끔하게 — 번짐 · 점처럼 닳은 자국 같은 효과 넣지 않음** (사장님 지시 2026-12-18 "점 같은 거로 이상한 효과 노노") · 종이 바탕에도 검은 티끌 점 없음 (결 · 얼룩만) · 카드 지도는 단색
 - 그림: 도마뱀 `gecko-ink.png` (받은 로고에서 잘라 진하게 한 흰색 + 투명 가림판) · 테두리 `frame-*.png` · 종이 결 `paper.jpg` · `card-paper.jpg` (tools/make_textures.py)
