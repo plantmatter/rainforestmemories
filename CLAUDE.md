@@ -25,7 +25,7 @@
 - `journal_entries` 날짜별 일지 · `plants` 식물(종 · taxon · name · family · notes · cover) · `sightings` 만난 식물(탐사 × 식물 · 그날 일지 · 고도 · 서식 메모)
 - `photos` 사진(탐사 · 일지 · 만난 기록에 붙음 · src = 저장소 안 경로 또는 https:// · 사진 보관함 버킷 `photos`) · `env_readings` 현장 환경(시각 · 고도 · 기온 · 습도 · 빛 · pH · 바닥)
 - 누구나 공개(visible) 탐사의 기록을 읽음 · 쓰기는 관리자만 (RLS)
-- 시각은 기록한 곳의 시간대로 저장 (예: `2026-03-05 10:20+07`) — 화면도 그 시간 그대로 (rm.js `fmtTime`)
+- 현장 환경 시각 `recorded_at` = **현지 시각 그대로 (시간대 없는 timestamp)** · 예: `2026-03-05 10:20` — 화면도 적은 시각 그대로 (rm.js `fmtTime` · supabase/rm03)
 
 ## 위치 공개 = 지역까지만 (사장님 지시 2026-12-18)
 

@@ -148,7 +148,7 @@
     return `${fmtDate(a)} – ${y1 === y2 ? `${m2}.${d2}` : fmtDate(b)}`;
   };
   const dayCount = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1 : 0);
-  /* 시각은 기록한 곳의 시간 그대로 (저장된 +07 같은 시간대 기준) — 화면 기기 시간대로 바꾸지 않음 */
+  /* 시각 = 기록한 곳의 현지 시각 그대로 (DB 는 시간대 없는 timestamp) — 화면 기기 시간대로 바꾸지 않음 */
   const fmtTime = (s) => { const m = String(s || '').match(/[T ](\d{2}:\d{2})/); return m ? m[1] : ''; };
   const num = (v, digits = 0) => (v == null || v === '' ? '' : Number(v).toLocaleString(lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : 'en-US', { maximumFractionDigits: digits }));
   const range = (vals, digits = 0) => {
