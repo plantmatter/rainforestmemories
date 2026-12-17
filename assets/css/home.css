@@ -52,8 +52,12 @@ p, h1 { margin: 0; }
 .drawer.is-open .drawer__dim { opacity: 1; }
 .drawer__panel {
   position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%);
-  display: flex; flex-direction: column; padding: 0 40px; font-family: var(--pm-font); font-weight: 300;
-  background: #ebe6d9 url(/assets/img/paper.jpg?v=2) center / cover; color: var(--ink);
+  display: flex; flex-direction: column; font-family: var(--pm-font); font-weight: 300; color: var(--ink);
+  /* 창 = 찢긴 종이 (사장님 지시 2026-12-18 · tools/make_drawer_paper.py) — 왼쪽 찢긴 면만 보이고 위 · 아래 · 오른쪽은 화면 밖으로 이어짐
+     비율 그대로(cover) · 접힌 귀퉁이가 보이게 위쪽 기준 · 왼쪽 여백 = 40px + 찢긴 면 깊이(종이 폭의 9% · 높이의 5.3%) */
+  padding: 0 40px 0 calc(40px + max(50px, 5.3vh));
+  background: url(/assets/img/drawer-paper.webp?v=1) left top / cover no-repeat;
+  filter: drop-shadow(-6px 0 14px rgba(0, 0, 0, .35));
   transform: translateX(100%); transition: transform .45s var(--ease);
 }
 .drawer.is-open .drawer__panel { transform: none; }
@@ -184,7 +188,7 @@ p, h1 { margin: 0; }
   :root { --u: min(calc(100vw / 600), 1.2px); }
   .band__in { padding: 0 20px; font-size: 10.5px; letter-spacing: .2em; }
   .band__nav { gap: 18px; }
-  .drawer__panel { padding: 0 24px; }
+  .drawer__panel { width: calc(100% - 16px); padding: 0 24px 0 calc(24px + max(9vw - 1px, 5.3vh)); } /* 왼쪽에 찢긴 면이 보이게 조금 덜 덮음 */
   .drawer__head { height: 72px; }
   .band--bot .band__in { flex-direction: column; justify-content: center; gap: 8px; height: 76px; }
 
