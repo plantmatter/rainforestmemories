@@ -8,8 +8,9 @@
   GitHub Pages 화면에서 도메인을 Remove/다시 Save 하면 GitHub 가 CNAME 을 지웠다 다시 만드는 커밋을 올림 → 푸시가 거부되면 fetch 후 merge
   Pages 화면의 빨간 'DNS check unsuccessful' 은 예전 확인 결과가 남은 것일 수 있음 — 사이트가 열리면 Remove 누르지 말 것 (누르면 인증서부터 다시 해서 잠깐 404)
 - Supabase 프로젝트 **Rainforest Memories** (`xalkwawbdusqrdrrqjsm` · 서울 · 무료) — plantmatter(`qssrtzvipwvxcfszxomo`)와 따로 씀
-- 빌드 없는 정적 사이트: 모든 페이지 공통 `assets/js/rm.js` (언어 · 머리/바닥 · DB 읽기 · 학명 · 지역 지도 · 날짜)
-  첫 화면 · 탐사 목록 · 식물 목록 = `lists.js` · 탐사 화면 `/expedition/?id=` = `expedition.js` · 식물 화면 `/plant/?id=` = `plant.js` · 소개 = `about.js`
+- 빌드 없는 정적 사이트: 공통 `assets/js/rm.js` (언어 · DB 읽기 · 학명 · 지역 지도 · 날짜)
+  **지금은 메인 화면(index.html)만 있음** — 탐사 목록 · 탐사 화면 · 식물 목록 · 식물 화면 · 소개 · 404 페이지는 사장님 지시로 지움 (2026-12-18 "메인 페이지 이외의 모든 페이지 삭제")
+  메인 화면의 메뉴(Expeditions · Plants · About)와 카드 링크는 지운 페이지를 가리킴 → 다시 만들 때 메인 화면 디자인에 맞춰 새로 (예전 파일은 git 기록에 있음)
   파일을 바꾸면 HTML 의 `?v=` 숫자를 올림
 
 ## 언어 (사장님 지시 2026-12-18)
@@ -57,7 +58,8 @@
 - **종이 판 둘레 = 사장님 수료증 테두리** ("꽃 잘라서 쓰지 말고 태두리를 내 수료증 태두리를 사용하자") — 로고에서 잘라 낸 난초 장식 · 타원 배지 · 원형 도장은 뺌
   tools/make_frame.py <수료증 원본> → `frame-top.png` · `frame-mid.png`(가운데 4줄 · 세로로 늘림) · `frame-bot.png` — 테두리(덩굴 · 꽃 · 리본)만 남기고 안쪽 글씨 · 이름 · 서명은 지움
   **수료증 원본(이름 · 서명 있음)은 저장소에 올리지 않음** · 늘리는 길이 `.frame --fs` (PC 60 · 모바일 400 — 모바일은 세로로 길게)
-- 파일: index.html · assets/css/home.css · assets/js/home.js (다른 화면은 아직 예전 style.css · lists.js 그대로)
+- 파일: index.html · assets/css/home.css · assets/js/home.js
+- **나무 액자는 넣지 않음** — 종이 판을 수료증 액자처럼 나무 틀에 넣어 봤다가 (그린 나무 · 사진 속 실제 나무 모두) 사장님 지시로 되돌림 (2026-12-18 "별로다 · 액자 이전으로 복귀")
 - 짜임 (포스터 1200 기준 위치 그대로 · 단위 `--u` = 화면 너비 ÷ 1200, 최대 1.2px · 819px 이하는 600 기준으로 다시 배치):
   위 띠(숲 초록 #2a3827 · 메뉴 · KO/EN/JA) → 종이 판 1200×912 (수료증 테두리 안에: **꽃바구니 자리 = 도마뱀 로고** · 로고 바로 아래 작은 글씨 'Written by Gecko in the Library' (사장님 지시 2026-12-18) · 제목 RAINFOREST MEMORIES · 흐린 회색 도장 · 'SINCE 2026' 글씨만 (가운데 RM 모노그램은 뺌 · 사장님 지시 2026-12-18) · 손글씨 줄 + 밑줄 · 두 줄 대문자)
   → 사진 판 1200×800 (사진 + 클립으로 꽂은 찢은 종이 카드 'The Field Book' = 가장 최근 탐사로 이어짐 · 지역 모양 · 지역 이름 두 줄 · 오른쪽 아래 흰 RM 은 뺌 · 사장님 지시 2026-12-18) → 아래 띠
