@@ -6,10 +6,16 @@
   const R = window.RM;
   const $ = (s) => document.querySelector(s);
 
-  /* ---------- 언어 버튼 (띠 오른쪽 KO · EN · JA) ---------- */
-  const markLang = () => document.querySelectorAll('.band__lang [data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === R.lang)));
-  markLang();
-  R.onLang(markLang);
+  /* ---------- 언어 (아래 띠 오른쪽 'Read in Korean · Read in Japanese' — 지금 언어가 아닌 두 언어) ----------
+     누르면 rm.js 가 언어를 바꾸고 기기에 기억 (rm-lang) · 글씨는 메뉴처럼 세 언어 모두 영어 */
+  const LANG_NAME = { ko: 'Korean', en: 'English', ja: 'Japanese' };
+  const drawLang = () => {
+    const box = $('[data-lang-links]'); if (!box) return;
+    box.innerHTML = ['ko', 'en', 'ja'].filter((l) => l !== R.lang)
+      .map((l) => `<button type="button" data-lang="${l}">Read in ${LANG_NAME[l]}</button>`).join('<i aria-hidden="true">·</i>');
+  };
+  drawLang();
+  R.onLang(drawLang);
 
   /* ---------- 찢긴 아래 끝 ---------- */
   const rand = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
