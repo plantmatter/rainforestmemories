@@ -1,26 +1,135 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rainforest Memories</title>
-<meta name="description" content="Rainforest Memories — a personal field archive of rainforest expeditions: journals, photographs, plants met and field conditions.">
+<meta name="description" content="Rainforest Memories — a field archive by Gecko in the Library: journals, photographs and wild plants from rainforest expeditions.">
 <meta property="og:title" content="Rainforest Memories">
 <meta property="og:site_name" content="Rainforest Memories">
-<meta name="theme-color" content="#eeeadf">
+<meta name="theme-color" content="#2a3827">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png?v=1">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Serif+KR:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+KR:wght@400&family=Noto+Sans+JP:wght@400&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Sacramento&display=swap">
+<link rel="stylesheet" href="/assets/css/home.css?v=1">
 </head>
-<body data-page="home">
-<header data-rm-head></header>
-<main id="main"></main>
-<footer data-rm-foot></footer>
+<body class="home" data-page="home">
+
+<!-- 인쇄 잉크 느낌: 글씨 · 그림 가장자리가 살짝 번지고(displace) 군데군데 옅게 닳음(wear) -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale=".8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="11" result="w"/>
+    <feColorMatrix in="w" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 9.1" result="wear"/>
+    <feComposite in="d" in2="wear" operator="in"/>
+  </filter>
+  <!-- 카드 지도 = 옛 판화 지도처럼 가는 가로 줄 -->
+  <pattern id="stip" patternUnits="userSpaceOnUse" width="8" height="2.5"><rect width="8" height="1.55" fill="#2a3824"/></pattern>
+  <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7d7a73"/><stop offset=".45" stop-color="#4b4944"/><stop offset="1" stop-color="#2c2b28"/>
+  </linearGradient>
+</svg>
+
+<!-- 위 띠 -->
+<header class="band band--top">
+  <div class="band__in">
+    <nav class="band__nav" aria-label="Menu">
+      <a href="/expeditions/">Expeditions</a><a href="/plants/">Plants</a><a href="/about/">About</a>
+    </nav>
+    <div class="band__lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">JA</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 종이 판 — 참고 포스터 위쪽 절반 · 둘레는 사장님 수료증 테두리 (tools/make_frame.py) -->
+  <section class="paper">
+    <div class="art">
+      <!-- 수료증 테두리: 위 · 가운데(세로로 늘림) · 아래 세 조각 -->
+      <div class="frame" aria-hidden="true"><span class="frame__top"></span><span class="frame__mid"></span><span class="frame__bot"></span></div>
+
+      <p class="kicker"><span>A field archive by</span> <span>Gecko in the Library</span></p>
+
+      <!-- 꽃바구니 자리 = 사장님 로고 (난초를 든 도마뱀) -->
+      <span class="gecko" role="img" aria-label="Gecko in the Library"></span>
+
+      <h1 class="title"><span>Rainforest</span> <span>Memories</span></h1>
+
+      <!-- 흐린 회색 도장 (제목 끝에 겹침) -->
+      <svg class="stamp" viewBox="0 0 170 170" aria-hidden="true">
+        <defs><path id="stamp-ring" d="M85,85 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
+        <circle cx="85" cy="85" r="82" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="85" cy="85" r="52" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <text class="t-sans" font-size="11.5" letter-spacing="2.4"><textPath href="#stamp-ring" textLength="412" lengthAdjust="spacing">THE FIELD EDITION · RAINFOREST · SINCE 2026 ·</textPath></text>
+        <text class="t-sans" x="85" y="68" text-anchor="middle" font-size="9.5" letter-spacing="2.4">ESTD</text>
+        <text class="t-sans" x="85" y="90" text-anchor="middle" font-size="15" letter-spacing="2.6">KOREA</text>
+        <text class="t-sans" x="85" y="110" text-anchor="middle" font-size="9.5" letter-spacing="2.4">2026</text>
+      </svg>
+
+      <div class="since">
+        <span class="since__w">Since</span>
+        <svg class="mono" viewBox="0 0 68 92" role="img" aria-label="RM">
+          <ellipse cx="34" cy="46" rx="32.5" ry="44.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="34" cy="46" rx="28" ry="40" fill="none" stroke="currentColor" stroke-width=".8"/>
+          <text class="t-mono" x="27.5" y="47" text-anchor="middle" font-size="30">R</text>
+          <text class="t-mono" x="41.5" y="68" text-anchor="middle" font-size="30">M</text>
+        </svg>
+        <span class="since__w">2026</span>
+      </div>
+
+      <p class="script"><span>notes from the forest floor</span></p>
+      <svg class="script__line" viewBox="0 0 600 30" aria-hidden="true"><path d="M6 21 C 60 19, 150 17.5, 260 17.2 S 470 16.4, 560 14.6 C 578 14.2, 590 12.6, 596 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+
+      <p class="cap1">Journals, Photographs &amp; Plants</p>
+      <p class="cap2"><span data-count="exp">—</span> Expeditions <i>|</i> <span data-count="plants">—</span> Plants recorded</p>
+    </div>
+  </section>
+
+  <!-- 사진 판 — 참고 포스터 아래쪽 절반 (사진 위에 클립으로 꽂은 찢은 종이 카드) -->
+  <section class="photo">
+    <!-- 사진 자리: 사장님이 보내 주시면 이 파일만 바꿈 (위치 정보 EXIF 지우고) -->
+    <img class="photo__img" src="/assets/img/photo-placeholder.jpg?v=1" alt="">
+    <div class="art art--photo">
+      <a class="card" href="/expeditions/" data-card>
+        <span class="card__rim" aria-hidden="true"></span>
+        <span class="card__paper">
+          <span class="card__frame" aria-hidden="true"></span>
+          <span class="card__title" aria-hidden="true"><span>The</span><span>Field</span><span>Book</span></span>
+          <span class="card__map" data-card-map aria-hidden="true"></span>
+          <span class="card__cap" data-card-cap><span>Field notes</span><span>from the rainforest</span></span>
+          <span class="sr">The Field Book — latest expedition</span>
+        </span>
+        <svg class="clip" viewBox="0 0 140 44" aria-hidden="true">
+          <path d="M46 10.5 H120.5 A15.25 15.25 0 0 1 120.5 41 H13 Q6.5 41 6.5 34.5 V21" fill="none" stroke="url(#wire)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M47 10 H120.5 A14.6 14.6 0 0 1 134.6 24" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".5" stroke-linecap="round"/>
+        </svg>
+      </a>
+
+      <!-- 오른쪽 아래 흰 모노그램 -->
+      <svg class="mono mono--w" viewBox="0 0 68 92" aria-hidden="true">
+        <ellipse cx="34" cy="46" rx="32.5" ry="44.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <ellipse cx="34" cy="46" rx="28" ry="40" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text class="t-mono" x="27.5" y="47" text-anchor="middle" font-size="30">R</text>
+        <text class="t-mono" x="41.5" y="68" text-anchor="middle" font-size="30">M</text>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<!-- 아래 띠 -->
+<footer class="band band--bot">
+  <div class="band__in">
+    <span>© 2026 Rainforest Memories</span>
+    <span>Gecko in the Library · Vivarium Atelier</span>
+  </div>
+</footer>
+
 <script src="/assets/js/rm.js?v=1"></script>
-<script src="/assets/js/lists.js?v=1"></script>
+<script src="/assets/js/home.js?v=1"></script>
 </body>
 </html>

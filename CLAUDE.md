@@ -48,6 +48,23 @@
 - 로고: 사장님 로고(Gecko in the Library)의 도마뱀 그림 = `assets/img/gecko-mark.png` · 로고 전체 = `gecko-lockup.png` (흰색 + 투명 — CSS/SVG 가림판으로 글자색 칠함)
   머리 · 바닥의 동그란 도장(rm.js `seal`) 가운데에 도마뱀 · 소개 화면에 로고 전체 · 파비콘 · 홈 화면 아이콘도 도마뱀(숲 초록 · 종이색 바탕)
 
+## 메인 화면 = The Meadows 포스터와 거의 같게 (사장님 지시 2026-12-17)
+
+- "메인 화면 하나만 집중" · "보낸 이미지와 거의 유사하게" · "꽃바구니 쪽에 내 로고" · "The Meadows 대신 Rainforest Memories"
+- **종이 판 둘레 = 사장님 수료증 테두리** ("꽃 잘라서 쓰지 말고 태두리를 내 수료증 태두리를 사용하자") — 로고에서 잘라 낸 난초 장식 · 타원 배지 · 원형 도장은 뺌
+  tools/make_frame.py <수료증 원본> → `frame-top.png` · `frame-mid.png`(가운데 4줄 · 세로로 늘림) · `frame-bot.png` — 테두리(덩굴 · 꽃 · 리본)만 남기고 안쪽 글씨 · 이름 · 서명은 지움
+  **수료증 원본(이름 · 서명 있음)은 저장소에 올리지 않음** · 늘리는 길이 `.frame --fs` (PC 60 · 모바일 400 — 모바일은 세로로 길게)
+- 파일: index.html · assets/css/home.css · assets/js/home.js (다른 화면은 아직 예전 style.css · lists.js 그대로)
+- 짜임 (포스터 1200 기준 위치 그대로 · 단위 `--u` = 화면 너비 ÷ 1200, 최대 1.2px · 819px 이하는 600 기준으로 다시 배치):
+  위 띠(숲 초록 #2a3827 · 메뉴 · KO/EN/JA) → 종이 판 1200×922 (수료증 테두리 안에: 작은 글씨 줄 · **꽃바구니 자리 = 도마뱀 로고** · 제목 RAINFOREST MEMORIES · 흐린 회색 도장 · SINCE (RM) 2026 · 손글씨 줄 + 밑줄 · 두 줄 대문자)
+  → 사진 판 1200×800 (사진 + 클립으로 꽂은 찢은 종이 카드 'The Field Book' = 가장 최근 탐사로 이어짐 · 지역 모양 · 지역 이름 두 줄 · 오른쪽 아래 흰 RM) → 아래 띠
+- 글꼴: 제목 · 카드 = Roboto Serif (wdth 50 · opsz 144 — 참고 이미지 글씨와 나란히 비교해 고름) · 손글씨 Sacramento · 작은 대문자 Jost 500
+- 잉크 느낌: index.html 의 SVG 필터 `#ink` (가장자리 살짝 번짐 + 드물게 닳은 점) — 글씨 · 선에만, 로고 · 테두리 그림에는 안 씀
+- 그림: 도마뱀 `gecko-ink.png` (받은 로고에서 잘라 진하게 한 흰색 + 투명 가림판) · 테두리 `frame-*.png` · 종이 결 `paper.jpg` · `card-paper.jpg` (tools/make_textures.py)
+  **로고 그림을 잘라 장식으로 쓰지 않음** (사장님 지시 2026-12-17)
+- **사진 자리 `photo-placeholder.jpg` 는 임시** — 사장님이 사진을 보내면 그 파일로 바꿈 (위치 정보 EXIF 지우고 · `?v=` 올리기) · `python3 tools/make_textures.py photo` 는 임시 사진만 다시 만듦
+- 숫자 줄(탐사 · 식물 수)과 카드(최근 탐사)는 DB 에서 읽음 · 손글씨 줄 'notes from the forest floor' · 도장 'KOREA' 등 글귀는 임시 — 사장님이 바꾸라 하면 index.html 에서
+
 ## 예시 데이터 (2026-12-18 · 화면 확인용)
 
 - 탐사 `sample-kalimantan` · `sample-ecuador` + 식물 6종 (사진은 plantmatter.kr 상품 사진을 잠시 빌려 씀 · 글과 숫자는 임시)
