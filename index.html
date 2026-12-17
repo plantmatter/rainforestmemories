@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Sacramento&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=8">
+<link rel="stylesheet" href="/assets/css/home.css?v=11">
 </head>
 <body class="home" data-page="home">
 
@@ -45,18 +45,27 @@
 
       <!-- 꽃바구니 자리 = 사장님 로고 (난초를 든 도마뱀) -->
       <span class="gecko" role="img" aria-label="Gecko in the Library"></span>
-      <p class="kicker">Written by Gecko in the Library</p>
+      <p class="kicker"><span class="kicker__by">Written by</span> GECKO IN THE LIBRARY</p>
 
       <h1 class="title"><span>Rainforest</span> <span>Memories</span></h1>
 
       <!-- 흐린 회색 도장 (제목 끝에 겹침) -->
       <svg class="stamp" viewBox="0 0 170 170" aria-hidden="true">
-        <defs><path id="stamp-ring" d="M85,85 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
+        <!-- 둘레 글씨는 두 원(반지름 82 · 52) 사이 한가운데(67)에 — 위 글씨는 바깥으로, 아래 글씨는 안으로 서므로 글자 높이의 절반만큼 반지름을 달리함
+             위 'BOTANICAL FIELD NOTES' = 12시 가운데 · 아래 'EST. 2026' = 6시 가운데 바로 선 글씨 · 3시 · 9시에 점 · 가운데 'GECKO / IN THE / LIBRARY' (사장님 지시 2026-12-18) -->
+        <defs>
+          <path id="stamp-top" d="M85,147.8 A62.8,62.8 0 1,1 85,22.2 A62.8,62.8 0 1,1 85,147.8"/>
+          <path id="stamp-bot" d="M85,13.8 A71.2,71.2 0 1,0 85,156.2 A71.2,71.2 0 1,0 85,13.8"/>
+        </defs>
         <circle cx="85" cy="85" r="82" fill="none" stroke="currentColor" stroke-width="1.2"/>
         <circle cx="85" cy="85" r="52" fill="none" stroke="currentColor" stroke-width=".8"/>
-        <!-- 둘레 'BOTANICAL FIELD NOTES · EST. 2026' + 가운데 'KOREA' (사장님 지시 2026-12-18) -->
-        <text class="t-sans" font-size="12.5"><textPath href="#stamp-ring" textLength="412" lengthAdjust="spacing">BOTANICAL FIELD NOTES · EST. 2026 ·</textPath></text>
-        <text class="t-sans" x="85" y="90.5" text-anchor="middle" font-size="16" letter-spacing="2.6">KOREA</text>
+        <text class="t-sans" font-size="12" letter-spacing="1.9"><textPath href="#stamp-top" startOffset="50%" text-anchor="middle">BOTANICAL FIELD NOTES</textPath></text>
+        <text class="t-sans" font-size="12" letter-spacing="2.6"><textPath href="#stamp-bot" startOffset="50%" text-anchor="middle">EST. 2026</textPath></text>
+        <circle cx="18" cy="85" r="1.5" fill="currentColor"/>
+        <circle cx="152" cy="85" r="1.5" fill="currentColor"/>
+        <text class="t-sans" x="86.1" y="74" text-anchor="middle" font-size="13" letter-spacing="2.2">GECKO</text>
+        <text class="t-sans" x="86" y="89" text-anchor="middle" font-size="8.5" letter-spacing="2">IN THE</text>
+        <text class="t-sans" x="86.1" y="105" text-anchor="middle" font-size="13" letter-spacing="2.2">LIBRARY</text>
       </svg>
 
       <p class="since">Since 2026</p>

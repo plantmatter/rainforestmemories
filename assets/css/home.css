@@ -63,8 +63,9 @@ p, h1 { margin: 0; }
 
 .kicker {
   left: 0; right: 0; top: calc(372 * var(--u)); text-align: center;
-  font: 500 calc(12.5 * var(--u))/1 var(--sans); letter-spacing: .36em; text-transform: uppercase;
+  font: 500 calc(12.5 * var(--u))/1 var(--sans); letter-spacing: .36em;
 }
+.kicker__by { letter-spacing: .14em; }   /* 'Written by' 는 소문자 그대로 · 이름만 대문자 (사장님 지시 2026-12-18) */
 
 /* 꽃바구니 자리 = 도마뱀 로고 */
 .gecko {
@@ -80,7 +81,7 @@ p, h1 { margin: 0; }
 }
 
 .stamp {
-  left: calc(896 * var(--u)); top: calc(364 * var(--u)); width: calc(120 * var(--u));
+  left: calc(930 * var(--u)); top: calc(364 * var(--u)); width: calc(120 * var(--u));   /* 가운데 글씨가 제목 끝 S 에 가리지 않게 */
   color: var(--stamp); transform: rotate(-14deg); opacity: .85;
 }
 
