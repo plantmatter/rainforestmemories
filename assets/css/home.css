@@ -171,10 +171,11 @@ p, h1 { margin: 0; }
   .cap1 { top: calc(676 * var(--u)); font-size: calc(15.5 * var(--u)); }
   .cap2 { top: calc(706 * var(--u)); font-size: calc(13.5 * var(--u)); letter-spacing: .12em; }
 
-  .art--photo { height: calc(660 * var(--u)); --cu: calc(var(--u) * 520 / 580); }
-  .card { left: calc(40 * var(--u)); top: calc(120 * var(--u)); }
+  .art--photo { height: calc(860 * var(--u)); --cu: calc(var(--u) * 520 / 580); }
+  .photo__img { object-position: 64% 50%; }   /* 벽 모서리와 잎이 보이게 */
+  .card { left: calc(40 * var(--u)); top: calc(96 * var(--u)); }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
-  .mono--w { left: calc(530 * var(--u)); top: calc(572 * var(--u)); width: calc(44 * var(--u)); }
+  .mono--w { left: calc(530 * var(--u)); top: calc(774 * var(--u)); width: calc(44 * var(--u)); }
 }
 
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
