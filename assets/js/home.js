@@ -48,23 +48,14 @@
 
   /* ---------- 스크롤을 내리면 카드가 순서대로 구겨짐 (사장님 지시 2026-12-18) ----------
      카드 가운데가 화면 아래쪽(75%)에 왔을 때부터 → 화면 위쪽(30%) 또는 페이지 끝까지 = 0(펴짐) → 1 → 2 → 3 → 4
-     올리면 거꾸로 펴짐 · 새 장은 위에 나타난 뒤 아래 장을 치우고, 펴질 때는 아래 장을 먼저 깔고 위 장을 걷어 냄 (틈으로 사진이 비치지 않게) */
+     올리면 거꾸로 펴짐 · 스톱모션처럼 장이 뚝뚝 바뀜 (서서히 겹치지 않음 · 사장님 지시 2026-12-18 "너무 부드러워") */
   const card = $('[data-card]');
   if (card) {
     const sheets = [...card.querySelectorAll('.card__sheet')];
-    let cur = 0; let tidy = 0; let ticking = false; let warmed = false;
-    const show = (n) => {
+    let cur = 0; let ticking = false; let warmed = false;
+    const show = (n) => {   // 스톱모션: 서서히 겹치지 않고 그 장만 바로 보임
       if (n === cur) return;
-      clearTimeout(tidy);
-      if (n > cur) {
-        sheets[n].classList.remove('is-now'); sheets[n].classList.add('is-on');
-        tidy = setTimeout(() => sheets.forEach((s, i) => { if (i !== n) { s.classList.add('is-now'); s.classList.remove('is-on'); } }), 230);
-      } else {
-        sheets.forEach((s, i) => { if (i !== n && i !== cur) { s.classList.add('is-now'); s.classList.remove('is-on'); } });
-        sheets[n].classList.add('is-now', 'is-on');
-        sheets[cur].classList.remove('is-now', 'is-on');
-        const top = cur; tidy = setTimeout(() => sheets[top].classList.add('is-now'), 230);
-      }
+      sheets.forEach((s, i) => s.classList.toggle('is-on', i === n));
       cur = n; card.dataset.crumple = String(n);
     };
     const update = () => {

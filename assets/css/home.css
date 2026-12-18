@@ -178,17 +178,17 @@ p, h1 { margin: 0; }
 .card:hover { transform: translateY(calc(-3 * var(--cu))) rotate(-2.5deg); }
 
 /* 스크롤을 내리면 순서대로 구겨짐 (사장님 지시 2026-12-18 "마우스 커서 내리면 순서대로 구겨지게") — 올리면 다시 펴짐 (home.js crumple)
-   종이 = 펴진 카드(0) + 받은 구겨진 네 장(1~4) · 각 장에 그림자를 같이 그려 넣음 · 위에 새 장이 나타난 뒤 아래 장을 치움 (틈으로 사진이 비치지 않게)
+   종이 = 펴진 카드(0) + 받은 구겨진 네 장(1~4) · 각 장에 그림자를 같이 그려 넣음
+   스톱모션처럼 장이 뚝뚝 바뀜 — 서서히 겹치거나 글씨가 천천히 줄지 않음 (사장님 지시 2026-12-18 "스탑모션 처럼 뚝뚝 끊어지게 지금은 너무 부드러워")
    글씨는 종이 크기만큼 줄고(r) 주름을 따라 휨 (index.html SVG filter #crumple-1~4 · crumple-map-1~4.png) */
-.card__sheet { position: absolute; pointer-events: none; opacity: 0; background: 0 0 / 100% 100% no-repeat; transition: opacity .2s ease; }
+.card__sheet { position: absolute; pointer-events: none; opacity: 0; background: 0 0 / 100% 100% no-repeat; }
 .card__sheet.is-on { opacity: 1; }
-.card__sheet.is-now { transition: none; }
 .card__sheet--0 { left: calc(-24 * var(--cu)); top: calc(-16 * var(--cu)); width: calc(644 * var(--cu)); height: calc(484.4 * var(--cu)); background-image: url(/assets/img/card-sheet-0.webp?v=1); }
 .card__sheet--1 { left: calc(-24 * var(--cu)); top: calc(-7.9 * var(--cu)); width: calc(644 * var(--cu)); height: calc(468.2 * var(--cu)); background-image: url(/assets/img/card-sheet-1.webp?v=1); }
 .card__sheet--2 { left: calc(-8.8 * var(--cu)); top: calc(.5 * var(--cu)); width: calc(613.7 * var(--cu)); height: calc(451.3 * var(--cu)); background-image: url(/assets/img/card-sheet-2.webp?v=1); }
 .card__sheet--3 { left: calc(9 * var(--cu)); top: calc(5 * var(--cu)); width: calc(578 * var(--cu)); height: calc(442.3 * var(--cu)); background-image: url(/assets/img/card-sheet-3.webp?v=1); }
 .card__sheet--4 { left: calc(37.1 * var(--cu)); top: calc(21.5 * var(--cu)); width: calc(521.8 * var(--cu)); height: calc(409.3 * var(--cu)); background-image: url(/assets/img/card-sheet-4.webp?v=1); }
-.card__paper { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform .2s ease; }
+.card__paper { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .card[data-crumple='1'] .card__paper { transform: scale(.976); filter: url(#crumple-1); }
 .card[data-crumple='2'] .card__paper { transform: scale(.922); filter: url(#crumple-2); }
 .card[data-crumple='3'] .card__paper { transform: scale(.865); filter: url(#crumple-3); }
@@ -244,4 +244,4 @@ p, h1 { margin: 0; }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
 }
 
-@media (prefers-reduced-motion: reduce) { .card, .card__sheet, .card__paper, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }
+@media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }
