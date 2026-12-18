@@ -119,7 +119,7 @@
       const parts = region.split(',').map((s) => s.trim()).filter(Boolean);
       const lines = parts.length > 1 ? [`${parts[0]},`, parts.slice(1).join(', ')] : [parts[0] || 'Field notes', R.fmtDate(x.start_date)];
       $('[data-card-cap]').innerHTML = lines.map((s) => `<span>${R.esc(s)}</span>`).join('');
-      card.querySelector('.sr').textContent = `The Field Book — ${region}`;
+      card.querySelector('.sr').textContent = `The Field Journal — ${region}`;
       const map = $('[data-card-map]');
       if (x.region_shape) { map.dataset.map = x.region_shape; R.fillMaps(card); } else map.classList.add('is-logo');
       fitCap();
