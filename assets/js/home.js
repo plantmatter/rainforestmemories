@@ -1,7 +1,7 @@
 /* Rainforest Memories — 메인 화면 (포스터)
    · 숫자 줄: 공개된 탐사 수 · 기록한 식물 수 (DB)
    · 크림색 카드: 가장 최근 탐사로 이어짐 — 지역 모양(지도) · 지역 이름 두 줄
-   · 스크롤을 내리면 카드가 순서대로 구겨짐 (받은 사진 다섯 장 · 글씨는 SVG filter 로 주름을 따라 휨) */
+   · 스크롤을 내리면 구겨진 카드가 순서대로 펴짐 (받은 사진 다섯 장 · 글씨는 SVG filter 로 주름을 따라 휨) */
 (() => {
   const R = window.RM;
   const $ = (s) => document.querySelector(s);
@@ -46,9 +46,9 @@
     while (size > 9 && wide() > room + .5) { size -= .25; cap.style.setProperty('--cap', size); }
   };
 
-  /* ---------- 스크롤을 내리면 카드가 순서대로 구겨짐 (사장님 지시 2026-12-18) ----------
-     카드 가운데가 화면 아래쪽(75%)에 왔을 때부터 → 화면 위쪽(30%) 또는 페이지 끝까지 = 0(펴짐) → 1 → 2 → 3 → 4
-     올리면 거꾸로 펴짐 · 스톱모션처럼 장이 뚝뚝 바뀜 (서서히 겹치지 않음 · 사장님 지시 2026-12-18 "너무 부드러워") */
+  /* ---------- 스크롤을 내리면 구겨진 카드가 순서대로 펴짐 (사장님 지시 2026-12-18 "반대로 구겨진거에서 펴지게") ----------
+     카드 가운데가 화면 아래쪽(75%)에 왔을 때부터 → 화면 위쪽(30%) 또는 페이지 끝까지 = 4(가장 구겨짐) → 3 → 2 → 1 → 0(펴짐)
+     올리면 거꾸로 다시 구겨짐 · 스크립트가 안 돌면 펴진 카드(0) 그대로 · 스톱모션처럼 장이 뚝뚝 바뀜 (서서히 겹치지 않음 · 사장님 지시 2026-12-18 "너무 부드러워") */
   const card = $('[data-card]');
   if (card) {
     const sheets = [...card.querySelectorAll('.card__sheet')];
@@ -67,7 +67,7 @@
       const start = Math.max(0, Math.min(mid - vh * 0.75, end - 120));
       if (!warmed && y > start - vh) { warmed = true; [1, 2, 3, 4].forEach((k) => { new Image().src = `/assets/img/crumple-map-${k}.png?v=1`; }); }
       const p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : 0;
-      show(p <= 0.04 ? 0 : Math.min(4, 1 + Math.floor((p - 0.04) / 0.24)));
+      show(4 - (p <= 0.04 ? 0 : Math.min(4, 1 + Math.floor((p - 0.04) / 0.24))));
     };
     const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener('scroll', ask, { passive: true });
