@@ -11,7 +11,7 @@
   --cream: #ece6d6;
   --serif: 'Roboto Serif', 'Times New Roman', serif;
   --sans: 'Jost', 'Futura', 'Century Gothic', sans-serif;
-  --script: 'Sacramento', cursive;
+  --script: 'Homemade Apple', cursive;   /* 손글씨 줄 (사장님 지시 2026-12-18 · 후보 8개 중 5번 — 만년필로 적은 현장 메모 느낌) */
   --ease: cubic-bezier(.2, .7, .2, 1);
   /* 아래 띠 · 언어 설정 창 = plantmatter.kr 과 같은 글꼴 · 크기 (사장님 지시 2026-12-18) */
   --pm-font: 'Figtree', 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
@@ -149,8 +149,8 @@ p, h1 { margin: 0; }
 }
 
 .script {
-  left: 0; right: 0; top: calc(548 * var(--u)); text-align: center; white-space: nowrap;
-  font: 400 calc(56 * var(--u))/1 var(--script); transform: skewX(-4deg);
+  left: 0; right: 0; top: calc(565 * var(--u)); text-align: center; white-space: nowrap;   /* 글씨 바닥선은 예전 자리 그대로 */
+  font: 400 calc(30 * var(--u))/1 var(--script);   /* 글꼴이 원래 기울어 있어 따로 기울이지 않음 · 폭은 예전과 같게 */
 }
 .script__line { left: calc(362 * var(--u)); top: calc(584 * var(--u)); width: calc(470 * var(--u)); height: calc(23.5 * var(--u)); }
 
@@ -221,7 +221,7 @@ p, h1 { margin: 0; }
   .title span { display: block; }
   .stamp { left: calc(436 * var(--u)); top: calc(332 * var(--u)); width: calc(104 * var(--u)); }
   .since { top: calc(492 * var(--u)); font-size: calc(19 * var(--u)); }
-  .script { top: calc(540 * var(--u)); font-size: calc(46 * var(--u)); }
+  .script { top: calc(554 * var(--u)); font-size: calc(24 * var(--u)); }
   .script__line { left: calc(110 * var(--u)); top: calc(570 * var(--u)); width: calc(380 * var(--u)); height: calc(19 * var(--u)); }
   .cap1 { top: calc(616 * var(--u)); font-size: calc(15.5 * var(--u)); }
   .cap2 { top: calc(646 * var(--u)); font-size: calc(13.5 * var(--u)); letter-spacing: .12em; }
