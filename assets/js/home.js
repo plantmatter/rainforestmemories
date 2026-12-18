@@ -10,11 +10,11 @@
      아래 띠 오른쪽 = 지금 언어 'READ IN …' → 누르면 오른쪽에서 창이 열림 → 고르고 [적용하기]
      바꾼 언어는 rm.js 가 기기에 기억 (rm-lang) · 버튼 글씨는 메뉴처럼 세 언어 모두 영어 */
   const LT = {
-    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기', search: '검색', searchPh: '기록 검색', go: '검색하기',
+    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기', search: '검색', searchPh: '기록 검색', go: '검색하기', searchOpen: '검색창 열기', searchClose: '검색창 닫기',
       login: '로그인', account: '계정', email: '이메일', pw: '비밀번호', signIn: '로그인', signOut: '로그아웃', wait: '확인하는 중…', ok: '로그인했어요.', bad: '이메일 또는 비밀번호가 맞지 않아요.', err: '로그인하지 못했어요. 잠시 후 다시 해 주세요.', out: '로그아웃했어요.' },
-    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close', search: 'Search', searchPh: 'Search the field notes', go: 'Search',
+    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close', search: 'Search', searchPh: 'Search the field notes', go: 'Search', searchOpen: 'Open search', searchClose: 'Close search',
       login: 'Sign in', account: 'Account', email: 'Email', pw: 'Password', signIn: 'Sign in', signOut: 'Sign out', wait: 'Checking…', ok: 'You are signed in.', bad: 'Wrong email or password.', err: 'Could not sign in. Please try again later.', out: 'You are signed out.' },
-    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる', search: '検索', searchPh: '記録を検索', go: '検索する',
+    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる', search: '検索', searchPh: '記録を検索', go: '検索する', searchOpen: '検索を開く', searchClose: '検索を閉じる',
       login: 'ログイン', account: 'アカウント', email: 'メールアドレス', pw: 'パスワード', signIn: 'ログイン', signOut: 'ログアウト', wait: '確認中…', ok: 'ログインしました。', bad: 'メールアドレスまたはパスワードが正しくありません。', err: 'ログインできませんでした。しばらくしてからもう一度お試しください。', out: 'ログアウトしました。' },
   };
   const drawer = $('#lang-drawer'); const opener = $('[data-lang-open]'); const sel = $('#lang-select');
@@ -23,7 +23,7 @@
     $('[data-lang-label]').textContent = L.btn;
     drawer.querySelectorAll('[data-l]').forEach((el) => { el.textContent = L[el.dataset.l]; });
     drawer.querySelector('.drawer__close').setAttribute('aria-label', L.close);
-    const sq = $('[data-srch-q]'); if (sq) { sq.placeholder = L.searchPh; sq.setAttribute('aria-label', L.search); $('[data-srch-go]').setAttribute('aria-label', L.go); $('[data-srch-tab]').setAttribute('aria-label', L.search); }
+    const sq = $('[data-srch-q]'); if (sq) { sq.placeholder = L.searchPh; sq.setAttribute('aria-label', L.search); $('[data-srch-go]').setAttribute('aria-label', L.go); }   // 택 이름(열기 · 닫기)은 아래 검색에서
   };
   const setDrawer = (open) => {
     drawer.classList.toggle('is-open', open);
@@ -38,42 +38,122 @@
   drawLang();
   R.onLang(drawLang);
 
-  /* ---------- 검색 탭 (사장님 지시 2026-12-18 "누르면 내려오게" → "아니 모션을 적용하라고") ----------
-     맨 위 노란 탭을 누르면 tab → o1 → o2 → o3 → card : 탭을 당겨 천이 팽팽하게 내려와 검색 카드가 됨
-     다시 탭(이제 카드 아래) · Esc · 바깥을 누르면 card → c1 → c2 → c3 → tab : 천이 뭉치며 올라감 (열 때 · 닫을 때 장면이 다름 · 받은 사진)
-     스톱모션처럼 한 장 0.14초 (처음 0.11 → "조금만 더 느리게" 0.16 → "0.14초로") · 움직이는 도중 반대로 누르면 같은 높이의 다른 장면에서 되돌아감
-     움직임 줄이기 설정이면 바로 펼치고 접음 */
-  let srchClose = () => {}; let lgnClose = () => {};   // 검색 · 로그인은 하나만 열림
+  /* ---------- 검색 = 린넨 (사장님 지시 2026-12-18 "모바일 웹 이거로 각각 변경" — 받은 '린넨 검색창' PC · 모바일 파일의 움직임 그대로) ----------
+     맨 위 노란 천 택을 누르거나 아래로 당기면 closed → pull-1 → pull-2 → pull-3 → open : 천이 당겨져 내려와 검색 칸이 됨
+     다시 택 · Esc · 바깥을 누르면 open → fold-3 → fold-2 → fold-1 → closed : 천이 접히며 올라감 (장면 = 사장님이 보내 주신 사진 8장씩 · "모바일 이거로 정정" · "PC는 이거로 변경")
+     스톱모션: 한 장씩 뚝뚝 (사이를 잇지 않음) · 한 장 머무는 시간 = 받은 파일 그대로 (열 때 0.09 · 0.08 · 0.12초 · 닫을 때 0.13 · 0.10 · 0.08초)
+     움직이는 도중 반대로 누르면 같은 높이의 다른 장면에서 되돌아감 · 택을 끌면 손가락 높이에 가장 가까운 장면까지 한 장씩 따라가고, 놓으면 아래로 끌었으면 열림 · 위로 끌었으면 닫힘
+     택 누르는 자리 = 장면마다 사진 속 택 아래 끝 (EDGE · 판 높이의 %) · 움직임 줄이기 설정이면 바로 펼치고 접음 · 검색 · 로그인은 하나만 열림 */
+  let srchClose = () => {}; let lgnClose = () => {};
   const srch = $('[data-srch]');
   if (srch) {
-    const tab = $('[data-srch-tab]'); const q = $('[data-srch-q]');
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
-    // 높이 0(닫힘) ~ 4(열림) · 1 ~ 3 은 내려갈 때 o1 ~ o3 · 올라갈 때 c3 ~ c1 (같은 높이끼리 짝)
-    const frame = (p, dir) => (p === 0 ? 'tab' : p === 4 ? 'card' : dir > 0 ? `o${p}` : `c${4 - p}`);
-    let pos = 0; let goal = 0; let timer = 0;
-    const warm = () => srch.classList.add('is-warm');
-    const run = () => {
-      if (pos === goal) { if (pos === 4) { srch.classList.add('is-open'); q.focus({ preventScroll: true }); } return; }
-      const dir = goal > pos ? 1 : -1;
-      pos = still.matches ? goal : pos + dir;
-      srch.dataset.f = frame(pos, dir);
-      timer = setTimeout(run, 140);
+    const sheet = srch.querySelector('.field-pull__sheet');
+    const pics = {}; sheet.querySelectorAll('picture').forEach((p) => { pics[p.dataset.pose] = p; });
+    const grip = $('[data-srch-tab]'); const form = $('#field-search'); const input = $('[data-srch-q]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = matchMedia('(max-width: 819px)');
+    // 높이 0(닫힘) ~ 4(열림) · [펼칠 때 장면, 접을 때 장면]
+    const POSES = [['closed', 'pull-1', 'pull-2', 'pull-3', 'open'], ['closed', 'fold-1', 'fold-2', 'fold-3', 'open']];
+    const HOLD = { closed: 0, 'pull-1': 90, 'pull-2': 80, 'pull-3': 120, open: 0, 'fold-3': 130, 'fold-2': 100, 'fold-1': 80 };
+    const EDGE = {   // 사진 속 택 아래 끝 (판 높이의 % · 사진에서 잰 값 = 받은 파일 값과 같음)
+      pc: [[15.43, 35.71, 65.56, 90.31, 98.98], [15.43, 26.15, 54.59, 83.93, 98.98]],
+      mo: [[10.65, 32.04, 63.43, 89.54, 98.61], [10.65, 21.94, 51.85, 82.78, 98.61]],
     };
-    const go = (open) => {
-      warm(); goal = open ? 4 : 0; tab.setAttribute('aria-expanded', String(open)); clearTimeout(timer);
-      if (open) lgnClose();
-      if (!open) { if (srch.contains(document.activeElement)) tab.focus({ preventScroll: true }); srch.classList.remove('is-open'); }
-      run();
+    const stops = (folding) => EDGE[mobile.matches ? 'mo' : 'pc'][folding];
+    let warmed = false;
+    const warm = () => {   // 닫힌 장면 말고는 택에 손이 가면(또는 페이지가 다 뜨고 1.5초 뒤) 받아 둠
+      if (warmed) return; warmed = true;
+      sheet.querySelectorAll('source[data-srcset]').forEach((so) => { so.srcset = so.dataset.srcset; so.removeAttribute('data-srcset'); });
+      sheet.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); if (im.decode) im.decode().catch(() => {}); });
     };
-    srchClose = () => { if (goal !== 0) go(false); };
-    tab.addEventListener('click', () => go(goal !== 4));
-    tab.addEventListener('pointerenter', warm); tab.addEventListener('focus', warm);
-    addEventListener('load', () => setTimeout(warm, 1500));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && goal === 4) go(false); });
-    document.addEventListener('pointerdown', (e) => {
-      if (goal === 4 && !e.target.closest('.srch__hit, .srch__form, .srch__tab')) go(false);
+    let direction = 0; let hold = 0; let cur = pics.closed;
+    let index = 0; let target = 0; let goal = 0; let open = false; let timer = 0; let drag = null;
+    let focusAtEnd = false; let ignoreClick = false; let lastChange = -Infinity;
+    const label = () => { const l = LT[R.lang] || LT.en; grip.setAttribute('aria-label', open ? l.searchClose : l.searchOpen); };
+    const show = (i) => {
+      index = i;
+      const pose = POSES[direction][i]; const p = pics[pose];
+      if (p !== cur) { cur.classList.remove('is-on'); p.classList.add('is-on'); cur = p; }
+      hold = HOLD[pose];
+      sheet.style.setProperty('--edge', `${stops(direction)[i]}%`);
+    };
+    const active = (on) => { form.inert = !on; srch.toggleAttribute('data-open', on); };
+    const finish = () => {
+      const next = index === 4; const changed = open !== next;
+      open = next; active(open);
+      grip.setAttribute('aria-expanded', String(open)); label();
+      if (focusAtEnd) (open ? input : grip).focus({ preventScroll: true });
+      if (changed) srch.dispatchEvent(new CustomEvent('field-toggle', { detail: { open } }));
+    };
+    const pause = () => { clearTimeout(timer); timer = 0; };
+    const advance = () => {   // 한 번에 한 장씩만 (빨리 끌어도)
+      timer = 0;
+      if (reduced.matches) show(goal);
+      if (index !== goal) {
+        const remaining = hold - (performance.now() - lastChange);
+        if (remaining > 0.5) { timer = setTimeout(advance, Math.ceil(remaining)); return; }
+        direction = Number(goal < index);
+        show(index + Math.sign(goal - index));
+        lastChange = performance.now();
+      }
+      if (index !== goal) timer = setTimeout(advance, hold);
+      else if (!drag) finish();
+    };
+    const settle = (to, focus = true) => {
+      pause(); target = goal = to; focusAtEnd = focus;
+      if (target) { warm(); lgnClose(); } else input.blur();
+      active(false); advance();
+    };
+    srchClose = () => { if (target || index) settle(0, false); };
+    grip.addEventListener('pointerdown', (e) => {
+      warm();
+      if (e.button !== 0 || drag) return;
+      pause(); ignoreClick = false;
+      drag = { id: e.pointerId, y: e.clientY, initial: stops(direction)[index], h: sheet.getBoundingClientRect().height, moved: false };
+      grip.setPointerCapture(e.pointerId);
     });
-    $('#srch-form').addEventListener('submit', (e) => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } });
+    grip.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const delta = e.clientY - drag.y;
+      if (!drag.moved && Math.abs(delta) < 9) return;
+      drag.moved = true;
+      if (reduced.matches) return;
+      const levels = stops(+(delta < 0));
+      const pos = drag.initial + 100 * delta / drag.h;
+      goal = levels.reduce((best, y, i) => (Math.abs(y - pos) < Math.abs(levels[best] - pos) ? i : best), 0);
+      if (goal) lgnClose();
+      active(false);
+      if (!timer) advance();
+    });
+    const release = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dy = e.clientY - drag.y; const { moved } = drag;
+      drag = null;
+      if (e.type !== 'pointerup') { settle(target, false); return; }
+      if (moved || Math.abs(dy) >= 9) { ignoreClick = true; settle(Math.abs(dy) < 9 ? target : dy > 0 ? 4 : 0); }
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => grip.addEventListener(n, release));
+    grip.addEventListener('click', (e) => {
+      if (ignoreClick && e.detail !== 0) { ignoreClick = false; return; }
+      settle(target === 4 ? 0 : 4);
+    });
+    grip.addEventListener('pointerenter', warm); grip.addEventListener('focus', warm);
+    addEventListener('load', () => setTimeout(warm, 1500));
+    document.addEventListener('keydown', (e) => {
+      if ((target || index || drag) && e.key === 'Escape') { e.preventDefault(); ignoreClick = !!drag; drag = null; settle(0); }
+    });
+    document.addEventListener('pointerdown', (e) => { if (target && !srch.contains(e.target) && !drag) settle(0, false); });
+    form.addEventListener('submit', (e) => {   // 검색 결과 화면(/search/?q=…)은 아직 없음
+      e.preventDefault();
+      const query = input.value.trim();
+      if (!query) { input.focus(); return; }
+      srch.dispatchEvent(new CustomEvent('field-search', { bubbles: true, detail: { query } }));
+      location.href = `/search/?q=${encodeURIComponent(query)}`;
+    });
+    reduced.addEventListener('change', () => { if (!drag) settle(target, false); });
+    mobile.addEventListener('change', () => sheet.style.setProperty('--edge', `${stops(direction)[index]}%`));
+    R.onLang(label);
+    show(0); active(false); label();
   }
 
   /* ---------- 로그인 탭 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지") ----------

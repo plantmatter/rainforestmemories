@@ -14,27 +14,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Homemade+Apple&family=Figtree:wght@300&family=Noto+Sans+KR:wght@300&family=Noto+Sans+JP:wght@300&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=50">
+<link rel="stylesheet" href="/assets/css/home.css?v=51">
 </head>
 <body class="home" data-page="home">
 
 <!-- 위 띠 -->
 <div class="band band--top" aria-hidden="true"><div class="band__in"></div></div>
 
-<!-- 검색 = 맨 위 노란 탭 → 누르면 천이 당겨져 내려와 검색 카드가 됨 · 닫으면 천이 뭉치며 올라감 (사장님 지시 2026-12-18 "아니 모션을 적용하라고" · 받은 장면 사진 PC · 모바일 따로 · tools/make_search_frames.py · home.js) -->
-<div class="srch" data-srch data-f="tab">
-  <div class="srch__in">
-    <span class="srch__f srch__f--tab" aria-hidden="true"></span><span class="srch__f srch__f--o1" aria-hidden="true"></span><span class="srch__f srch__f--o2" aria-hidden="true"></span><span class="srch__f srch__f--o3" aria-hidden="true"></span><span class="srch__f srch__f--card" aria-hidden="true"></span><span class="srch__f srch__f--c1" aria-hidden="true"></span><span class="srch__f srch__f--c2" aria-hidden="true"></span><span class="srch__f srch__f--c3" aria-hidden="true"></span>
-    <span class="srch__hit" aria-hidden="true"></span>
-    <form class="srch__form" id="srch-form" role="search" action="/search/" method="get">
-      <input class="srch__q" type="search" name="q" autocomplete="off" enterkeyhint="search" data-srch-q>
-      <button class="srch__go" type="submit" data-srch-go></button>
+<!-- 검색 = 린넨 — 맨 위 노란 천 택을 누르거나 아래로 당기면 린넨이 내려와 검색 칸이 됨 · 닫으면 천이 접히며 올라감
+     (사장님 지시 2026-12-18 "모바일 웹 이거로 각각 변경" — 받은 '린넨 검색창' PC · 모바일 파일 · 장면 사진 "모바일 이거로 정정" · "PC는 이거로 변경" · home.css .field-pull · home.js 검색)
+     장면 8장 (택까지 그려진 투명 사진 · PC 2000×784 · 모바일 1458×1080 · 화면 폭 819px 이하 = 모바일) — 닫힌 장면만 바로 받고 나머지는 택에 손이 가면 받음 -->
+<div class="field-pull" data-srch>
+  <div class="field-pull__sheet">
+    <picture class="is-on" data-pose="closed"><source media="(max-width: 819px)" srcset="/assets/img/linen-mo-closed.webp?v=1"><img src="/assets/img/linen-pc-closed.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="pull-1"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-pull-1.webp?v=1"><img data-src="/assets/img/linen-pc-pull-1.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="pull-2"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-pull-2.webp?v=1"><img data-src="/assets/img/linen-pc-pull-2.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="pull-3"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-pull-3.webp?v=1"><img data-src="/assets/img/linen-pc-pull-3.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="open"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-open.webp?v=1"><img data-src="/assets/img/linen-pc-open.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="fold-3"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-fold-3.webp?v=1"><img data-src="/assets/img/linen-pc-fold-3.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="fold-2"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-fold-2.webp?v=1"><img data-src="/assets/img/linen-pc-fold-2.webp?v=1" alt="" draggable="false"></picture>
+    <picture data-pose="fold-1"><source media="(max-width: 819px)" data-srcset="/assets/img/linen-mo-fold-1.webp?v=1"><img data-src="/assets/img/linen-pc-fold-1.webp?v=1" alt="" draggable="false"></picture>
+    <button class="field-pull__grip" type="button" aria-controls="field-search" aria-expanded="false" data-srch-tab></button>
+    <form class="field-pull__form" id="field-search" role="search" action="/search/" method="get" inert>
+      <input type="search" name="q" autocomplete="off" enterkeyhint="search" data-srch-q>
+      <button type="submit" data-srch-go></button>
     </form>
-    <button class="srch__tab" type="button" aria-controls="srch-form" aria-expanded="false" data-srch-tab></button>
   </div>
 </div>
 
-<!-- 로그인 = 노란 검색 탭 옆 빨간 탭 → 누르면 노트 종이가 내려와 로그인 칸이 됨 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지" · 받은 사진 PC · 모바일 따로 · tools/make_login_frames.py · home.js)
+<!-- 로그인 = 노란 천 택(검색) 옆 빨간 탭 → 누르면 노트 종이가 내려와 로그인 칸이 됨 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지" · 받은 사진 PC · 모바일 따로 · tools/make_login_frames.py · home.js)
      관리자 로그인 (Supabase Auth · rm.js auth) — 관리자 페이지는 아직 없음 -->
 <div class="lgn" data-lgn data-f="tab">
   <div class="lgn__in">
@@ -175,6 +183,6 @@
 </div>
 
 <script src="/assets/js/rm.js?v=4"></script>
-<script src="/assets/js/home.js?v=18"></script>
+<script src="/assets/js/home.js?v=19"></script>
 </body>
 </html>

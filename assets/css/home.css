@@ -47,48 +47,40 @@ p, h1 { margin: 0; }
   background: url(/assets/img/band-olive.webp?v=2) center bottom / cover no-repeat;
   filter: drop-shadow(0 2px 3px rgba(20, 26, 16, .28));
 }
-/* 검색 = 맨 위 노란 탭 → 누르면 천이 당겨져 내려와 검색 카드가 되고, 닫으면 천이 뭉치며 올라감 (사장님 지시 2026-12-18 "누르면 내려오게" → "아니 모션을 적용하라고")
-   그림 = 받은 장면 사진 (PC · 모바일 따로) 원본 그대로 + 그림자 (tools/make_search_frames.py) · 한 판 위 같은 자리 · 판 가로 = PC 1243.8 u (포스터 1200 u + 그림자) · 모바일 643.6 u
-   data-f = tab(닫힘) → o1 → o2 → o3 → card(열림) · 닫을 때 card → c1 → c2 → c3 → tab (열 때 · 닫을 때 장면이 다름) · 한 장 0.14초 (home.js)
-   안쪽 자리는 판 기준 % (도구가 찍어 준 값) · 판이 화면 밖으로 나가도 옆으로 밀리지 않게 .srch 가 잘라 냄 · 탭 · 검색 칸 · 화살표만 누를 수 있음 */
-/* PC 크기 = 받은 판의 83.6% (--sk · 가운데 기준) = 천 네 변이 다 보이는 가장 큰 크기: 천 윗단은 화면 위 끝 바로 아래 · 아래 끝은 도마뱀 로고 바로 위 (334 u)
-   (사장님 지시 2026-12-18: 처음엔 포스터 폭 → "PC 버젼 검색창 크기 줄여줄 수 있어?" 70% → "린넨 화면에 꽉 차게 조절" 화면 폭 103% · 윗단은 화면 밖
-    → "아니 너무 꽉차. 린넨 사면이 다 보이게 해" 이 크기) · 빨간 로그인 탭 · 종이도 같은 배율 · 노란 탭 옆 같은 자리 (아래 .lgn) */
-:root { --sk: .836; }
-.srch { position: absolute; left: 0; top: 0; width: 100%; height: calc(514.2 * var(--u) * var(--sk)); overflow: hidden; z-index: 30; pointer-events: none; }
-.srch__in { position: absolute; top: 0; left: calc(50% - 614.75 * var(--u) * var(--sk)); width: calc(1243.8 * var(--u) * var(--sk)); height: 100%; }
-.srch__f { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; visibility: hidden; }
-.srch[data-f='tab'] .srch__f--tab, .srch[data-f='o1'] .srch__f--o1, .srch[data-f='o2'] .srch__f--o2, .srch[data-f='o3'] .srch__f--o3,
-.srch[data-f='card'] .srch__f--card, .srch[data-f='c1'] .srch__f--c1, .srch[data-f='c2'] .srch__f--c2, .srch[data-f='c3'] .srch__f--c3 { visibility: visible; }
-.srch__f--tab { background-image: url(/assets/img/search-pc-tab.webp?v=1); }
-/* 나머지는 탭에 다가가거나 페이지가 다 뜬 뒤에 받음 */
-.srch.is-warm .srch__f--o1 { background-image: url(/assets/img/search-pc-o1.webp?v=1); }
-.srch.is-warm .srch__f--o2 { background-image: url(/assets/img/search-pc-o2.webp?v=1); }
-.srch.is-warm .srch__f--o3 { background-image: url(/assets/img/search-pc-o3.webp?v=1); }
-.srch.is-warm .srch__f--card { background-image: url(/assets/img/search-pc-card.webp?v=1); }
-.srch.is-warm .srch__f--c1 { background-image: url(/assets/img/search-pc-c1.webp?v=1); }
-.srch.is-warm .srch__f--c2 { background-image: url(/assets/img/search-pc-c2.webp?v=1); }
-.srch.is-warm .srch__f--c3 { background-image: url(/assets/img/search-pc-c3.webp?v=1); }
-.srch__tab { position: absolute; left: 74.87%; top: 0; width: 3.28%; height: 10.27%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
-.srch.is-open .srch__tab { top: 74.91%; width: 3.38%; height: 15.17%; }
-.srch:not([data-f='tab']):not([data-f='card']) .srch__tab { pointer-events: none; outline: none; }   /* 움직이는 동안은 누를 수 없고 초점 테두리도 천 위에 뜨지 않게 */
-.srch__tab:focus-visible { outline: 1.5px dashed var(--ink-deep); outline-offset: 3px; }
-.srch__hit { position: absolute; left: 1.83%; top: 1.05%; width: 95.13%; height: 89.03%; display: none; pointer-events: auto; }   /* 펼쳐진 종이를 눌러도 아래 화면이 눌리지 않게 */
-.srch.is-open .srch__hit { display: block; }
-.srch__form { position: absolute; left: 22.77%; top: 36.87%; width: 51.52%; height: 15.87%; visibility: hidden; pointer-events: auto; }
-.srch.is-open .srch__form { visibility: visible; }
-.srch__q { position: absolute; left: 4.5%; right: 17%; top: 0; height: 100%; width: auto; padding: 0; border: 0; background: none; outline: none; -webkit-appearance: none; appearance: none;
-  font: 400 max(15px, calc(22 * var(--u) * var(--sk)))/1.2 var(--sans); letter-spacing: .02em; color: var(--ink-deep); }
-.srch__q::placeholder { color: var(--ink); opacity: .45; }
-.srch__q::-webkit-search-cancel-button { display: none; }
-.srch__go { position: absolute; right: 0; top: 0; width: 16%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.srch__go:focus-visible { outline: 1.5px dashed var(--ink-deep); outline-offset: -6px; }
+/* 검색 = 린넨 (사장님 지시 2026-12-18 "모바일 웹 이거로 각각 변경" — 받은 '린넨 검색창' PC · 모바일 파일 그대로 · 장면 사진은 "모바일 이거로 정정" · "PC는 이거로 변경" 8장씩)
+   맨 위 노란 천 택(돋보기 자수)을 누르거나 아래로 당기면 린넨이 내려와 검색 칸이 됨 · 닫으면 천이 접히며 올라감 — 장면 = 택까지 그려진 투명 사진 한 장씩 (home.js 검색)
+   closed(택만) → pull-1 → pull-2 → pull-3 → open · 닫을 때 open → fold-3 → fold-2 → fold-1 → closed (열 때 · 닫을 때 장면이 다름) · 사이를 부드럽게 잇지 않음 (스톱모션)
+   판 가로 = 받은 파일 그대로 PC min(1000px, 98vw, 139vh) · 모바일 min(98vw, 81vh) (--linen-w · 로그인 빨간 탭도 이 값을 따라감)
+   택 누르는 자리 = 장면마다 사진 속 택 아래 끝(--edge · home.js 가 바꿈) · 검색 칸 · 화살표 자리 = 받은 파일 값 · 판 = 페이지 맨 위 (스크롤하면 같이 올라감) */
+:root { --linen-w: min(1000px, 98vw, 139vh); }
+.field-pull { position: absolute; top: 0; left: 50%; width: var(--linen-w); transform: translateX(-50%); z-index: 30; pointer-events: none; color: #293923; }
+.field-pull__sheet { position: relative; width: 100%; aspect-ratio: 2000 / 784; overflow: hidden; --edge: 15.43%; }
+.field-pull picture { position: absolute; inset: 0; visibility: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.field-pull picture.is-on { visibility: visible; }
+.field-pull picture img { display: block; width: 100%; height: 100%; }
+.field-pull[data-open] picture.is-on { pointer-events: auto; }   /* 펼친 천을 눌러도 아래 화면이 눌리지 않게 */
+.field-pull button, .field-pull input { -webkit-appearance: none; appearance: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; box-shadow: none; }
+.field-pull button { cursor: pointer; }
+.field-pull button:focus-visible { outline: 2px dashed #48593b; outline-offset: -3px; }
+.field-pull__grip { position: absolute; left: 78.15%; width: 5.4%; top: max(0px, calc(var(--edge) - max(48px, 18%))); height: 18%; min-width: 48px; min-height: 48px; transform: translateX(-50%);
+  pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab; }
+.field-pull__grip:active { cursor: grabbing; }
+.field-pull__form { position: absolute; inset: 42.62% 27.95% auto 26.05%; height: 12.72%; display: flex; align-items: center; margin: 0; visibility: hidden; pointer-events: none; }
+.field-pull[data-open] .field-pull__form { visibility: visible; pointer-events: auto; }
+.field-pull__form:focus-within { background: rgba(255, 247, 218, .10); border-radius: 1px; }
+.field-pull__form:has(input:focus-visible) { box-shadow: inset 0 0 0 1px #49533338; }
+.field-pull__form input { flex: 1; width: 87%; min-width: 0; height: 94%; min-height: 36px; padding: 0 3%; outline: none; caret-color: #2d3a28;
+  font: 400 clamp(16px, 1.7vw, 18px)/1.15 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; }
+:root:lang(ja) .field-pull__form input { font-family: 'Pretendard', 'Noto Sans JP', system-ui, sans-serif; }
+.field-pull__form input::placeholder { color: #5b5a44; opacity: .82; }
+.field-pull__form input::-webkit-search-cancel-button { display: none; }
+.field-pull__form button { flex-shrink: 0; width: 13%; height: 100%; min-width: 44px; min-height: 44px; }
 
 /* 로그인 = 노란 검색 탭 옆 빨간 탭 → 누르면 노트 종이가 위에서 내려옴 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지")
    그림 = 받은 사진 두 장(닫힘 = 테이프 + 빨간 탭 · 열림 = 난초 붙은 노트 종이 · PC = 탭이 종이 안쪽 · 모바일 = 탭이 오른쪽 아래 귀퉁이 — 사장님이 고름) 원본 + 그림자 (tools/make_login_frames.py)
-   PC 판 341.1 × 432.6 --lu (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 옆 — 검색 판이 70% 이던 때 맞춘 값)
-     --lu = 검색 판과 같은 배율 (--u × --sk / .7 · 사장님 지시 2026-12-18 "로그인창도 같이 위치 비율 수정") · 단, 펼친 종이 + 아래 탭이 화면 높이 안에 들어오게 그보다 작아질 수 있음
-     빨간 탭 왼쪽 = 노란 탭 왼쪽 + 57.93 × --u × --sk (검색 배율을 따라감) · 모바일 판 479.9 × 612.4 u (빨간 탭은 노란 탭보다 아주 조금 큼 · 노란 탭 오른쪽 14 u 옆)
+   PC 판 341.1 × 432.6 --lu · 모바일 판 479.9 × 612.4 --lu — --lu 는 린넨 판 가로(--linen-w)를 따라감 (사장님 지시 2026-12-18 "로그인창도 같이 위치 비율 수정" · 린넨 검색으로 바꿀 때 노란 천 택에 맞춤)
+     빨간 탭 = 노란 천 택 바로 오른쪽 · 폭은 택보다 아주 조금 큼 (PC 1.04배 · 택 폭의 37% 띄움 · 모바일 1.09배 · 33% 띄움 = 예전 노란 탭과 맞춘 비율 그대로)
+     PC 는 펼친 종이 + 아래 탭이 화면 높이 안에 들어오게 그보다 작아질 수 있음
    모바일 크기 = 사진 전체(종이 포함)를 같은 비율로 — 처음(종이가 화면 폭을 거의 채움)과 탭을 노란 탭에 맞춘 크기의 딱 중간
    (사장님 지시 2026-12-18 "크기 얼추 맞춰줘" → "전체 비율을 줄여서" → "종이가 너무 작다 · 딱 중간으로") · 입력 글씨는 16px
    그다음 "포스트잇 크기는 노란색이랑 비슷하게" → 테이프 + 빨간 탭만 71% → "아주 조금만 더 크게" 78% 로 줄임 (종이 위 원래 테이프 자리는 옆 종이로 덮고 귀퉁이 쪽 종이 끝을 비스듬히 이음 · make_login_frames.py shrink_tab)
@@ -96,8 +88,8 @@ p, h1 { margin: 0; }
    검색 탭처럼 한 장 0.14초 · 열 때 tab → o1 → o2 → o3 → page · 닫을 때 page → c1 → c2 → c3 → tab (손으로 옮긴 듯 장마다 조금씩 다르게 기울임)
    각 장 = 종이 그림을 --drop 의 몇 %만큼 올려 둔 자리 (100% = 종이 아래 탭이 닫힌 탭 자리) · 사이를 부드럽게 잇지 않음 (transition 없음)
    두 줄 = 이메일 · 비밀번호 칸 · 그 아래 [로그인 →] · 열려 있을 때 검색을 열면 닫힘 (반대도) */
-.lgn { --lu: min(calc(var(--u) * var(--sk) / .7), calc((100vh - 16px) / 392)); --drop: 76.63%; position: absolute; left: 0; top: 0; width: 100%; height: calc(432.6 * var(--lu)); overflow: hidden; z-index: 31; pointer-events: none; }
-.lgn__in { position: absolute; top: 0; left: calc(50% + 374.41 * var(--u) * var(--sk) - 240.95 * var(--lu)); width: calc(341.1 * var(--lu)); height: 100%; }
+.lgn { --lu: min(calc(var(--linen-w) * .0012732), calc((100vh - 16px) / 392)); --drop: 76.63%; position: absolute; left: 0; top: 0; width: 100%; height: calc(432.6 * var(--lu)); overflow: hidden; z-index: 31; pointer-events: none; }
+.lgn__in { position: absolute; top: 0; left: calc(50% + var(--linen-w) * .31441 - 240.63 * var(--lu)); width: calc(341.1 * var(--lu)); height: 100%; }
 .lgn__f { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; visibility: hidden; }
 .lgn[data-f='tab'] .lgn__f--tab, .lgn:not([data-f='tab']) .lgn__f--page { visibility: visible; }
 .lgn__f--tab { background-image: url(/assets/img/login-pc-tab.webp?v=1); }
@@ -306,32 +298,21 @@ p, h1 { margin: 0; }
   .drawer__head { height: 72px; }
   .band--bot .band__in { flex-direction: column; justify-content: center; gap: 8px; height: 76px; font-size: 13px; }
 
-  .srch { height: calc(488.1 * var(--u)); }
-  .srch__in { left: calc(50% - 314 * var(--u)); width: calc(643.6 * var(--u)); }
-  .srch__f--tab { background-image: url(/assets/img/search-mo-tab.webp?v=1); }
-  .srch.is-warm .srch__f--o1 { background-image: url(/assets/img/search-mo-o1.webp?v=1); }
-  .srch.is-warm .srch__f--o2 { background-image: url(/assets/img/search-mo-o2.webp?v=1); }
-  .srch.is-warm .srch__f--o3 { background-image: url(/assets/img/search-mo-o3.webp?v=1); }
-  .srch.is-warm .srch__f--card { background-image: url(/assets/img/search-mo-card.webp?v=1); }
-  .srch.is-warm .srch__f--c1 { background-image: url(/assets/img/search-mo-c1.webp?v=1); }
-  .srch.is-warm .srch__f--c2 { background-image: url(/assets/img/search-mo-c2.webp?v=1); }
-  .srch.is-warm .srch__f--c3 { background-image: url(/assets/img/search-mo-c3.webp?v=1); }
-  .srch__tab { left: 70.46%; width: 5.18%; height: 9.61%; }
-  .srch__tab::after { content: ''; position: absolute; inset: -6px -10px; }   /* 손가락으로 누르기 쉽게 */
-  .srch.is-open .srch__tab { top: 76.98%; width: 5.31%; height: 12.48%; }
-  .srch__hit { left: 4.09%; top: 1.18%; width: 89.64%; height: 88.28%; }
-  .srch__form { left: 15.41%; top: 33.22%; width: 64.77%; height: 12.65%; }
-  .srch__q { font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
+  :root { --linen-w: min(98vw, 81vh); }
+  .field-pull__sheet { aspect-ratio: 1458 / 1080; --edge: 10.65%; }
+  .field-pull__grip { left: 76%; width: 9%; height: 21%; top: max(0px, calc(var(--edge) - max(48px, 20%))); }
+  .field-pull__form { inset: 37.2% 19.3% auto 17.1%; height: 12.45%; }
+  .field-pull__form input { font-size: 16px; padding-left: 5%; }   /* 16px 아래면 아이폰이 확대함 */
 
-  .lgn { --drop: 76.46%; height: calc(612.4 * var(--u)); }
-  .lgn__in { left: calc(50% - 188.9 * var(--u)); width: calc(479.9 * var(--u)); }   /* 빨간 탭 = 노란 탭 오른쪽 14 u 옆 */
+  .lgn { --lu: calc(var(--linen-w) * .0017432); --drop: 76.46%; height: calc(612.4 * var(--lu)); }
+  .lgn__in { left: calc(50% + var(--linen-w) * .31136 - 374.8 * var(--lu)); width: calc(479.9 * var(--lu)); }   /* 빨간 탭 = 노란 천 택 바로 오른쪽 */
   .lgn__f--tab { background-image: url(/assets/img/login-mo-tab.webp?v=6); }
   .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-mo-page.webp?v=6); }
   .lgn__tab { left: 78.29%; width: 7.66%; height: 11.24%; }
   .lgn__tab::after { content: ''; position: absolute; inset: -4px -8px -10px -4px; }   /* 작은 탭도 손가락으로 누르기 쉽게 (왼쪽은 노란 탭 쪽이라 조금만) */
   .lgn.is-open .lgn__tab { top: 81.62%; height: 6.07%; }
   .lgn__hit { left: 4.46%; top: 1.52%; width: 87.31%; height: 86.18%; }
-  .lgn__title { left: 17.1%; top: 14.5%; font-size: calc(32 * var(--u)); }
+  .lgn__title { left: 17.1%; top: 14.5%; font-size: calc(32 * var(--lu)); }
   .lgn__field, .lgn__who { left: 17.1%; width: 63%; font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
   .lgn__field--email, .lgn__who { top: 30.4%; }
   .lgn__field--pw { top: 43.8%; }
