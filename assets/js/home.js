@@ -34,30 +34,6 @@
   drawLang();
   R.onLang(drawLang);
 
-  /* ---------- 찢긴 아래 끝 ---------- */
-  const rand = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  /* 부드러운 잡음(값 잡음) 여러 겹 = 크게 뜯긴 물결 + 잘게 일어난 결 */
-  const noise1 = (r, k) => { const v = Array.from({ length: k + 2 }, r); return (t) => { const x = t * k; const i = Math.floor(x); const f = x - i; const s = f * f * (3 - 2 * f); return v[i] * (1 - s) + v[i + 1] * s - .5; }; };
-  const tear = (seed, base) => {
-    const r = rand(seed);
-    const big = noise1(r, 4); const mid = noise1(r, 17); const small = noise1(r, 70);
-    const n = 220; const pts = [];
-    for (let i = 0; i <= n; i++) {
-      const t = i / n;
-      const y = base + big(t) * 3.2 + mid(t) * 1.8 + small(t) * 1.1 + (r() - .5) * .45;
-      pts.push([100 - t * 100 + (r() - .5) * .25, y]);
-    }
-    return pts;
-  };
-  const paperEdge = tear(7, 94.4);
-  /* 찢긴 곳 아래로 드러난 흰 종이 결 (폭이 고르지 않게) */
-  const rimR = rand(31); const rimW = noise1(rimR, 23);
-  const rimEdge = paperEdge.map(([x, y], i) => [x, y + .7 + (rimW(i / paperEdge.length) + .5) * 1.6 + rimR() * .5]);
-  const poly = (edge) => `polygon(0% 0%, 100% 0%, ${edge.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(', ')})`;
-  const paper = $('.card__paper'); const rim = $('.card__rim');
-  if (paper) paper.style.clipPath = poly(paperEdge);
-  if (rim) rim.style.clipPath = poly(rimEdge);
-
   /* ---------- 카드 지역 이름 칸이 테두리 안에 들어가게 글씨 크기 맞춤 ---------- */
   const fitCap = () => {
     const cap = $('[data-card-cap]'); if (!cap) return;
