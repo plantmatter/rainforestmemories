@@ -5,7 +5,7 @@
 - 꽉 채우려 하지 말고 확대해서 — 빈 곳(투명 바깥 · 둥근 귀퉁이)이 안 보이게 (사장님 지시 2026-12-18)
   → 왼쪽 · 오른쪽 · 위는 카드 둘레 80px(바랜 가장자리 · 닳은 귀퉁이 · 둥근 귀퉁이)를 잘라 낸 안쪽 종이만
 - **아래는 카드의 실제 가장자리까지 그대로** (사장님 지시 2026-12-18 "여기 마감은 종이 질감이 살아있게 · 바로 직전에 준 거 써")
-  — 바랜 노란 띠 · 끝의 갈색 선 · 부드럽게 빠지는 끝(알파)이 종이 판 맨 아래가 됨
+  — 바랜 노란 띠 · 끝의 갈색 선이 종이 판 맨 아래가 됨 (그 아래 반투명 줄은 버려 뒤의 카키가 비치지 않게)
 - 색 · 결은 손대지 않음 · 화면에서는 home.css .paper 가 비율 그대로 확대해 꽉 채우고(cover) 아래 끝을 맞춤
 """
 import sys
@@ -17,11 +17,12 @@ im = Image.open(src).convert('RGBA')
 A = np.asarray(im)[:, :, 3]
 ys, xs = np.where(A > 8)
 IN = 80  # 이만큼 안쪽부터는 바랜 색 · 닳은 자국 없음 (가장자리 색 차이가 결의 잡음 수준)
-box = (int(xs.min()) - 2 + IN, int(ys.min()) - 2 + IN, int(xs.max()) + 3 - IN, int(ys.max()) + 1)  # 아래는 카드 끝까지
+# 아래는 카드 끝의 갈색 선까지 — 그 아래 반투명 줄은 버림 (뒤의 카키가 가는 선으로 비치지 않게 · 사장님 지시 2026-12-18)
+A2 = np.asarray(im)[:, :, 3]
+rows = [y for y in range(A2.shape[0]) if (A2[y, 180:-180] >= 128).all()]
+box = (int(xs.min()) - 2 + IN, int(ys.min()) - 2 + IN, int(xs.max()) + 3 - IN, rows[-1] + 1)
 im = im.crop(box)
-a = np.asarray(im).copy()
-a[:, :, 3] = np.clip((a[:, :, 3].astype(float) - 4) / 244 * 255, 0, 255).round().astype(np.uint8)  # 251~254 → 255 · 끝의 빠짐은 그대로
-im = Image.fromarray(a)
-assert a[:-3, :, 3].min() == 255, '잘라 낸 안쪽에 빈 곳이 있음'  # 맨 아래 3줄만 카드 끝의 부드러운 빠짐
+assert np.asarray(im)[:, :, 3].min() >= 128, '잘라 낸 안쪽에 빈 곳이 있음'
+im = im.convert('RGB')  # 완전히 불투명
 print('box', box, 'size', im.size)
 im.save(out, 'WEBP', quality=88, method=6)

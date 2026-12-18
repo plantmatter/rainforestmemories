@@ -20,7 +20,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--band); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #7f8052; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 p, h1 { margin: 0; }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -88,18 +88,22 @@ p, h1 { margin: 0; }
   font: 300 15px var(--pm-font); letter-spacing: .08em; transition: background-color .2s;
 }
 .drawer__apply:hover { background: #1b2419; }
-.band--bot .band__in { opacity: .55; font: 300 10px/1 var(--pm-font); letter-spacing: .14em; }
+/* 아래 띠 = 올리브색 찢긴 종이 띠 (사장님 지시 2026-12-18 · 시안 · tools/make_band_paper.py → band-olive-bot.webp) — 예전 카키 띠는 안 보이게
+   깊게 물결친 찢긴 면(그림 폭의 4.96%)이 위로 와서 사진 아래쪽을 덮음 · 비율 그대로(cover · 위 기준) · 글씨는 진한 잉크색 */
+.band--bot { position: relative; z-index: 2; background: #7f8052; color: var(--ink-deep); }
+.band--bot::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; top: -4.96vw; z-index: -1; pointer-events: none;
+  background: url(/assets/img/band-olive-bot.webp?v=1) center top / cover no-repeat;
+  filter: drop-shadow(0 -2px 3px rgba(20, 26, 16, .25));
+}
+.band--bot .band__in { opacity: .9; font: 300 10px/1 var(--pm-font); letter-spacing: .14em; }
 .band--bot .band__lang { opacity: 1; } /* 카피라이트와 같은 진하기 */
 
 /* ---------- 종이 판 ---------- */
 /* 종이 = 오래된 카드 종이 (사장님 지시 2026-12-18 · tools/make_main_paper.py) — 꽉 채우려 하지 말고 확대해서, 빈 곳이 안 보이게
    카드 안쪽 종이를 비율 그대로 확대해 덮음(cover) · 아래 끝 = 카드의 실제 가장자리(바랜 띠 · 갈색 선)를 맞춤 ("종이 질감이 살아있게")
-   바탕색은 맨 아래 6px 를 비워 카드 끝의 부드러운 빠짐이 크림색에 묻히지 않게 */
-.paper {
-  position: relative; overflow: hidden;
-  background: url(/assets/img/main-paper.webp?v=3) center bottom / cover no-repeat,
-    linear-gradient(#efe0c7, #efe0c7) top / 100% calc(100% - 6px) no-repeat;
-}
+   그림은 갈색 선까지 완전히 불투명 — 뒤의 카키가 가는 선으로 비치지 않게 (사장님 지시 2026-12-18) */
+.paper { position: relative; overflow: hidden; background: #efe0c7 url(/assets/img/main-paper.webp?v=4) center bottom / cover no-repeat; }
 .art { position: relative; width: calc(1200 * var(--u)); height: calc(800 * var(--u)); margin: 0 auto; }
 .paper .art { color: var(--ink); height: calc(912 * var(--u)); }
 .art > * { position: absolute; }
@@ -203,6 +207,7 @@ p, h1 { margin: 0; }
   :root { --u: min(calc(100vw / 600), 1.2px); }
   .band__in { padding: 0 20px; font-size: 10.5px; letter-spacing: .2em; }
   .band--top::before { bottom: -3.5vw; }
+  .band--bot::before { top: calc(-1 * max(4.96vw, 32px)); } /* 좁은 화면은 그림이 높이에 맞춰져 찢긴 면 = 32px */
   .drawer__panel { width: calc(100% - 16px); padding: 0 24px 0 calc(24px + max(9vw - 1px, 5.3vh)); } /* 왼쪽에 찢긴 면이 보이게 조금 덜 덮음 */
   .drawer__head { height: 72px; }
   .band--bot .band__in { flex-direction: column; justify-content: center; gap: 8px; height: 76px; }
