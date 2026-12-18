@@ -168,7 +168,7 @@ p, h1 { margin: 0; }
 .art--photo { --cu: calc(var(--u) * .84); }   /* 카드 크기 (사장님 지시 2026-12-18 "크기 조금 작게" → 84%) */
 
 /* 크림색 카드 (아래 끝이 찢긴 오래된 카드 · 받은 사진 원본 그대로 — 클립 · 테두리 없음 · 살짝 삐뚤게 · 사장님 지시 2026-12-18)
-   안쪽은 카드 가로 580 기준 단위(--cu) · 세로 420.4 = 사진 비율 (tools/make_card_paper.py) */
+   안쪽은 카드 가로 580 기준 단위(--cu) · 세로 420.4 = 사진 비율 (tools/make_card_sheets.py) */
 .card {
   left: calc(356.4 * var(--u)); top: calc(229.6 * var(--u)); width: calc(580 * var(--cu)); height: calc(420.4 * var(--cu));
   display: block; text-decoration: none; color: var(--ink);
@@ -176,14 +176,24 @@ p, h1 { margin: 0; }
   will-change: transform;
 }
 .card:hover { transform: translateY(calc(-3 * var(--cu))) rotate(-2.5deg); }
-/* 그림자 = 직접 그린 한 장 (card-cream-shade.webp · 사장님 지시 2026-12-18 "너무 작위적이니까 다시") — 위는 얇게 · 아래로 갈수록 들떠 넓고 옅게
-   여백(왼 24 · 위 16 · 오른 40 · 아래 48 cu)은 도구와 같게 */
-.card::before {
-  content: ''; position: absolute; z-index: -1; pointer-events: none;
-  left: calc(-24 * var(--cu)); top: calc(-16 * var(--cu)); width: calc(644 * var(--cu)); height: calc(484.4 * var(--cu));
-  background: url(/assets/img/card-cream-shade.webp?v=1) 0 0 / 100% 100% no-repeat;
-}
-.card__paper { position: absolute; inset: 0; background: url(/assets/img/card-cream.webp?v=1) 0 0 / 100% 100% no-repeat; }
+
+/* 스크롤을 내리면 순서대로 구겨짐 (사장님 지시 2026-12-18 "마우스 커서 내리면 순서대로 구겨지게") — 올리면 다시 펴짐 (home.js crumple)
+   종이 = 펴진 카드(0) + 받은 구겨진 네 장(1~4) · 각 장에 그림자를 같이 그려 넣음 · 위에 새 장이 나타난 뒤 아래 장을 치움 (틈으로 사진이 비치지 않게)
+   글씨는 종이 크기만큼 줄고(r) 주름을 따라 휨 (index.html SVG filter #crumple-1~4 · crumple-map-1~4.png) */
+.card__sheet { position: absolute; pointer-events: none; opacity: 0; background: 0 0 / 100% 100% no-repeat; transition: opacity .2s ease; }
+.card__sheet.is-on { opacity: 1; }
+.card__sheet.is-now { transition: none; }
+.card__sheet--0 { left: calc(-24 * var(--cu)); top: calc(-16 * var(--cu)); width: calc(644 * var(--cu)); height: calc(484.4 * var(--cu)); background-image: url(/assets/img/card-sheet-0.webp?v=1); }
+.card__sheet--1 { left: calc(-24 * var(--cu)); top: calc(-7.9 * var(--cu)); width: calc(644 * var(--cu)); height: calc(468.2 * var(--cu)); background-image: url(/assets/img/card-sheet-1.webp?v=1); }
+.card__sheet--2 { left: calc(-8.8 * var(--cu)); top: calc(.5 * var(--cu)); width: calc(613.7 * var(--cu)); height: calc(451.3 * var(--cu)); background-image: url(/assets/img/card-sheet-2.webp?v=1); }
+.card__sheet--3 { left: calc(9 * var(--cu)); top: calc(5 * var(--cu)); width: calc(578 * var(--cu)); height: calc(442.3 * var(--cu)); background-image: url(/assets/img/card-sheet-3.webp?v=1); }
+.card__sheet--4 { left: calc(37.1 * var(--cu)); top: calc(21.5 * var(--cu)); width: calc(521.8 * var(--cu)); height: calc(409.3 * var(--cu)); background-image: url(/assets/img/card-sheet-4.webp?v=1); }
+.card__paper { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform .2s ease; }
+.card[data-crumple='1'] .card__paper { transform: scale(.976); filter: url(#crumple-1); }
+.card[data-crumple='2'] .card__paper { transform: scale(.922); filter: url(#crumple-2); }
+.card[data-crumple='3'] .card__paper { transform: scale(.865); filter: url(#crumple-3); }
+.card[data-crumple='4'] .card__paper { transform: scale(.764); filter: url(#crumple-4); }
+.fx { position: absolute; width: 0; height: 0; overflow: hidden; }
 .card__paper > * { position: absolute; }
 
 /* 제목 · 지역 모양 · 지역 이름 두 줄 — 한 덩어리로 카드 가운데 */
@@ -234,4 +244,4 @@ p, h1 { margin: 0; }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
 }
 
-@media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }
+@media (prefers-reduced-motion: reduce) { .card, .card__sheet, .card__paper, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }

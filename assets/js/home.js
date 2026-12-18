@@ -1,7 +1,7 @@
 /* Rainforest Memories — 메인 화면 (포스터)
    · 숫자 줄: 공개된 탐사 수 · 기록한 식물 수 (DB)
-   · 찢은 종이 카드: 가장 최근 탐사로 이어짐 — 지역 모양(지도) · 지역 이름 두 줄
-   · 카드 아래쪽 찢긴 모양은 매번 같게 (정해 둔 씨앗값으로 만든 들쭉날쭉한 선) */
+   · 크림색 카드: 가장 최근 탐사로 이어짐 — 지역 모양(지도) · 지역 이름 두 줄
+   · 스크롤을 내리면 카드가 순서대로 구겨짐 (받은 사진 다섯 장 · 글씨는 SVG filter 로 주름을 따라 휨) */
 (() => {
   const R = window.RM;
   const $ = (s) => document.querySelector(s);
@@ -45,6 +45,44 @@
     const wide = () => Math.max(...[...cap.children].map((s) => s.scrollWidth));
     while (size > 9 && wide() > room + .5) { size -= .25; cap.style.setProperty('--cap', size); }
   };
+
+  /* ---------- 스크롤을 내리면 카드가 순서대로 구겨짐 (사장님 지시 2026-12-18) ----------
+     카드 가운데가 화면 아래쪽(75%)에 왔을 때부터 → 화면 위쪽(30%) 또는 페이지 끝까지 = 0(펴짐) → 1 → 2 → 3 → 4
+     올리면 거꾸로 펴짐 · 새 장은 위에 나타난 뒤 아래 장을 치우고, 펴질 때는 아래 장을 먼저 깔고 위 장을 걷어 냄 (틈으로 사진이 비치지 않게) */
+  const card = $('[data-card]');
+  if (card) {
+    const sheets = [...card.querySelectorAll('.card__sheet')];
+    let cur = 0; let tidy = 0; let ticking = false; let warmed = false;
+    const show = (n) => {
+      if (n === cur) return;
+      clearTimeout(tidy);
+      if (n > cur) {
+        sheets[n].classList.remove('is-now'); sheets[n].classList.add('is-on');
+        tidy = setTimeout(() => sheets.forEach((s, i) => { if (i !== n) { s.classList.add('is-now'); s.classList.remove('is-on'); } }), 230);
+      } else {
+        sheets.forEach((s, i) => { if (i !== n && i !== cur) { s.classList.add('is-now'); s.classList.remove('is-on'); } });
+        sheets[n].classList.add('is-now', 'is-on');
+        sheets[cur].classList.remove('is-now', 'is-on');
+        const top = cur; tidy = setTimeout(() => sheets[top].classList.add('is-now'), 230);
+      }
+      cur = n; card.dataset.crumple = String(n);
+    };
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight; const y = scrollY;
+      const r = card.getBoundingClientRect(); const mid = r.top + y + r.height / 2;
+      const maxS = Math.max(0, document.documentElement.scrollHeight - vh);
+      const end = Math.min(maxS, mid - vh * 0.3);
+      const start = Math.max(0, Math.min(mid - vh * 0.75, end - 120));
+      if (!warmed && y > start - vh) { warmed = true; [1, 2, 3, 4].forEach((k) => { new Image().src = `/assets/img/crumple-map-${k}.png?v=1`; }); }
+      const p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : 0;
+      show(p <= 0.04 ? 0 : Math.min(4, 1 + Math.floor((p - 0.04) / 0.24)));
+    };
+    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    update();
+  }
 
   /* ---------- 숫자 · 최근 탐사 ---------- */
   const setCount = (k, n) => { const el = $(`[data-count="${k}"]`); if (el) el.textContent = String(n); };
