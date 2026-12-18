@@ -14,12 +14,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Homemade+Apple&family=Figtree:wght@300&family=Noto+Sans+KR:wght@300&family=Noto+Sans+JP:wght@300&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=30">
+<link rel="stylesheet" href="/assets/css/home.css?v=31">
 </head>
 <body class="home" data-page="home">
 
 <!-- 위 띠 -->
 <div class="band band--top" aria-hidden="true"><div class="band__in"></div></div>
+
+<!-- 검색 = 맨 위 노란 탭 → 누르면 천이 스톱모션으로 내려와 검색 칸이 됨 (사장님 지시 2026-12-18 · 받은 사진 PC · 모바일 따로 · tools/make_search_frames.py · home.js) -->
+<div class="srch" data-srch data-f="1">
+  <div class="srch__in">
+    <span class="srch__f srch__f--1" aria-hidden="true"></span><span class="srch__f srch__f--2" aria-hidden="true"></span><span class="srch__f srch__f--3" aria-hidden="true"></span><span class="srch__f srch__f--4" aria-hidden="true"></span><span class="srch__f srch__f--5" aria-hidden="true"></span>
+    <span class="srch__hit" aria-hidden="true"></span>
+    <form class="srch__form" id="srch-form" role="search" action="/search/" method="get">
+      <input class="srch__q" type="search" name="q" autocomplete="off" enterkeyhint="search" data-srch-q>
+      <button class="srch__go" type="submit" data-srch-go></button>
+    </form>
+    <button class="srch__tab" type="button" aria-controls="srch-form" aria-expanded="false" data-srch-tab></button>
+  </div>
+</div>
 
 <main id="main">
   <!-- 종이 판 — 참고 포스터 위쪽 절반 · 둘레는 사장님 수료증 테두리 (tools/make_frame.py) -->
@@ -145,6 +158,6 @@
 </div>
 
 <script src="/assets/js/rm.js?v=2"></script>
-<script src="/assets/js/home.js?v=8"></script>
+<script src="/assets/js/home.js?v=9"></script>
 </body>
 </html>

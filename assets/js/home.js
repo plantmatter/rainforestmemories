@@ -10,9 +10,9 @@
      아래 띠 오른쪽 = 지금 언어 'READ IN …' → 누르면 오른쪽에서 창이 열림 → 고르고 [적용하기]
      바꾼 언어는 rm.js 가 기기에 기억 (rm-lang) · 버튼 글씨는 메뉴처럼 세 언어 모두 영어 */
   const LT = {
-    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기' },
-    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close' },
-    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる' },
+    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기', search: '검색', searchPh: '기록 검색', go: '검색하기' },
+    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close', search: 'Search', searchPh: 'Search the field notes', go: 'Search' },
+    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる', search: '検索', searchPh: '記録を検索', go: '検索する' },
   };
   const drawer = $('#lang-drawer'); const opener = $('[data-lang-open]'); const sel = $('#lang-select');
   const drawLang = () => {
@@ -20,6 +20,7 @@
     $('[data-lang-label]').textContent = L.btn;
     drawer.querySelectorAll('[data-l]').forEach((el) => { el.textContent = L[el.dataset.l]; });
     drawer.querySelector('.drawer__close').setAttribute('aria-label', L.close);
+    const sq = $('[data-srch-q]'); if (sq) { sq.placeholder = L.searchPh; sq.setAttribute('aria-label', L.search); $('[data-srch-go]').setAttribute('aria-label', L.go); $('[data-srch-tab]').setAttribute('aria-label', L.search); }
   };
   const setDrawer = (open) => {
     drawer.classList.toggle('is-open', open);
@@ -33,6 +34,36 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
   drawLang();
   R.onLang(drawLang);
+
+  /* ---------- 검색 탭 (사장님 지시 2026-12-18 "누르면 내려오게") ----------
+     맨 위 노란 탭을 누르면 1 → 2 → 3 → 4 → 5 장이 스톱모션으로 뚝뚝 바뀌며 천이 내려와 검색 칸이 됨 (한 장 110ms)
+     다시 탭(이제 종이 아래) · Esc · 바깥을 누르면 거꾸로 올라감 · 움직임 줄이기 설정이면 바로 펼치고 접음 */
+  const srch = $('[data-srch]');
+  if (srch) {
+    const tab = $('[data-srch-tab]'); const q = $('[data-srch-q]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let f = 1; let goal = 1; let timer = 0;
+    const warm = () => srch.classList.add('is-warm');
+    const set = (n) => { f = n; srch.dataset.f = String(n); srch.classList.toggle('is-open', n === 5); };
+    const run = () => {
+      if (f === goal) { if (f === 5) q.focus({ preventScroll: true }); return; }
+      set(still.matches ? goal : f + (goal > f ? 1 : -1));
+      timer = setTimeout(run, 110);
+    };
+    const go = (open) => {
+      warm(); goal = open ? 5 : 1; tab.setAttribute('aria-expanded', String(open));
+      if (!open && srch.contains(document.activeElement)) tab.focus({ preventScroll: true });
+      clearTimeout(timer); run();
+    };
+    tab.addEventListener('click', () => go(goal !== 5));
+    tab.addEventListener('pointerenter', warm); tab.addEventListener('focus', warm);
+    addEventListener('load', () => setTimeout(warm, 1500));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && goal === 5) go(false); });
+    document.addEventListener('pointerdown', (e) => {
+      if (goal === 5 && !e.target.closest('.srch__hit, .srch__form, .srch__tab')) go(false);
+    });
+    $('#srch-form').addEventListener('submit', (e) => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } });
+  }
 
   /* ---------- 카드 지역 이름 칸이 테두리 안에 들어가게 글씨 크기 맞춤 ---------- */
   const fitCap = () => {
