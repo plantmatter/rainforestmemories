@@ -1,15 +1,17 @@
-"""맨 위 노란 검색 탭 → 누르면 검색 카드가 위에서 내려옴 (사장님 지시 2026-12-18 "누르면 내려오게" → "모바일 열고 닫는거 이거로 변경" · "PC는 이거로 변경")
+"""맨 위 노란 검색 탭 → 누르면 천이 내려와 검색 카드가 되고, 닫으면 다시 올라감 (사장님 지시 2026-12-18 "누르면 내려오게" → "아니 모션을 적용하라고")
 
-  python3 tools/make_search_frames.py pc <탭.webp> <카드.webp> assets/img
-  python3 tools/make_search_frames.py mo <탭.webp> <카드.webp> assets/img
+  python3 tools/make_search_frames.py pc <탭> <카드> <열림1> <열림2> <열림3> <닫힘1> <닫힘2> <닫힘3> assets/img
+  python3 tools/make_search_frames.py mo (같은 순서) assets/img
 
-받은 사진 두 장(배경 투명) 원본 그대로 — 자르거나 늘리거나 색을 바꾸지 않음
-  탭 = 닫혔을 때 (화면 맨 위에 걸린 노란 탭만) · 카드 = 열렸을 때 (다 내려온 검색 카드 · 아래에 탭)
-  (처음엔 천이 늘어나며 내려오는 다섯 장이었는데 사장님이 열림 · 닫힘 두 장으로 바꿈 — 중간 장은 안 씀)
-  한 판(canvas) 위에 같은 자리로 놓음: 카드는 노란 탭의 가로 자리가 닫힌 탭과 같게 옆으로만 옮김
-  각 장에 그림자를 같이 그려 넣음 (탭은 위에 붙어 얇게 · 카드는 고르게 조금 떠 있음 · 빛은 위 조금 왼쪽)
-  → search-<pc|mo>-tab.webp · search-<pc|mo>-card.webp · 끝에 home.css 에 넣을 자리 값(판 기준 %)과
-    내려오는 거리(카드의 탭이 닫힌 탭 자리에 올 때까지 올린 만큼)를 찍음
+받은 사진(배경 투명) 원본 그대로 — 자르거나 색을 바꾸지 않음
+  탭 = 닫혔을 때 (화면 맨 위에 걸린 노란 탭만) · 카드 = 다 내려온 검색 카드 (아래에 탭)
+  열림 1 → 2 → 3 = 탭을 당겨 천이 팽팽하게 내려오는 장면 (주름이 탭으로 모임)
+  닫힘 1 → 2 → 3 = 천이 다시 올라가는 장면 (탭 쪽에 천이 뭉침) — 사장님이 열 때 · 닫을 때를 따로 줌
+  모두 한 판(canvas) 위 같은 자리 (받은 사진끼리 탭 가로 자리가 1px 안으로 같음 · 그래도 닫힌 탭에 맞춤)
+  탭 · 카드는 큰 원본(PC 2000×784 · 모바일 1458×1080) · 열림 · 닫힘 장면은 받은 크기(PC 900×353 · 모바일 810×600)를
+  판에 맞춰 같은 배율로 놓고 그림자를 그린 뒤 받은 크기 그대로 저장 (화면에서 판 크기로 늘려 보임 · 움직이는 동안만 보임)
+  각 장에 그림자를 같이 그려 넣음 (위에 걸린 천 → 아래로 갈수록 벽에서 떠 넓고 옅게 · 카드는 고르게 조금 떠 있음 · 빛은 위 조금 왼쪽)
+  → search-<pc|mo>-tab · card · o1 · o2 · o3 · c1 · c2 · c3 .webp · 끝에 home.css 에 넣을 자리 값(판 기준 %)을 찍음
 판 가로 = PC 1200 u (포스터 폭) · 모바일 600 u (화면 폭)
 """
 import os
@@ -17,7 +19,8 @@ import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
-kind, srcs, outdir = sys.argv[1], sys.argv[2:4], sys.argv[4]
+kind, srcs, outdir = sys.argv[1], sys.argv[2:10], sys.argv[10]
+NAMES = ['tab', 'card', 'o1', 'o2', 'o3', 'c1', 'c2', 'c3']
 UW = 1200 if kind == 'pc' else 600                 # 판 가로 (u)
 
 
@@ -33,26 +36,28 @@ def bbox(mask):
 
 def tab_of(a):
     r, g, b, A = (a[:, :, i].astype(int) for i in range(4))
-    return bbox((r > 200) & (g > 160) & (b < 80) & (A > 200))
+    return bbox((r > 200) & (g > 150) & (b < 90) & (A > 200))
 
 
-frames = [Image.open(s).convert('RGBA') for s in srcs]
+raw = [Image.open(s).convert('RGBA') for s in srcs]
+W = raw[0].width                                   # 큰 원본 탭 사진의 가로 = 판의 사진 가로
+H = max(raw[0].height, raw[1].height)
+small = [r.width / W for r in raw]                 # 받은 크기 ÷ 판 (탭 · 카드 = 1)
+frames = [r if s == 1 else r.resize((W, round(r.height / s)), Image.LANCZOS) for r, s in zip(raw, small)]
 arrs = [np.asarray(f) for f in frames]
 tabs = [tab_of(a) for a in arrs]
-dx = [0, tabs[0][0] - tabs[1][0]]                 # 카드만 탭에 맞춰 옆으로
-W = frames[0].width
-H = max(f.height for f in frames)
+dx = [tabs[0][0] - t[0] for t in tabs]             # 탭 가로 자리를 닫힌 탭에 맞춤 (보통 0 ~ 2px)
 ppu = W / UW                                       # 1 u 당 px
 PAD_L, PAD_R, PAD_B = int(14 * ppu), int(30 * ppu), int(44 * ppu)
 OW, OH = W + PAD_L + PAD_R, H + PAD_B
 
 
-def shadow_under(alpha, k):
+def shadow_under(alpha, name):
     """판 크기 alpha(천 모양) → 그림자 (위에 걸려 아래로 갈수록 뜸 · 다 내려온 카드는 고르게 조금 뜸)"""
     base = Image.fromarray(alpha)
     yy = np.mgrid[0:OH, 0:OW][0].astype(float) / ppu
     Hu = H / ppu
-    lift = (0.35 + 0.15 * smooth(yy / Hu)) if k == 2 else (0.05 + 0.55 * smooth(yy / Hu) ** 1.1)
+    lift = (0.35 + 0.15 * smooth(yy / Hu)) if name == 'card' else (0.05 + 0.55 * smooth(yy / Hu) ** 1.1)
     LMAX = 0.8
     levels = np.linspace(0, LMAX, 9).tolist()
     layers = []
@@ -69,18 +74,20 @@ def shadow_under(alpha, k):
     return layers[k0, r, c] * (1 - t) + layers[k0 + 1, r, c] * t
 
 
-pct = lambda box: (100 * (box[0] + PAD_L) / OW, 100 * box[1] / OH, 100 * (box[2] - box[0]) / OW, 100 * (box[3] - box[1]) / OH)
-for k, (fr, d) in enumerate(zip(frames, dx), 1):
+for name, fr, d, s, tb in zip(NAMES, frames, dx, small, tabs):
     canvas = Image.new('RGBA', (OW, OH), (0, 0, 0, 0))
     canvas.paste(fr, (PAD_L + d, 0))
     alpha = np.asarray(canvas)[:, :, 3].copy()
-    sh = shadow_under(alpha, k)
+    sh = shadow_under(alpha, name)
     out = np.zeros((OH, OW, 4), np.uint8)
     out[:, :, 0], out[:, :, 1], out[:, :, 2] = 12, 16, 10
     out[:, :, 3] = np.clip(sh * 255, 0, 255).round().astype(np.uint8)
     out = Image.fromarray(out)
     out.alpha_composite(canvas)
-    out.save(os.path.join(outdir, f'search-{kind}-{("tab", "card")[k - 1]}.webp'), 'WEBP', quality=86, method=6)
+    if s != 1:
+        out = out.resize((round(OW * s), round(OH * s)), Image.LANCZOS)
+    out.save(os.path.join(outdir, f'search-{kind}-{name}.webp'), 'WEBP', quality=86, method=6)
+    print(f'  {name}: {out.size[0]}x{out.size[1]} · 옆으로 {d}px · 탭 아래 끝 {100 * tb[3] / OH:.1f}%')
 
 # 자리 (판 기준 %): 닫힌 탭 · 열린 탭 · 다 내려온 종이 · 검색 칸 · 화살표
 a5 = arrs[1]
@@ -94,9 +101,8 @@ inner[:box[1] + int((box[3] - box[1]) * .2)] = False; inner[box[3] - int((box[3]
 arrow = bbox(inner)
 paper = bbox(A > 200)
 sh5 = lambda bx: (bx[0] + dx[1], bx[1], bx[2] + dx[1], bx[3])
-T1, T5 = tabs[0], sh5(tabs[1])
+pct = lambda box: (100 * (box[0] + PAD_L) / OW, 100 * box[1] / OH, 100 * (box[2] - box[0]) / OW, 100 * (box[3] - box[1]) / OH)
 print(f'{kind}: 판 {OW}x{OH}px = 가로 {OW / ppu:.1f} u · 세로 {OH / ppu:.1f} u · 왼쪽으로 {PAD_L / ppu:.1f} u 넘침')
-for name, bx in [('tab1', T1), ('tab5', T5), ('paper5', sh5(paper)), ('box', sh5(box)), ('arrow', sh5(arrow))]:
+for name, bx in [('tab', tabs[0]), ('card tab', sh5(tabs[1])), ('paper', sh5(paper)), ('box', sh5(box)), ('arrow', sh5(arrow))]:
     x, y, w, h = pct(bx)
     print(f'  {name}: left {x:.2f}% top {y:.2f}% width {w:.2f}% height {h:.2f}%')
-print(f'  내려오는 거리 (판 세로 기준): {100 * (T5[3] - T1[3]) / OH:.2f}%')

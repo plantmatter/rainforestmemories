@@ -35,32 +35,37 @@
   drawLang();
   R.onLang(drawLang);
 
-  /* ---------- 검색 탭 (사장님 지시 2026-12-18 "누르면 내려오게") ----------
-     맨 위 노란 탭을 누르면 1(탭만) → 2 → 3 → 4(카드가 위에서 점점 내려옴) → 5(다 내려온 검색 카드) 가 스톱모션으로 뚝뚝 바뀜 (그림은 열림 · 닫힘 두 장 · 사장님 지시 2026-12-18 "이거로 변경") (한 장 140ms · 처음 110ms → "조금만 더 느리게" 160ms → "0.14초로" 사장님 지시 2026-12-18)
-     다시 탭(이제 종이 아래) · Esc · 바깥을 누르면 거꾸로 올라감 · 움직임 줄이기 설정이면 바로 펼치고 접음 */
+  /* ---------- 검색 탭 (사장님 지시 2026-12-18 "누르면 내려오게" → "아니 모션을 적용하라고") ----------
+     맨 위 노란 탭을 누르면 tab → o1 → o2 → o3 → card : 탭을 당겨 천이 팽팽하게 내려와 검색 카드가 됨
+     다시 탭(이제 카드 아래) · Esc · 바깥을 누르면 card → c1 → c2 → c3 → tab : 천이 뭉치며 올라감 (열 때 · 닫을 때 장면이 다름 · 받은 사진)
+     스톱모션처럼 한 장 0.14초 (처음 0.11 → "조금만 더 느리게" 0.16 → "0.14초로") · 움직이는 도중 반대로 누르면 같은 높이의 다른 장면에서 되돌아감
+     움직임 줄이기 설정이면 바로 펼치고 접음 */
   const srch = $('[data-srch]');
   if (srch) {
     const tab = $('[data-srch-tab]'); const q = $('[data-srch-q]');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    let f = 1; let goal = 1; let timer = 0;
+    // 높이 0(닫힘) ~ 4(열림) · 1 ~ 3 은 내려갈 때 o1 ~ o3 · 올라갈 때 c3 ~ c1 (같은 높이끼리 짝)
+    const frame = (p, dir) => (p === 0 ? 'tab' : p === 4 ? 'card' : dir > 0 ? `o${p}` : `c${4 - p}`);
+    let pos = 0; let goal = 0; let timer = 0;
     const warm = () => srch.classList.add('is-warm');
-    const set = (n) => { f = n; srch.dataset.f = String(n); srch.classList.toggle('is-open', n === 5); };
     const run = () => {
-      if (f === goal) { if (f === 5) q.focus({ preventScroll: true }); return; }
-      set(still.matches ? goal : f + (goal > f ? 1 : -1));
+      if (pos === goal) { if (pos === 4) { srch.classList.add('is-open'); q.focus({ preventScroll: true }); } return; }
+      const dir = goal > pos ? 1 : -1;
+      pos = still.matches ? goal : pos + dir;
+      srch.dataset.f = frame(pos, dir);
       timer = setTimeout(run, 140);
     };
     const go = (open) => {
-      warm(); goal = open ? 5 : 1; tab.setAttribute('aria-expanded', String(open));
-      if (!open && srch.contains(document.activeElement)) tab.focus({ preventScroll: true });
-      clearTimeout(timer); run();
+      warm(); goal = open ? 4 : 0; tab.setAttribute('aria-expanded', String(open)); clearTimeout(timer);
+      if (!open) { if (srch.contains(document.activeElement)) tab.focus({ preventScroll: true }); srch.classList.remove('is-open'); }
+      run();
     };
-    tab.addEventListener('click', () => go(goal !== 5));
+    tab.addEventListener('click', () => go(goal !== 4));
     tab.addEventListener('pointerenter', warm); tab.addEventListener('focus', warm);
     addEventListener('load', () => setTimeout(warm, 1500));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && goal === 5) go(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && goal === 4) go(false); });
     document.addEventListener('pointerdown', (e) => {
-      if (goal === 5 && !e.target.closest('.srch__hit, .srch__form, .srch__tab')) go(false);
+      if (goal === 4 && !e.target.closest('.srch__hit, .srch__form, .srch__tab')) go(false);
     });
     $('#srch-form').addEventListener('submit', (e) => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } });
   }
