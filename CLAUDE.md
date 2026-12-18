@@ -90,6 +90,7 @@
 - 그림: 도마뱀 `gecko-ink.png` (받은 로고에서 잘라 진하게 한 흰색 + 투명 가림판) · 테두리 `frame-*.png` · 종이 = 받은 사진들 (main-paper · card-sheet-0~4 · search-pc/mo-*(tab · o1~3 · card · c1~3) · login-pc/mo-*(tab · page) · band-olive(-bot) · drawer-paper .webp — tools/make_*_paper.py) · 예전 그린 종이 결(paper.jpg · card-paper.jpg · tools/make_textures.py)은 안 씀
   **로고 그림을 잘라 장식으로 쓰지 않음** (사장님 지시 2026-12-17)
 - 사진 판 = 사장님 사진 `home-photo.jpg` (**2026-12-18 교체** "뒤에 이미지 이걸로 변경" · 빛 받은 큰 야자 잎들이 있는 우림 숲속 · 2000×1333 · EXIF · 위치 정보 없음 확인 · 예전 = 이끼 낀 콘크리트 벽과 잎) — 바꿀 때는 EXIF(GPS) 지우고 `?v=` 올리기 · 모바일은 `object-position: 50%` 로 가운데 야자 잎을 보여 줌
+  **필름 사진처럼 웜 톤** (사장님 지시 2026-12-18 "필름 사진처럼 바꿔줘봐" → 웜(1번) · 쿨(2번) 시안 → 쿨을 적용했다가 "1번 사진으로 적용" = 웜): 들린 검정 · 녹색은 올리브 · 노랑 쪽 · 밝은 잎 금빛 + 붉은 번짐 · 필름 입자 · 가장자리 어둡게 — `python3 tools/make_film_photo.py <원본> assets/img/home-photo.jpg` (끝에 `cool` 을 붙이면 쿨) · **효과 없는 원본에 한 번만** (원본 = git 기록 686bb6e 의 home-photo.jpg) · 사진을 새로 바꿔도 같은 도구로 같은 톤
 - 숫자 줄(탐사 · 식물 수)과 카드(최근 탐사)는 DB 에서 읽음 · 도장 = 위 'BOTANICAL FIELD NOTES'(12시 가운데) · 아래 'EST. KOREA 2026'(6시 가운데 · 바로 선 글씨) · 3시 · 9시 점 · 가운데 'GECKO / IN THE / LIBRARY' 세 줄 같은 크기 (사장님 지시 2026-12-18) — 둘레 글씨는 두 원 사이 한가운데 · PC 는 가운데 글씨가 제목 끝에 가리지 않게 left 930 · 손글씨 아래 대문자 줄 = **'A Book of Plants & Nature'** (사장님 지시 2026-12-18 · 예전 'Journals, Photographs & Plants' → 'A Library of Plants & Nature' → 지금) · 손글씨 줄 'notes from the forest floor' 등 남은 글귀는 임시 — 사장님이 바꾸라 하면 index.html 에서
 
 ## 예시 데이터 (2026-12-18 · 화면 확인용)
