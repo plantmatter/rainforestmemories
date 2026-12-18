@@ -278,14 +278,14 @@ p, h1 { margin: 0; }
 /* 제목 · 세계 지도 = 두 칸 (사장님 지시 2026-12-18 "글씨랑 지도 배치 깔끔하게")
    제목 'The Field Journal' (예전 'The Field Book') 세 줄 왼쪽 · 세계 지도 오른쪽 (assets/maps/world.json · tools/make_world_map.js · 흔히 보는 네모난 평면 지도)
    'Field' 옆 지역 이름 두 줄은 지움 (사장님 지시 2026-12-18 "더 필드 저니 옆에는 글씨 지우고 지도는 세계 지도로")
-   실제 잉크 기준으로 맞춤: 두 칸 묶음이 종이 가로 가운데 (왼쪽 · 오른쪽 여백 51 cu 로 같게) · 제목 세 줄이 종이 세로 가운데 · 지도 세로 가운데 = 제목 세로 가운데 · 제목과 지도 사이 35 cu
+   실제 잉크 기준으로 맞춤: 두 칸 묶음이 종이 가로 가운데 (왼쪽 · 오른쪽 여백 40 cu 로 같게 · 지도 폭 228 — "지도 조금만 더 크게" 206 → 228) · 제목 세 줄이 종이 세로 가운데 · 지도 세로 가운데 = 제목 세로 가운데 · 제목과 지도 사이 35 cu
    제목 글씨는 지도가 들어갈 자리를 위해 108 → 92 cu */
 .card__title {
-  left: calc(51 * var(--cu)); top: calc(87 * var(--cu)); display: flex; flex-direction: column;
+  left: calc(40 * var(--cu)); top: calc(87 * var(--cu)); display: flex; flex-direction: column;
   font: 400 calc(92 * var(--cu))/calc(81 * var(--cu)) var(--serif); font-stretch: 52%; font-variation-settings: 'opsz' 144;
   letter-spacing: -.006em;
 }
-.card__map { left: calc(319 * var(--cu)); top: calc(155.7 * var(--cu)); width: calc(206 * var(--cu)); height: calc(100.7 * var(--cu)); display: flex; align-items: center; justify-content: center; }
+.card__map { left: calc(308.8 * var(--cu)); top: calc(150.2 * var(--cu)); width: calc(228 * var(--cu)); height: calc(111.5 * var(--cu)); display: flex; align-items: center; justify-content: center; }
 .card__map svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .card__map path { fill: var(--ink); stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
 
