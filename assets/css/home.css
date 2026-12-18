@@ -83,20 +83,29 @@ p, h1 { margin: 0; }
 
 /* 로그인 = 노란 검색 탭 옆 빨간 탭 → 누르면 노트 종이가 위에서 내려옴 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지")
    그림 = 받은 사진 두 장(닫힘 = 테이프 + 빨간 탭 · 열림 = 난초 붙은 노트 종이 · PC = 탭이 종이 안쪽 · 모바일 = 탭이 오른쪽 아래 귀퉁이 — 사장님이 고름) 원본 + 그림자 (tools/make_login_frames.py)
-   PC 판 341.1 × 432.6 u (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 12 u 옆) · 모바일 판 609.6 × 780 u (종이가 화면 폭을 거의 채움 · 노란 탭 오른쪽 10 u 옆)
-   종이는 딱딱하니 미끄러지듯 내려옴: 탭 그림 대신 종이 그림을 --drop 만큼 올려 둔 자리(종이 아래 탭이 닫힌 탭과 같은 자리)에서 0 까지 .6초 · 닫을 때 .42초
+   PC 판 341.1 × 432.6 u (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 12 u 옆) · 모바일 판 609.6 × 780 u (종이가 화면 폭을 거의 채움 · 노란 탭 오른쪽 14 u 옆)
+   모바일 빨간 탭(테이프 포함)은 받은 사진의 56% — 노란 검색 탭과 얼추 같은 크기 (사장님 지시 2026-12-18 "모바일 노란 포스트잇이랑 크기 얼추 맞춰줘" · 종이는 그대로 · tools/make_login_frames.py mo … 0.56 485.8)
+   **스톱모션** (사장님 지시 2026-12-18 "스탑 모션으로 나오게 해. 너가 부드럽게 이어주지 말고" · "이 홈페이지의 정체성은 스탑모션이야"):
+   검색 탭처럼 한 장 0.14초 · 열 때 tab → o1 → o2 → o3 → page · 닫을 때 page → c1 → c2 → c3 → tab (손으로 옮긴 듯 장마다 조금씩 다르게 기울임)
+   각 장 = 종이 그림을 --drop 의 몇 %만큼 올려 둔 자리 (100% = 종이 아래 탭이 닫힌 탭 자리) · 사이를 부드럽게 잇지 않음 (transition 없음)
    두 줄 = 이메일 · 비밀번호 칸 · 그 아래 [로그인 →] · 열려 있을 때 검색을 열면 닫힘 (반대도) */
 .lgn { --drop: 76.63%; position: absolute; left: 0; top: 0; width: 100%; height: calc(432.6 * var(--u)); overflow: hidden; z-index: 31; pointer-events: none; }
 .lgn__in { position: absolute; top: 0; left: calc(50% + 21.8 * var(--u)); width: calc(341.1 * var(--u)); height: 100%; }
 .lgn__f { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; visibility: hidden; }
-.lgn:not(.is-moving) .lgn__f--tab, .lgn.is-moving .lgn__f--page { visibility: visible; }
+.lgn[data-f='tab'] .lgn__f--tab, .lgn:not([data-f='tab']) .lgn__f--page { visibility: visible; }
 .lgn__f--tab { background-image: url(/assets/img/login-pc-tab.webp?v=1); }
 .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-pc-page.webp?v=1); }
-.lgn__f--page { transform: translateY(calc(var(--drop) * -1)); transition: transform .42s cubic-bezier(.55, 0, .8, .2); will-change: transform; }
-.lgn.is-down .lgn__f--page { transform: none; transition: transform .6s cubic-bezier(.16, .8, .3, 1); }
+.lgn__f--page { transform-origin: 50% 85%; transform: translateY(calc(var(--drop) * -1)); }
+.lgn[data-f='o1'] .lgn__f--page { transform: translateY(calc(var(--drop) * -.7)) rotate(-1.1deg); }
+.lgn[data-f='o2'] .lgn__f--page { transform: translateY(calc(var(--drop) * -.37)) rotate(.8deg); }
+.lgn[data-f='o3'] .lgn__f--page { transform: translateY(calc(var(--drop) * -.1)) rotate(-.35deg); }
+.lgn[data-f='page'] .lgn__f--page { transform: none; }
+.lgn[data-f='c1'] .lgn__f--page { transform: translateY(calc(var(--drop) * -.15)) rotate(.6deg); }
+.lgn[data-f='c2'] .lgn__f--page { transform: translateY(calc(var(--drop) * -.45)) rotate(-.9deg); }
+.lgn[data-f='c3'] .lgn__f--page { transform: translateY(calc(var(--drop) * -.76)) rotate(1deg); }
 .lgn__tab { position: absolute; left: 70.64%; top: 0; width: 8.54%; height: 13.98%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
 .lgn.is-open .lgn__tab { top: 82.99%; height: 7.62%; }
-.lgn.is-moving:not(.is-open) .lgn__tab { pointer-events: none; outline: none; }
+.lgn:not([data-f='tab']):not([data-f='page']) .lgn__tab { pointer-events: none; outline: none; }
 .lgn__tab:focus-visible { outline: 1.5px dashed var(--ink-deep); outline-offset: 3px; }
 .lgn__hit { position: absolute; left: 5.25%; top: 1.48%; width: 84.52%; height: 89.13%; display: none; pointer-events: auto; }   /* 펼쳐진 종이를 눌러도 아래 화면이 눌리지 않게 */
 .lgn.is-open .lgn__hit { display: block; }
@@ -310,13 +319,14 @@ p, h1 { margin: 0; }
   .srch__form { left: 15.41%; top: 33.22%; width: 64.77%; height: 12.65%; }
   .srch__q { font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
 
-  .lgn { --drop: 79.69%; height: calc(780 * var(--u)); }
+  .lgn { --drop: 77.23%; height: calc(780 * var(--u)); }
   .lgn__in { left: calc(50% - 299 * var(--u)); width: calc(609.6 * var(--u)); }
-  .lgn__f--tab { background-image: url(/assets/img/login-mo-tab.webp?v=1); }
-  .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-mo-page.webp?v=1); }
-  .lgn__tab { left: 79.04%; width: 9.94%; height: 14.54%; }
-  .lgn.is-open .lgn__tab { top: 86.31%; height: 7.92%; }
-  .lgn__hit { left: 4.04%; top: 1.54%; width: 88.68%; height: 92.69%; }
+  .lgn__f--tab { background-image: url(/assets/img/login-mo-tab.webp?v=2); }
+  .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-mo-page.webp?v=2); }
+  .lgn__tab { left: 79.72%; width: 5.61%; height: 8.15%; }
+  .lgn__tab::after { content: ''; position: absolute; inset: -4px -8px -10px -4px; }   /* 작아진 탭도 손가락으로 누르기 쉽게 (왼쪽은 노란 탭 쪽이라 조금만) */
+  .lgn.is-open .lgn__tab { top: 81%; height: 4.38%; }
+  .lgn__hit { left: 4.04%; top: 1.54%; width: 88.68%; height: 83.85%; }
   .lgn__title { left: 16.8%; top: 15%; font-size: calc(38 * var(--u)); }
   .lgn__field, .lgn__who { left: 16.8%; width: 64.5%; height: 6%; font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
   .lgn__field--email, .lgn__who { top: 31.9%; }
@@ -344,4 +354,4 @@ p, h1 { margin: 0; }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
 }
 
-@media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel, .lgn__f--page, .lgn.is-down .lgn__f--page { transition: none; } .card:hover { transform: rotate(-2.2deg); } }
+@media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }

@@ -77,17 +77,17 @@
   }
 
   /* ---------- 로그인 탭 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지") ----------
-     노란 검색 탭 옆 빨간 탭을 누르면 노트 종이가 위에서 미끄러지듯 내려옴 (.6초) · 다시 탭 · Esc · 바깥을 누르면 올라감 (.42초)
+     노란 검색 탭 옆 빨간 탭을 누르면 노트 종이가 위에서 내려옴 — **스톱모션** 한 장 0.14초 (검색과 같게 · 사장님 지시 2026-12-18 "부드럽게 이어주지 말고")
+     tab → o1 → o2 → o3 → page · 다시 탭 · Esc · 바깥을 누르면 page → c1 → c2 → c3 → tab (장면 = home.css .lgn[data-f]) · 도중에 반대로 누르면 같은 높이에서 되돌아감
      종이의 두 줄 = 이메일 · 비밀번호 → [로그인 →] = Supabase Auth (rm.js auth) · 로그인돼 있으면 이메일과 [로그아웃 →] */
   const lgn = $('[data-lgn]');
   if (lgn) {
     const ltab = $('[data-lgn-tab]'); const form = $('#lgn-form');
     const em = $('[data-lgn-email]'); const pw = $('[data-lgn-pw]'); const who = $('[data-lgn-who]');
     const btn = $('[data-lgn-go]'); const msg = $('[data-lgn-msg]'); const title = $('[data-lgn-title]');
-    const page = lgn.querySelector('.lgn__f--page');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const OPEN_MS = 600; const CLOSE_MS = 420;    // home.css .lgn__f--page 의 transition 과 같게
-    let open = false; let timer = 0; let busy = false;
+    const frame = (p, dir) => (p === 0 ? 'tab' : p === 4 ? 'page' : dir > 0 ? `o${p}` : `c${4 - p}`);
+    let pos = 0; let goal = 0; let timer = 0; let busy = false;
     const L = () => LT[R.lang] || LT.en;
     const warm = () => lgn.classList.add('is-warm');
     const paint = () => {
@@ -98,27 +98,27 @@
       em.placeholder = l.email; pw.placeholder = l.pw; em.setAttribute('aria-label', l.email); pw.setAttribute('aria-label', l.pw);
       ltab.setAttribute('aria-label', s ? l.account : l.login);
     };
-    const setOpen = (want) => {
-      warm(); open = want; ltab.setAttribute('aria-expanded', String(want)); clearTimeout(timer);
-      if (want) {
-        srchClose(); paint(); msg.textContent = '';
-        lgn.classList.add('is-moving'); void page.offsetWidth;          // 올려 둔 자리에서 출발
-        lgn.classList.add('is-down');
-        timer = setTimeout(() => { lgn.classList.add('is-open'); (em.hidden ? btn : em).focus({ preventScroll: true }); }, still.matches ? 0 : OPEN_MS);
-      } else {
-        if (lgn.contains(document.activeElement)) ltab.focus({ preventScroll: true });
-        lgn.classList.remove('is-open', 'is-down');
-        timer = setTimeout(() => lgn.classList.remove('is-moving'), still.matches ? 0 : CLOSE_MS);
-      }
+    const run = () => {
+      if (pos === goal) { if (pos === 4) { lgn.classList.add('is-open'); (em.hidden ? btn : em).focus({ preventScroll: true }); } return; }
+      const dir = goal > pos ? 1 : -1;
+      pos = still.matches ? goal : pos + dir;
+      lgn.dataset.f = frame(pos, dir);
+      timer = setTimeout(run, 140);
     };
-    lgnClose = () => { if (open) setOpen(false); };
+    const setOpen = (want) => {
+      warm(); goal = want ? 4 : 0; ltab.setAttribute('aria-expanded', String(want)); clearTimeout(timer);
+      if (want) { srchClose(); paint(); msg.textContent = ''; }
+      else { if (lgn.contains(document.activeElement)) ltab.focus({ preventScroll: true }); lgn.classList.remove('is-open'); }
+      run();
+    };
+    lgnClose = () => { if (goal !== 0) setOpen(false); };
     paint();
-    ltab.addEventListener('click', () => setOpen(!open));
+    ltab.addEventListener('click', () => setOpen(goal !== 4));
     ltab.addEventListener('pointerenter', warm); ltab.addEventListener('focus', warm);
     addEventListener('load', () => setTimeout(warm, 1800));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && goal === 4) setOpen(false); });
     document.addEventListener('pointerdown', (e) => {
-      if (open && !e.target.closest('.lgn__hit, .lgn__form, .lgn__tab')) setOpen(false);
+      if (goal === 4 && !e.target.closest('.lgn__hit, .lgn__form, .lgn__tab')) setOpen(false);
     });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
