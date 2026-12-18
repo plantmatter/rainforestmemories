@@ -1,6 +1,6 @@
 """메인 화면 종이 질감 · 사진 자리 만들기 (python3 tools/make_textures.py — numpy · Pillow)
    assets/img/paper.jpg      : (지금은 안 씀 — 종이 판은 카드 종이 사진 main-paper.webp · 2026-12-18) 예전 위쪽 종이 판
-   assets/img/card-paper.jpg : (지금은 안 씀 — 카드는 노트 사진 card-page.webp · 2026-12-18) 예전 사진 위 찢은 종이 카드
+   assets/img/card-paper.jpg : (지금은 안 씀 — 카드는 받은 크림색 카드 사진 card-cream.webp · 2026-12-18) 예전 사진 위 찢은 종이 카드
    assets/img/photo-placeholder.jpg : 사장님 사진이 오기 전까지 쓰는 흐린 숲 색 (임시)"""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter

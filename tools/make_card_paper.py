@@ -1,10 +1,12 @@
-"""사진 위 'The Field Book' 종이 = 노란 줄 노트 한 장 (위가 스프링에서 뜯긴 자국) — 사장님이 주신 사진(배경 투명) 원본 그대로 (사장님 지시 2026-12-18 "클립같은거 하지 말고 그냥 이거 원본으로").
+"""사진 위 'The Field Book' 종이 = 크림색 카드 (아래 끝이 찢긴 오래된 카드) — 사장님이 주신 사진(배경 투명) 원본 그대로 (사장님 지시 2026-12-18 "이거로 노트 변경" · "노란색 포스트잇 이거로 변경")
+   그 전: 노란 포스트잇 → 노란 줄 노트 한 장 → 지금 크림색 카드. 클립 · 두 줄 테두리 없이 원본으로 ("클립같은거 하지 말고 그냥 이거 원본으로")
 
-  python3 tools/make_page_paper.py <노트.webp> assets/img/card-page.webp assets/img/card-page-shade.webp
+  python3 tools/make_card_paper.py <카드.webp> assets/img/card-cream.webp assets/img/card-cream-shade.webp
 
-1) card-page.webp = 노트 종이 — 바깥 투명한 곳만 잘라 냄. 자르거나 늘리거나 색을 바꾸지 않음 (세로 비율 그대로)
-   화면 크기: 가로 432 cu (home.css .card) · 세로는 이 그림 비율대로 → 노트 줄 간격 = 23.42 cu (제목 줄 높이 = 줄 4칸)
-2) card-page-shade.webp = 그림자 (사장님 지시 2026-12-18 "그림자는 너가 다시 만들어 너무 작위적이니까")
+1) card-cream.webp = 종이 — 바깥 투명한 곳만 잘라 냄. 자르거나 늘리거나 색을 바꾸지 않음 (비율 그대로)
+   투명도만 정리: 안쪽(251~253) = 완전히 불투명 · 바깥에 아주 옅게 번진 곳(12 이하) = 투명 → 어두운 숲 사진 위에서 테두리가 뿌옇게 뜨지 않게
+   화면 크기: 가로 580 cu (home.css .card) · 세로는 이 그림 비율대로
+2) card-cream-shade.webp = 그림자 (사장님 지시 2026-12-18 "그림자는 너가 다시 만들어 너무 작위적이니까")
    CSS drop-shadow(사방으로 똑같이 번짐) 대신 종이가 놓인 모양대로: 위쪽은 거의 붙어 얇게 · 아래로 갈수록 살짝 들떠 넓고 옅게 · 아래 귀퉁이가 조금 더
    빛은 위쪽(조금 왼쪽)에서 → 그림자는 오른쪽 아래 · 여백(왼 24 · 위 16 · 오른 40 · 아래 48 cu)은 home.css .card::before 와 같게
 """
@@ -16,15 +18,18 @@ src, out, out_shade = sys.argv[1], sys.argv[2], sys.argv[3]
 
 # ── 1) 종이 ──
 im = Image.open(src).convert('RGBA')
-A = np.asarray(im)[:, :, 3]
-ys, xs = np.where(A > 8)
+a = np.asarray(im).copy()
+A = a[:, :, 3].astype(float)
+a[:, :, 3] = np.clip((A - 12) / 238 * 255, 0, 255).round().astype(np.uint8)   # 252 → 255 · 12 이하 → 0
+ys, xs = np.where(a[:, :, 3] > 0)
 box = (int(xs.min()) - 2, int(ys.min()) - 2, int(xs.max()) + 3, int(ys.max()) + 3)
-im = im.crop(box)
+im = Image.fromarray(a).crop(box)
+assert np.asarray(im)[60:-80, 60:-60, 3].min() == 255, '종이 안쪽에 비치는 곳이 있음'
 print('box', box, 'size', im.size)
 im.save(out, 'WEBP', quality=90, method=6)
 
 # ── 2) 그림자 ──
-CW = 432                                           # 화면 가로 (cu) — home.css .card 와 같게
+CW = 580                                           # 화면 가로 (cu) — home.css .card 와 같게
 CH = CW * im.height / im.width
 PAD_L, PAD_T, PAD_R, PAD_B = 24, 16, 40, 48
 S = 2.0                                            # 1 cu = 2 px
@@ -70,4 +75,4 @@ rgba = np.zeros((OH, OW, 4), np.uint8)
 rgba[:, :, 0], rgba[:, :, 1], rgba[:, :, 2] = 12, 16, 10
 rgba[:, :, 3] = np.clip(shade * 255, 0, 255).round().astype(np.uint8)
 Image.fromarray(rgba).save(out_shade, 'WEBP', quality=90, method=6)
-print('page', (CW, round(CH, 1)), 'cu · shade', (OW, OH), 'px · line gap', round(58.6 * CW / im.width, 2), 'cu')
+print('card', (CW, round(CH, 1)), 'cu · shade', (OW, OH), 'px')

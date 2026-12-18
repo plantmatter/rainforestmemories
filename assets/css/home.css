@@ -164,40 +164,40 @@ p, h1 { margin: 0; }
 .photo::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: max(8px, calc(14 * var(--u))); z-index: 1; pointer-events: none;
   background: linear-gradient(rgba(12, 16, 10, .42), rgba(12, 16, 10, 0)); }
 .photo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; }   /* 사진을 못 불러와도 대체 글씨가 보이지 않게 */
-.art--photo { --cu: var(--u); }
+.art--photo { --cu: calc(var(--u) * .84); }   /* 카드 크기 (사장님 지시 2026-12-18 "크기 조금 작게" → 84%) */
 
-/* 노란 줄 노트 한 장 (위가 스프링에서 뜯긴 자국 · 받은 사진 원본 그대로 — 클립 · 테두리 없음 · 살짝 삐뚤게 · 사장님 지시 2026-12-18)
-   안쪽은 종이 가로 432 기준 단위(--cu) · 세로 533.1 = 사진 비율 · 노트 줄 간격 23.42 cu (tools/make_page_paper.py) */
+/* 크림색 카드 (아래 끝이 찢긴 오래된 카드 · 받은 사진 원본 그대로 — 클립 · 테두리 없음 · 살짝 삐뚤게 · 사장님 지시 2026-12-18)
+   안쪽은 카드 가로 580 기준 단위(--cu) · 세로 420.4 = 사진 비율 (tools/make_card_paper.py) */
 .card {
-  left: calc(384 * var(--u)); top: calc(110 * var(--u)); width: calc(432 * var(--cu)); height: calc(533.1 * var(--cu));
+  left: calc(356.4 * var(--u)); top: calc(229.6 * var(--u)); width: calc(580 * var(--cu)); height: calc(420.4 * var(--cu));
   display: block; text-decoration: none; color: var(--ink);
   transform: rotate(-2.2deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1);
   will-change: transform;
 }
 .card:hover { transform: translateY(calc(-3 * var(--cu))) rotate(-2.5deg); }
-/* 그림자 = 직접 그린 한 장 (card-page-shade.webp · 사장님 지시 2026-12-18 "너무 작위적이니까 다시") — 위는 얇게 · 아래로 갈수록 들떠 넓고 옅게
+/* 그림자 = 직접 그린 한 장 (card-cream-shade.webp · 사장님 지시 2026-12-18 "너무 작위적이니까 다시") — 위는 얇게 · 아래로 갈수록 들떠 넓고 옅게
    여백(왼 24 · 위 16 · 오른 40 · 아래 48 cu)은 도구와 같게 */
 .card::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
-  left: calc(-24 * var(--cu)); top: calc(-16 * var(--cu)); width: calc(496 * var(--cu)); height: calc(597.1 * var(--cu));
-  background: url(/assets/img/card-page-shade.webp?v=1) 0 0 / 100% 100% no-repeat;
+  left: calc(-24 * var(--cu)); top: calc(-16 * var(--cu)); width: calc(644 * var(--cu)); height: calc(484.4 * var(--cu));
+  background: url(/assets/img/card-cream-shade.webp?v=1) 0 0 / 100% 100% no-repeat;
 }
-.card__paper { position: absolute; inset: 0; background: url(/assets/img/card-page.webp?v=1) 0 0 / 100% 100% no-repeat; }
+.card__paper { position: absolute; inset: 0; background: url(/assets/img/card-cream.webp?v=1) 0 0 / 100% 100% no-repeat; }
 .card__paper > * { position: absolute; }
 
-/* 글씨는 노트 줄 위에: 제목 줄 높이 = 줄 4칸 (기준선 = 5 · 9 · 13번째 줄) · 지역 두 줄 = 15 · 16번째 줄 */
+/* 제목 · 지역 모양 · 지역 이름 두 줄 — 한 덩어리로 카드 가운데 */
 .card__title {
-  left: calc(74 * var(--cu)); top: calc(115.1 * var(--cu)); display: flex; flex-direction: column;
-  font: 400 calc(108 * var(--cu))/calc(94 * var(--cu)) var(--serif); font-stretch: 52%; font-variation-settings: 'opsz' 144;
+  left: calc(92 * var(--cu)); top: calc(62 * var(--cu)); display: flex; flex-direction: column;
+  font: 400 calc(108 * var(--cu))/calc(95 * var(--cu)) var(--serif); font-stretch: 52%; font-variation-settings: 'opsz' 144;
   letter-spacing: -.006em;
 }
-.card__map { left: calc(242 * var(--cu)); top: calc(116 * var(--cu)); width: calc(116 * var(--cu)); height: calc(96 * var(--cu)); display: flex; align-items: center; justify-content: center; }
+.card__map { left: calc(260 * var(--cu)); top: calc(68 * var(--cu)); width: calc(116 * var(--cu)); height: calc(96 * var(--cu)); display: flex; align-items: center; justify-content: center; }
 .card__map svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .card__map path { fill: var(--ink); stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
 .card__map.is-logo { background: var(--ink-deep); -webkit-mask: url(/assets/img/gecko-ink.png?v=1) center / contain no-repeat; mask: url(/assets/img/gecko-ink.png?v=1) center / contain no-repeat; }
 .card__cap {
-  left: calc(76 * var(--cu)); top: calc(422.5 * var(--cu)); width: calc(296 * var(--cu));
-  display: flex; flex-direction: column; gap: calc((23.42 - var(--cap, 13.5)) * var(--cu));
+  left: calc(285 * var(--cu)); top: calc(296 * var(--cu)); width: calc(202 * var(--cu));
+  display: flex; flex-direction: column; gap: calc(14 * var(--cu));
   font: 500 calc(var(--cap, 13.5) * var(--cu))/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
 }
 
@@ -227,10 +227,10 @@ p, h1 { margin: 0; }
   .cap1 { top: calc(616 * var(--u)); font-size: calc(15.5 * var(--u)); }
   .cap2 { top: calc(646 * var(--u)); font-size: calc(13.5 * var(--u)); letter-spacing: .12em; }
 
-  .art--photo { height: calc(860 * var(--u)); }
+  .art--photo { height: calc(860 * var(--u)); --cu: calc(var(--u) * 520 / 580 * .84); }
   .photo__img { object-position: 64% 50%; }   /* 벽 모서리와 잎이 보이게 */
-  .card { left: calc(84 * var(--u)); top: calc(92 * var(--u)); }
-  .card__cap { --cap: 15.5; top: calc(421.3 * var(--cu)); }
+  .card { left: calc(81.6 * var(--u)); top: calc(126 * var(--u)); }
+  .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
 }
 
 @media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }
