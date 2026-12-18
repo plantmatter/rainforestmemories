@@ -83,10 +83,10 @@ p, h1 { margin: 0; }
 
 /* 로그인 = 노란 검색 탭 옆 빨간 탭 → 누르면 노트 종이가 위에서 내려옴 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지")
    그림 = 받은 사진 두 장(닫힘 = 테이프 + 빨간 탭 · 열림 = 난초 붙은 노트 종이 · PC = 탭이 종이 안쪽 · 모바일 = 탭이 오른쪽 아래 귀퉁이 — 사장님이 고름) 원본 + 그림자 (tools/make_login_frames.py)
-   PC 판 341.1 × 432.6 u (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 12 u 옆) · 모바일 판 479.9 × 612.4 u (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 14 u 옆)
+   PC 판 341.1 × 432.6 u (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 12 u 옆) · 모바일 판 479.9 × 612.4 u (빨간 탭은 노란 탭보다 아주 조금 큼 · 노란 탭 오른쪽 14 u 옆)
    모바일 크기 = 사진 전체(종이 포함)를 같은 비율로 — 처음(종이가 화면 폭을 거의 채움)과 탭을 노란 탭에 맞춘 크기의 딱 중간
    (사장님 지시 2026-12-18 "크기 얼추 맞춰줘" → "전체 비율을 줄여서" → "종이가 너무 작다 · 딱 중간으로") · 입력 글씨는 16px
-   그다음 "포스트잇 크기는 노란색이랑 비슷하게" → 테이프 + 빨간 탭만 71% 로 더 줄임 (종이 위 원래 테이프 자리는 옆 종이로 덮고 귀퉁이 쪽 종이 끝을 비스듬히 이음 · make_login_frames.py shrink_tab)
+   그다음 "포스트잇 크기는 노란색이랑 비슷하게" → 테이프 + 빨간 탭만 71% → "아주 조금만 더 크게" 78% 로 줄임 (종이 위 원래 테이프 자리는 옆 종이로 덮고 귀퉁이 쪽 종이 끝을 비스듬히 이음 · make_login_frames.py shrink_tab)
    **스톱모션** (사장님 지시 2026-12-18 "스탑 모션으로 나오게 해. 너가 부드럽게 이어주지 말고" · "이 홈페이지의 정체성은 스탑모션이야"):
    검색 탭처럼 한 장 0.14초 · 열 때 tab → o1 → o2 → o3 → page · 닫을 때 page → c1 → c2 → c3 → tab (손으로 옮긴 듯 장마다 조금씩 다르게 기울임)
    각 장 = 종이 그림을 --drop 의 몇 %만큼 올려 둔 자리 (100% = 종이 아래 탭이 닫힌 탭 자리) · 사이를 부드럽게 잇지 않음 (transition 없음)
@@ -321,14 +321,14 @@ p, h1 { margin: 0; }
   .srch__form { left: 15.41%; top: 33.22%; width: 64.77%; height: 12.65%; }
   .srch__q { font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
 
-  .lgn { --drop: 76.54%; height: calc(612.4 * var(--u)); }
+  .lgn { --drop: 76.46%; height: calc(612.4 * var(--u)); }
   .lgn__in { left: calc(50% - 188.9 * var(--u)); width: calc(479.9 * var(--u)); }   /* 빨간 탭 = 노란 탭 오른쪽 14 u 옆 */
-  .lgn__f--tab { background-image: url(/assets/img/login-mo-tab.webp?v=5); }
-  .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-mo-page.webp?v=5); }
-  .lgn__tab { left: 78.29%; width: 6.98%; height: 10.17%; }
+  .lgn__f--tab { background-image: url(/assets/img/login-mo-tab.webp?v=6); }
+  .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-mo-page.webp?v=6); }
+  .lgn__tab { left: 78.29%; width: 7.66%; height: 11.24%; }
   .lgn__tab::after { content: ''; position: absolute; inset: -4px -8px -10px -4px; }   /* 작은 탭도 손가락으로 누르기 쉽게 (왼쪽은 노란 탭 쪽이라 조금만) */
-  .lgn.is-open .lgn__tab { top: 81.17%; height: 5.54%; }
-  .lgn__hit { left: 4.46%; top: 1.52%; width: 87.31%; height: 85.19%; }
+  .lgn.is-open .lgn__tab { top: 81.62%; height: 6.07%; }
+  .lgn__hit { left: 4.46%; top: 1.52%; width: 87.31%; height: 86.18%; }
   .lgn__title { left: 17.1%; top: 14.5%; font-size: calc(32 * var(--u)); }
   .lgn__field, .lgn__who { left: 17.1%; width: 63%; font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
   .lgn__field--email, .lgn__who { top: 30.4%; }

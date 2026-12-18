@@ -1,13 +1,13 @@
 """맨 위 노란 검색 탭 옆 = 빨간 로그인 탭 → 누르면 노트 종이(로그인 칸)가 내려옴 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지")
 
   python3 tools/make_login_frames.py pc <닫힘(탭만).webp> <열림(종이).webp> assets/img
-  python3 tools/make_login_frames.py mo <닫힘(탭만).webp> <열림(종이).webp> assets/img 0.71 375.7   ← 지금 모바일 (탭만 71% · 탭 왼쪽 = 판 + 375.7 u)
+  python3 tools/make_login_frames.py mo <닫힘(탭만).webp> <열림(종이).webp> assets/img 0.78 375.7   ← 지금 모바일 (탭만 78% · 탭 왼쪽 = 판 + 375.7 u)
 
 받은 사진(배경 투명 · 960×1240) 원본 그대로 — 자르거나 색을 바꾸지 않음
   PC = 탭이 종이 안쪽에 붙은 사진 · 모바일 = 탭이 종이 오른쪽 아래 귀퉁이에 붙은 사진 (사장님이 고름 2026-12-18)
   크기: 사진 전체(종이 포함)를 같은 비율로 — PC 1 px = 0.32 u (빨간 탭 폭 = 노란 검색 탭 폭)
     모바일 1 px = 0.465 u (사장님 지시 2026-12-18: 처음 0.6 u 종이가 화면 폭을 거의 채움 → "전체 비율을 줄여서 맞춰" 0.33 u 탭 = 노란 탭
-    → "종이가 너무 작다 · 아까 크게 키운 거랑 지금의 딱 중간으로" 0.465 u → "포스트잇 크기는 노란색이랑 비슷하게" 테이프 + 탭만 71%)
+    → "종이가 너무 작다 · 아까 크게 키운 거랑 지금의 딱 중간으로" 0.465 u → "포스트잇 크기는 노란색이랑 비슷하게" 테이프 + 탭만 71% → "아주 조금만 더 크게" 78%)
   각 장에 그림자를 같이 그려 넣음 (탭은 위에 붙어 얇게 · 종이는 고르게 조금 떠 있음 · 빛은 위 조금 왼쪽 — 검색 카드와 같은 방식)
   → login-<pc|mo>-tab.webp · login-<pc|mo>-page.webp · 끝에 home.css 에 넣을 값(판 크기 u · 자리 %)을 찍음
 """
@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 kind, src_tab, src_page, outdir = sys.argv[1:5]
-TAB_SCALE = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0     # 테이프 + 빨간 탭만 더 줄임 (모바일 0.71 — 노란 검색 탭과 비슷한 크기 · 종이는 그대로 · 사장님 지시 2026-12-18)
+TAB_SCALE = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0     # 테이프 + 빨간 탭만 더 줄임 (모바일 0.78 — 노란 검색 탭과 비슷한 크기 · 종이는 그대로 · 사장님 지시 2026-12-18)
 TAB_LEFT_U = float(sys.argv[6]) if len(sys.argv) > 6 else None   # 줄인 빨간 탭 왼쪽 = 판 왼쪽 + ? u
 UPX = 0.32 if kind == 'pc' else 0.465               # 1 px = ? u · PC = 빨간 탭 폭이 노란 검색 탭 폭 · 모바일 = 처음(0.6)과 탭 맞춤(0.33)의 딱 중간
 ppu = 1 / UPX
