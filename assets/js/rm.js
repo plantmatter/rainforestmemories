@@ -147,7 +147,8 @@
 
   /* ---------- 지역 지도 (모양만 · 점 · 지명 없음) — assets/maps/<shape>.json ---------- */
   const MAPS = {};
-  const loadMap = (shape) => (MAPS[shape] = MAPS[shape] || fetch(`/assets/maps/${encodeURIComponent(shape)}.json?v=1`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  const MAP_V = { world: 2 };   // 모양 파일을 바꾸면 여기 숫자를 올림 (world 2 = 평면 지도 · 2026-12-18)
+  const loadMap = (shape) => (MAPS[shape] = MAPS[shape] || fetch(`/assets/maps/${encodeURIComponent(shape)}.json?v=${MAP_V[shape] || 1}`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   const mapSvg = (m, label) => `<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="${esc(label || '')}"><path d="${m.d}"/></svg>`;
   /* [data-map="borneo"] 칸마다 모양을 채움 */
   const fillMaps = (root = document) => {
