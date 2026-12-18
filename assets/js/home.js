@@ -47,7 +47,8 @@
   };
 
   /* ---------- 스크롤을 내리면 구겨진 카드가 순서대로 펴짐 (사장님 지시 2026-12-18 "반대로 구겨진거에서 펴지게") ----------
-     카드 가운데가 화면 아래쪽(75%)에 왔을 때부터 → 화면 위쪽(30%) 또는 페이지 끝까지 = 4(가장 구겨짐) → 3 → 2 → 1 → 0(펴짐)
+     카드 가운데가 화면 맨 아래(100%)에 왔을 때부터 4(가장 구겨짐) → 3 → 2 → 1 → 카드 가운데가 화면 60% 높이에 오면 0(다 펴짐)
+     (사장님 지시 2026-12-18 "여기서 다 펴지게" — 사진 판이 화면을 채우고 카드가 가운데쯤 보일 때는 이미 펴져 있게)
      올리면 거꾸로 다시 구겨짐 · 스크립트가 안 돌면 펴진 카드(0) 그대로 · 스톱모션처럼 장이 뚝뚝 바뀜 (서서히 겹치지 않음 · 사장님 지시 2026-12-18 "너무 부드러워") */
   const card = $('[data-card]');
   if (card) {
@@ -63,11 +64,11 @@
       const vh = innerHeight; const y = scrollY;
       const r = card.getBoundingClientRect(); const mid = r.top + y + r.height / 2;
       const maxS = Math.max(0, document.documentElement.scrollHeight - vh);
-      const end = Math.min(maxS, mid - vh * 0.3);
-      const start = Math.max(0, Math.min(mid - vh * 0.75, end - 120));
+      const end = Math.min(maxS, mid - vh * 0.5);
+      const start = Math.max(0, Math.min(mid - vh, end - 120));
       if (!warmed && y > start - vh) { warmed = true; [1, 2, 3, 4].forEach((k) => { new Image().src = `/assets/img/crumple-map-${k}.png?v=1`; }); }
       const p = end > start ? Math.min(1, Math.max(0, (y - start) / (end - start))) : 0;
-      show(4 - (p <= 0.04 ? 0 : Math.min(4, 1 + Math.floor((p - 0.04) / 0.24))));
+      show(4 - Math.min(4, Math.floor(p * 5)));   // p 0.8 = 카드 가운데가 화면 60% → 다 펴짐
     };
     const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener('scroll', ask, { passive: true });
