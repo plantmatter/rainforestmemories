@@ -291,7 +291,7 @@ p, h1 { margin: 0; }
   .cap2 { top: calc(646 * var(--u)); font-size: calc(13.5 * var(--u)); letter-spacing: .12em; }
 
   .art--photo { height: calc(860 * var(--u)); --cu: calc(var(--u) * 520 / 580 * .84); }
-  .photo__img { object-position: 64% 50%; }   /* 벽 모서리와 잎이 보이게 */
+  .photo__img { object-position: 50% 50%; }   /* 가운데 큰 야자 잎들이 보이게 (사진 2026-12-18 교체) */
   .card { left: calc(81.6 * var(--u)); top: calc(126 * var(--u)); }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
 }
