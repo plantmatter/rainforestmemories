@@ -85,6 +85,30 @@
   const db = (path) => fetch(`${SB_URL}/rest/v1/${path}`, { headers: { apikey: SB_KEY } })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`db ${r.status}`))));
 
+  /* ---------- 로그인 (Supabase Auth · 관리자용 · 사장님 지시 2026-12-18 "로그인 페이지") ----------
+     이메일 + 비밀번호 → 접속 토큰을 기기에 기억(localStorage rm-auth · 1시간 · 지나면 다시 로그인) · 관리자인지는 DB 가 확인(site_admins · RLS) */
+  const AUTH_KEY = 'rm-auth';
+  const auth = {
+    get() {
+      try { const s = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); return s && s.expires_at * 1000 > Date.now() ? s : null; } catch (e) { return null; }
+    },
+    async signIn(email, password) {
+      const r = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+        method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { const e = new Error(j.error_description || j.msg || `auth ${r.status}`); e.status = r.status; e.code = j.error_code || j.error || ''; throw e; }
+      const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: (j.user && j.user.email) || email };
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(s)); } catch (e) { /* 저장 못 해도 이번 화면에서는 로그인 */ }
+      return s;
+    },
+    async signOut() {
+      const s = auth.get();
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* 무시 */ }
+      if (s) await fetch(`${SB_URL}/auth/v1/logout`, { method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${s.access_token}` } }).catch(() => {});
+    },
+  };
+
   /* ---------- 학명 (plantmatter shop.js 와 같은 규칙) ----------
      Genus [sp. · aff. · cf.] 종소명 [subsp. · var. · f. 종하소명] [명명자] [‘식별명’] — 속명 · 종소명 · 종하소명만 이탤릭 */
   const INFRA = ['subsp.', 'ssp.', 'var.', 'f.'];
@@ -227,7 +251,7 @@
   });
 
   window.RM = {
-    get lang() { return lang; }, t, tx, esc, paras, db, taxonText, taxonHtml, plantName,
+    get lang() { return lang; }, t, tx, esc, paras, db, auth, taxonText, taxonHtml, plantName,
     fillMaps, fmtDate, fmtRange, dayCount, fmtTime, num, range, img, seal, lockup,
     onLang: (fn) => listeners.push(fn), setLang,
     param: (k) => new URLSearchParams(location.search).get(k),

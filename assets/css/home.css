@@ -81,6 +81,40 @@ p, h1 { margin: 0; }
 .srch__go { position: absolute; right: 0; top: 0; width: 16%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .srch__go:focus-visible { outline: 1.5px dashed var(--ink-deep); outline-offset: -6px; }
 
+/* 로그인 = 노란 검색 탭 옆 빨간 탭 → 누르면 노트 종이가 위에서 내려옴 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지")
+   그림 = 받은 사진 두 장(닫힘 = 테이프 + 빨간 탭 · 열림 = 난초 붙은 노트 종이 · PC = 탭이 종이 안쪽 · 모바일 = 탭이 오른쪽 아래 귀퉁이 — 사장님이 고름) 원본 + 그림자 (tools/make_login_frames.py)
+   PC 판 341.1 × 432.6 u (빨간 탭 폭 = 노란 탭 폭 · 노란 탭 오른쪽 12 u 옆) · 모바일 판 609.6 × 780 u (종이가 화면 폭을 거의 채움 · 노란 탭 오른쪽 10 u 옆)
+   종이는 딱딱하니 미끄러지듯 내려옴: 탭 그림 대신 종이 그림을 --drop 만큼 올려 둔 자리(종이 아래 탭이 닫힌 탭과 같은 자리)에서 0 까지 .6초 · 닫을 때 .42초
+   두 줄 = 이메일 · 비밀번호 칸 · 그 아래 [로그인 →] · 열려 있을 때 검색을 열면 닫힘 (반대도) */
+.lgn { --drop: 76.63%; position: absolute; left: 0; top: 0; width: 100%; height: calc(432.6 * var(--u)); overflow: hidden; z-index: 31; pointer-events: none; }
+.lgn__in { position: absolute; top: 0; left: calc(50% + 21.8 * var(--u)); width: calc(341.1 * var(--u)); height: 100%; }
+.lgn__f { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; visibility: hidden; }
+.lgn:not(.is-moving) .lgn__f--tab, .lgn.is-moving .lgn__f--page { visibility: visible; }
+.lgn__f--tab { background-image: url(/assets/img/login-pc-tab.webp?v=1); }
+.lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-pc-page.webp?v=1); }
+.lgn__f--page { transform: translateY(calc(var(--drop) * -1)); transition: transform .42s cubic-bezier(.55, 0, .8, .2); will-change: transform; }
+.lgn.is-down .lgn__f--page { transform: none; transition: transform .6s cubic-bezier(.16, .8, .3, 1); }
+.lgn__tab { position: absolute; left: 70.64%; top: 0; width: 8.54%; height: 13.98%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.lgn.is-open .lgn__tab { top: 82.99%; height: 7.62%; }
+.lgn.is-moving:not(.is-open) .lgn__tab { pointer-events: none; outline: none; }
+.lgn__tab:focus-visible { outline: 1.5px dashed var(--ink-deep); outline-offset: 3px; }
+.lgn__hit { position: absolute; left: 5.25%; top: 1.48%; width: 84.52%; height: 89.13%; display: none; pointer-events: auto; }   /* 펼쳐진 종이를 눌러도 아래 화면이 눌리지 않게 */
+.lgn.is-open .lgn__hit { display: block; }
+.lgn__form { position: absolute; inset: 0; margin: 0; visibility: hidden; pointer-events: none; }
+.lgn.is-open .lgn__form { visibility: visible; }
+.lgn__form > * { position: absolute; pointer-events: auto; }
+.lgn__form > [hidden] { display: none; }
+.lgn__title { left: 17.5%; top: 14%; font: 400 calc(24 * var(--u))/1.3 var(--script); color: var(--ink-deep); white-space: nowrap; pointer-events: none; }
+.lgn__field, .lgn__who { left: 17.5%; width: 61.5%; height: 7%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; -webkit-appearance: none; appearance: none;
+  display: flex; align-items: center; font: 400 max(14px, calc(15 * var(--u)))/1.2 var(--sans); letter-spacing: .02em; color: var(--ink-deep); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lgn__field--email, .lgn__who { top: 29.4%; }
+.lgn__field--pw { top: 42.5%; }
+.lgn__field::placeholder { color: var(--ink); opacity: .45; }
+.lgn__go { right: 20.9%; top: 54%; padding: 6px 0; border: 0; background: none; cursor: pointer; font: 500 max(11px, calc(12 * var(--u)))/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-deep); }
+.lgn__go:disabled { opacity: .45; cursor: default; }
+.lgn__go:focus-visible { outline: 1.5px dashed var(--ink-deep); outline-offset: 4px; }
+.lgn__msg { left: 17.5%; width: 61.5%; top: 61%; margin: 0; font: 400 max(12px, calc(12.5 * var(--u)))/1.45 var(--sans); color: #7a3a26; }
+
 /* 언어 설정 = 아래 띠 오른쪽 'READ IN …' 버튼 → 오른쪽에서 열리는 창 (plantmatter.kr 처럼 · 사장님 지시 2026-12-18 · 위 띠의 KO · EN · JA 는 없앰) */
 .band__lang { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; border: 0; background: none; cursor: pointer;
   font: 300 10px/1 var(--pm-font); letter-spacing: .185em; text-transform: inherit; color: inherit; }
@@ -276,6 +310,20 @@ p, h1 { margin: 0; }
   .srch__form { left: 15.41%; top: 33.22%; width: 64.77%; height: 12.65%; }
   .srch__q { font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
 
+  .lgn { --drop: 79.69%; height: calc(780 * var(--u)); }
+  .lgn__in { left: calc(50% - 299 * var(--u)); width: calc(609.6 * var(--u)); }
+  .lgn__f--tab { background-image: url(/assets/img/login-mo-tab.webp?v=1); }
+  .lgn.is-warm .lgn__f--page { background-image: url(/assets/img/login-mo-page.webp?v=1); }
+  .lgn__tab { left: 79.04%; width: 9.94%; height: 14.54%; }
+  .lgn.is-open .lgn__tab { top: 86.31%; height: 7.92%; }
+  .lgn__hit { left: 4.04%; top: 1.54%; width: 88.68%; height: 92.69%; }
+  .lgn__title { left: 16.8%; top: 15%; font-size: calc(38 * var(--u)); }
+  .lgn__field, .lgn__who { left: 16.8%; width: 64.5%; height: 6%; font-size: 16px; }   /* 16px 아래면 아이폰이 확대함 */
+  .lgn__field--email, .lgn__who { top: 31.9%; }
+  .lgn__field--pw { top: 45.5%; }
+  .lgn__go { right: 18.6%; top: 55%; font-size: 12.5px; }
+  .lgn__msg { left: 16.8%; width: 64.5%; top: 61.5%; font-size: 12.5px; }
+
   .art { width: calc(600 * var(--u)); }
   .paper .art { height: calc(796 * var(--u)); }
   .frame { --fx: 10; --fy: 24; --fw: 580; --fs: 350; }
@@ -296,4 +344,4 @@ p, h1 { margin: 0; }
   .card__cap { --cap: 15.5; gap: calc(16 * var(--cu)); }
 }
 
-@media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel { transition: none; } .card:hover { transform: rotate(-2.2deg); } }
+@media (prefers-reduced-motion: reduce) { .card, .drawer, .drawer__dim, .drawer__panel, .lgn__f--page, .lgn.is-down .lgn__f--page { transition: none; } .card:hover { transform: rotate(-2.2deg); } }

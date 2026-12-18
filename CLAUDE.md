@@ -81,7 +81,13 @@
   **PC 와 모바일은 받은 사진이 따로** · 탭 · 카드 = 큰 원본(PC 2000×784 · 모바일 1458×1080 — 같은 그림을 작게 다시 받아도 큰 원본을 씀) · 열림 · 닫힘 장면 = 받은 크기(PC 900×353 · 모바일 810×600 · 움직이는 동안만 보임)
   원본 그대로 + 그림자 · tools/make_search_frames.py → search-pc-*.webp · search-mo-*.webp (tab · o1~3 · card · c1~3) · 자리 값(판 기준 %)은 도구가 찍어 줌 → home.css `.srch` · home.js 검색 탭
   보내기 = /search/?q=… (**검색 결과 화면은 아직 없음** — 메인 화면만 작업 중)
-- 그림: 도마뱀 `gecko-ink.png` (받은 로고에서 잘라 진하게 한 흰색 + 투명 가림판) · 테두리 `frame-*.png` · 종이 = 받은 사진들 (main-paper · card-sheet-0~4 · search-pc/mo-*(tab · o1~3 · card · c1~3) · band-olive(-bot) · drawer-paper .webp — tools/make_*_paper.py) · 예전 그린 종이 결(paper.jpg · card-paper.jpg · tools/make_textures.py)은 안 씀
+- **로그인 = 노란 검색 탭 옆 빨간 탭** (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지" · 받은 사진 PC · 모바일 따로 — **PC 는 탭이 종이 안쪽 · 모바일은 탭이 오른쪽 아래 귀퉁이**(종이가 화면 폭을 거의 채움) · 사장님이 고름)
+  닫혀 있을 때 = 테이프 붙은 빨간 탭(사람 표시) · 누르면 **난초 붙은 노트 종이가 위에서 미끄러지듯 내려옴** (.6초 · 닫을 때 .42초 · 종이는 딱딱해서 스톱모션 없이 — 사장님이 프레임을 보내면 검색처럼 바꿀 수 있음)
+  종이의 두 줄 = 이메일 · 비밀번호 → [로그인 →] · 로그인돼 있으면 이메일과 [로그아웃 →] · 다시 탭 · Esc · 바깥을 누르면 올라감 · 검색과 로그인은 하나만 열림 (서로 닫음)
+  = Supabase Auth (rm.js `auth` — 비밀번호 로그인 · 접속 토큰은 기기에 1시간 `rm-auth` · 주소에 비밀번호가 안 실리게 POST + JS) · 관리자인지는 DB 가 확인(`site_admins`) · **관리자 페이지는 아직 없음**
+  계정 만들기 = Supabase 대시보드 › Authentication › Users › Add user (Auto Confirm) → Claude 가 site_admins 에 넣음 · 공개 가입 화면은 없음
+  그림 = 받은 사진 원본 + 그림자 · tools/make_login_frames.py → login-pc/mo-tab · page.webp · 자리 값(판 기준 %)은 도구가 찍어 줌 → home.css `.lgn` · home.js 로그인 탭
+- 그림: 도마뱀 `gecko-ink.png` (받은 로고에서 잘라 진하게 한 흰색 + 투명 가림판) · 테두리 `frame-*.png` · 종이 = 받은 사진들 (main-paper · card-sheet-0~4 · search-pc/mo-*(tab · o1~3 · card · c1~3) · login-pc/mo-*(tab · page) · band-olive(-bot) · drawer-paper .webp — tools/make_*_paper.py) · 예전 그린 종이 결(paper.jpg · card-paper.jpg · tools/make_textures.py)은 안 씀
   **로고 그림을 잘라 장식으로 쓰지 않음** (사장님 지시 2026-12-17)
 - 사진 판 = 사장님 사진 `home-photo.jpg` (**2026-12-18 교체** "뒤에 이미지 이걸로 변경" · 빛 받은 큰 야자 잎들이 있는 우림 숲속 · 2000×1333 · EXIF · 위치 정보 없음 확인 · 예전 = 이끼 낀 콘크리트 벽과 잎) — 바꿀 때는 EXIF(GPS) 지우고 `?v=` 올리기 · 모바일은 `object-position: 50%` 로 가운데 야자 잎을 보여 줌
 - 숫자 줄(탐사 · 식물 수)과 카드(최근 탐사)는 DB 에서 읽음 · 도장 = 위 'BOTANICAL FIELD NOTES'(12시 가운데) · 아래 'EST. KOREA 2026'(6시 가운데 · 바로 선 글씨) · 3시 · 9시 점 · 가운데 'GECKO / IN THE / LIBRARY' 세 줄 같은 크기 (사장님 지시 2026-12-18) — 둘레 글씨는 두 원 사이 한가운데 · PC 는 가운데 글씨가 제목 끝에 가리지 않게 left 930 · 손글씨 아래 대문자 줄 = **'A Book of Plants & Nature'** (사장님 지시 2026-12-18 · 예전 'Journals, Photographs & Plants' → 'A Library of Plants & Nature' → 지금) · 손글씨 줄 'notes from the forest floor' 등 남은 글귀는 임시 — 사장님이 바꾸라 하면 index.html 에서

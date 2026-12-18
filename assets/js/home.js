@@ -10,9 +10,12 @@
      아래 띠 오른쪽 = 지금 언어 'READ IN …' → 누르면 오른쪽에서 창이 열림 → 고르고 [적용하기]
      바꾼 언어는 rm.js 가 기기에 기억 (rm-lang) · 버튼 글씨는 메뉴처럼 세 언어 모두 영어 */
   const LT = {
-    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기', search: '검색', searchPh: '기록 검색', go: '검색하기' },
-    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close', search: 'Search', searchPh: 'Search the field notes', go: 'Search' },
-    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる', search: '検索', searchPh: '記録を検索', go: '検索する' },
+    ko: { btn: 'Read in Korean', title: '언어 설정', label: '언어 선택', apply: '적용하기', close: '닫기', search: '검색', searchPh: '기록 검색', go: '검색하기',
+      login: '로그인', account: '계정', email: '이메일', pw: '비밀번호', signIn: '로그인', signOut: '로그아웃', wait: '확인하는 중…', ok: '로그인했어요.', bad: '이메일 또는 비밀번호가 맞지 않아요.', err: '로그인하지 못했어요. 잠시 후 다시 해 주세요.', out: '로그아웃했어요.' },
+    en: { btn: 'Read in English', title: 'Language', label: 'Select language', apply: 'Apply', close: 'Close', search: 'Search', searchPh: 'Search the field notes', go: 'Search',
+      login: 'Sign in', account: 'Account', email: 'Email', pw: 'Password', signIn: 'Sign in', signOut: 'Sign out', wait: 'Checking…', ok: 'You are signed in.', bad: 'Wrong email or password.', err: 'Could not sign in. Please try again later.', out: 'You are signed out.' },
+    ja: { btn: 'Read in Japanese', title: '言語設定', label: '言語を選択', apply: '適用する', close: '閉じる', search: '検索', searchPh: '記録を検索', go: '検索する',
+      login: 'ログイン', account: 'アカウント', email: 'メールアドレス', pw: 'パスワード', signIn: 'ログイン', signOut: 'ログアウト', wait: '確認中…', ok: 'ログインしました。', bad: 'メールアドレスまたはパスワードが正しくありません。', err: 'ログインできませんでした。しばらくしてからもう一度お試しください。', out: 'ログアウトしました。' },
   };
   const drawer = $('#lang-drawer'); const opener = $('[data-lang-open]'); const sel = $('#lang-select');
   const drawLang = () => {
@@ -40,6 +43,7 @@
      다시 탭(이제 카드 아래) · Esc · 바깥을 누르면 card → c1 → c2 → c3 → tab : 천이 뭉치며 올라감 (열 때 · 닫을 때 장면이 다름 · 받은 사진)
      스톱모션처럼 한 장 0.14초 (처음 0.11 → "조금만 더 느리게" 0.16 → "0.14초로") · 움직이는 도중 반대로 누르면 같은 높이의 다른 장면에서 되돌아감
      움직임 줄이기 설정이면 바로 펼치고 접음 */
+  let srchClose = () => {}; let lgnClose = () => {};   // 검색 · 로그인은 하나만 열림
   const srch = $('[data-srch]');
   if (srch) {
     const tab = $('[data-srch-tab]'); const q = $('[data-srch-q]');
@@ -57,9 +61,11 @@
     };
     const go = (open) => {
       warm(); goal = open ? 4 : 0; tab.setAttribute('aria-expanded', String(open)); clearTimeout(timer);
+      if (open) lgnClose();
       if (!open) { if (srch.contains(document.activeElement)) tab.focus({ preventScroll: true }); srch.classList.remove('is-open'); }
       run();
     };
+    srchClose = () => { if (goal !== 0) go(false); };
     tab.addEventListener('click', () => go(goal !== 4));
     tab.addEventListener('pointerenter', warm); tab.addEventListener('focus', warm);
     addEventListener('load', () => setTimeout(warm, 1500));
@@ -68,6 +74,68 @@
       if (goal === 4 && !e.target.closest('.srch__hit, .srch__form, .srch__tab')) go(false);
     });
     $('#srch-form').addEventListener('submit', (e) => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } });
+  }
+
+  /* ---------- 로그인 탭 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지") ----------
+     노란 검색 탭 옆 빨간 탭을 누르면 노트 종이가 위에서 미끄러지듯 내려옴 (.6초) · 다시 탭 · Esc · 바깥을 누르면 올라감 (.42초)
+     종이의 두 줄 = 이메일 · 비밀번호 → [로그인 →] = Supabase Auth (rm.js auth) · 로그인돼 있으면 이메일과 [로그아웃 →] */
+  const lgn = $('[data-lgn]');
+  if (lgn) {
+    const ltab = $('[data-lgn-tab]'); const form = $('#lgn-form');
+    const em = $('[data-lgn-email]'); const pw = $('[data-lgn-pw]'); const who = $('[data-lgn-who]');
+    const btn = $('[data-lgn-go]'); const msg = $('[data-lgn-msg]'); const title = $('[data-lgn-title]');
+    const page = lgn.querySelector('.lgn__f--page');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const OPEN_MS = 600; const CLOSE_MS = 420;    // home.css .lgn__f--page 의 transition 과 같게
+    let open = false; let timer = 0; let busy = false;
+    const L = () => LT[R.lang] || LT.en;
+    const warm = () => lgn.classList.add('is-warm');
+    const paint = () => {
+      const s = R.auth.get(); const l = L();
+      em.hidden = !!s; pw.hidden = !!s; who.hidden = !s; who.textContent = s ? s.email || '' : '';
+      title.textContent = s ? 'Signed in' : 'Sign in';
+      btn.textContent = `${s ? l.signOut : l.signIn} →`;
+      em.placeholder = l.email; pw.placeholder = l.pw; em.setAttribute('aria-label', l.email); pw.setAttribute('aria-label', l.pw);
+      ltab.setAttribute('aria-label', s ? l.account : l.login);
+    };
+    const setOpen = (want) => {
+      warm(); open = want; ltab.setAttribute('aria-expanded', String(want)); clearTimeout(timer);
+      if (want) {
+        srchClose(); paint(); msg.textContent = '';
+        lgn.classList.add('is-moving'); void page.offsetWidth;          // 올려 둔 자리에서 출발
+        lgn.classList.add('is-down');
+        timer = setTimeout(() => { lgn.classList.add('is-open'); (em.hidden ? btn : em).focus({ preventScroll: true }); }, still.matches ? 0 : OPEN_MS);
+      } else {
+        if (lgn.contains(document.activeElement)) ltab.focus({ preventScroll: true });
+        lgn.classList.remove('is-open', 'is-down');
+        timer = setTimeout(() => lgn.classList.remove('is-moving'), still.matches ? 0 : CLOSE_MS);
+      }
+    };
+    lgnClose = () => { if (open) setOpen(false); };
+    paint();
+    ltab.addEventListener('click', () => setOpen(!open));
+    ltab.addEventListener('pointerenter', warm); ltab.addEventListener('focus', warm);
+    addEventListener('load', () => setTimeout(warm, 1800));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
+    document.addEventListener('pointerdown', (e) => {
+      if (open && !e.target.closest('.lgn__hit, .lgn__form, .lgn__tab')) setOpen(false);
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const l = L();
+      if (R.auth.get()) { busy = true; await R.auth.signOut(); busy = false; paint(); msg.textContent = l.out; em.focus({ preventScroll: true }); return; }
+      if (!em.value.trim()) { em.focus(); return; }
+      if (!pw.value) { pw.focus(); return; }
+      busy = true; btn.disabled = true; msg.textContent = l.wait;
+      try {
+        await R.auth.signIn(em.value.trim(), pw.value);
+        pw.value = ''; paint(); msg.textContent = l.ok; btn.focus({ preventScroll: true });
+      } catch (err) {
+        msg.textContent = err.status === 400 && err.code !== 'email_not_confirmed' ? l.bad : l.err;
+        pw.focus(); pw.select();
+      } finally { busy = false; btn.disabled = false; }
+    });
   }
 
   /* ---------- 카드 지역 이름 칸이 테두리 안에 들어가게 글씨 크기 맞춤 ---------- */

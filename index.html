@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Homemade+Apple&family=Figtree:wght@300&family=Noto+Sans+KR:wght@300&family=Noto+Sans+JP:wght@300&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=38">
+<link rel="stylesheet" href="/assets/css/home.css?v=39">
 </head>
 <body class="home" data-page="home">
 
@@ -31,6 +31,24 @@
       <button class="srch__go" type="submit" data-srch-go></button>
     </form>
     <button class="srch__tab" type="button" aria-controls="srch-form" aria-expanded="false" data-srch-tab></button>
+  </div>
+</div>
+
+<!-- 로그인 = 노란 검색 탭 옆 빨간 탭 → 누르면 노트 종이가 내려와 로그인 칸이 됨 (사장님 지시 2026-12-18 "노란 포스티잇 옆에 로그인 페이지" · 받은 사진 PC · 모바일 따로 · tools/make_login_frames.py · home.js)
+     관리자 로그인 (Supabase Auth · rm.js auth) — 관리자 페이지는 아직 없음 -->
+<div class="lgn" data-lgn>
+  <div class="lgn__in">
+    <span class="lgn__f lgn__f--tab" aria-hidden="true"></span><span class="lgn__f lgn__f--page" aria-hidden="true"></span>
+    <span class="lgn__hit" aria-hidden="true"></span>
+    <form class="lgn__form" id="lgn-form" method="post" novalidate>
+      <span class="lgn__title" aria-hidden="true" data-lgn-title>Sign in</span>
+      <input class="lgn__field lgn__field--email" type="email" name="email" autocomplete="username" spellcheck="false" data-lgn-email>
+      <span class="lgn__who" data-lgn-who hidden></span>
+      <input class="lgn__field lgn__field--pw" type="password" name="password" autocomplete="current-password" data-lgn-pw>
+      <button class="lgn__go" type="submit" data-lgn-go></button>
+      <p class="lgn__msg" role="status" aria-live="polite" data-lgn-msg></p>
+    </form>
+    <button class="lgn__tab" type="button" aria-controls="lgn-form" aria-expanded="false" data-lgn-tab></button>
   </div>
 </div>
 
@@ -157,7 +175,7 @@
   </section>
 </div>
 
-<script src="/assets/js/rm.js?v=2"></script>
-<script src="/assets/js/home.js?v=15"></script>
+<script src="/assets/js/rm.js?v=3"></script>
+<script src="/assets/js/home.js?v=16"></script>
 </body>
 </html>
