@@ -36,7 +36,7 @@
   R.onLang(drawLang);
 
   /* ---------- 검색 탭 (사장님 지시 2026-12-18 "누르면 내려오게") ----------
-     맨 위 노란 탭을 누르면 1 → 2 → 3 → 4 → 5 장이 스톱모션으로 뚝뚝 바뀌며 천이 내려와 검색 칸이 됨 (한 장 160ms · 처음 110ms → "조금만 더 느리게" 사장님 지시 2026-12-18)
+     맨 위 노란 탭을 누르면 1 → 2 → 3 → 4 → 5 장이 스톱모션으로 뚝뚝 바뀌며 천이 내려와 검색 칸이 됨 (한 장 140ms · 처음 110ms → "조금만 더 느리게" 160ms → "0.14초로" 사장님 지시 2026-12-18)
      다시 탭(이제 종이 아래) · Esc · 바깥을 누르면 거꾸로 올라감 · 움직임 줄이기 설정이면 바로 펼치고 접음 */
   const srch = $('[data-srch]');
   if (srch) {
@@ -48,7 +48,7 @@
     const run = () => {
       if (f === goal) { if (f === 5) q.focus({ preventScroll: true }); return; }
       set(still.matches ? goal : f + (goal > f ? 1 : -1));
-      timer = setTimeout(run, 160);
+      timer = setTimeout(run, 140);
     };
     const go = (open) => {
       warm(); goal = open ? 5 : 1; tab.setAttribute('aria-expanded', String(open));
