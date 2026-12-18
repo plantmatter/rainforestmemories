@@ -95,8 +95,9 @@ p, h1 { margin: 0; }
   background: url(/assets/img/band-olive-bot.webp?v=1) center top / cover no-repeat;
   filter: drop-shadow(0 -2px 3px rgba(20, 26, 16, .25));
 }
-.band--bot .band__in { opacity: .9; font: 300 10px/1 var(--pm-font); letter-spacing: .14em; }
-.band--bot .band__lang { opacity: 1; } /* 카피라이트와 같은 진하기 */
+.band--bot .band__in { color: #fff; font: 400 15px/1 var(--script); letter-spacing: .01em; text-transform: none; }   /* 흰색 손글씨 (사장님 지시 2026-12-18 · 위 손글씨 줄과 같은 글꼴) */
+.band--bot .band__lang { opacity: 1; font: inherit; letter-spacing: inherit; } /* 카피라이트와 같은 글씨 · 진하기 */
+.band--bot .band__lang svg { stroke-width: 1.5; }
 
 /* ---------- 종이 판 ---------- */
 /* 종이 = 오래된 카드 종이 (사장님 지시 2026-12-18 · tools/make_main_paper.py) — 꽉 채우려 하지 말고 확대해서, 빈 곳이 안 보이게
@@ -211,7 +212,7 @@ p, h1 { margin: 0; }
   .band--bot::before { top: calc(-1 * max(4.96vw, 32px)); } /* 좁은 화면은 그림이 높이에 맞춰져 찢긴 면 = 32px */
   .drawer__panel { width: calc(100% - 16px); padding: 0 24px 0 calc(24px + max(9vw - 1px, 5.3vh)); } /* 왼쪽에 찢긴 면이 보이게 조금 덜 덮음 */
   .drawer__head { height: 72px; }
-  .band--bot .band__in { flex-direction: column; justify-content: center; gap: 8px; height: 76px; }
+  .band--bot .band__in { flex-direction: column; justify-content: center; gap: 8px; height: 76px; font-size: 13px; }
 
   .art { width: calc(600 * var(--u)); }
   .paper .art { height: calc(796 * var(--u)); }

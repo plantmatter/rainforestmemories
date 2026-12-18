@@ -19,7 +19,8 @@
 - 언어는 `?lang=` → 기기에 기억(`rm-lang`) → 브라우저 언어 순 · 상단 메뉴(Expeditions · Plants · About)와 작은 영어 라벨은 세 언어 모두 영어
 - **언어 설정 = plantmatter.kr 처럼** (사장님 지시 2026-12-18): 아래 띠 오른쪽 지금 언어 'READ IN ENGLISH ›' → 누르면 오른쪽에서 창(언어 설정 · 한국어/English/日本語 고르기 · [적용하기]) — home.js `LT` · `setDrawer` · rm.js `setLang`
   위 띠의 KO · EN · JA 버튼은 없앰 · 버튼 글씨는 세 언어 모두 영어 (Read in Korean · English · Japanese) · 창 안 글씨는 그 언어로
-  **아래 띠 · 언어 설정 창 글꼴과 크기도 plantmatter.kr 과 같게** (Figtree + Noto Sans KR/JP 300 · 아래 띠 10px · 창 제목 20px · 안내 14px · 고르기 16px · 버튼 15px · 창 폭 560px · home.css `--pm-font`)
+  **언어 설정 창 글꼴과 크기는 plantmatter.kr 과 같게** (Figtree + Noto Sans KR/JP 300 · 창 제목 20px · 안내 14px · 고르기 16px · 버튼 15px · 창 폭 560px · home.css `--pm-font`)
+  **아래 띠 글씨('© Gecko in the Library' · 'Read in …') = 흰색 손글씨** (사장님 지시 2026-12-18 "흰색 손글씨채로 변경" — 위 손글씨 줄과 같은 Homemade Apple · PC 15px · 모바일 13px · 대문자 · 넓은 자간 없음)
   **언어 설정 창 = 찢긴 종이** (사장님 지시 2026-12-18 · 받은 종이 사진 → tools/make_drawer_paper.py → assets/img/drawer-paper.webp): 사진 위쪽 찢긴 면(접힌 귀퉁이 포함)을 창 왼쪽으로 돌려 세움 · 위 · 아래 · 오른쪽은 화면 밖으로 이어짐 · 비율 유지(cover · 위쪽 기준) · 왼쪽 여백 = 찢긴 면 깊이만큼 더 · 모바일은 왼쪽 16px 덜 덮어 찢긴 면이 보이게 · 종이 색 · 결은 사진 그대로
   지금 메인 화면은 글이 영어 포스터라 언어를 바꿔도 달라지는 곳이 거의 없음 — 다른 페이지를 다시 만들면 거기서 쓰임
 
