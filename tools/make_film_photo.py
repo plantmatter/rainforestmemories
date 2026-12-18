@@ -1,10 +1,12 @@
-"""사진 판 사진 = 필름 사진처럼 (사장님 지시 2026-12-18 "필름 사진처럼 바꿔줘봐" → 시안 두 개 중 "2번" = 쿨 톤).
+"""사진 판 사진 = 필름 사진처럼 (사장님 지시 2026-12-18 "필름 사진처럼 바꿔줘봐" → 쿨(2번)을 적용했다가 "1번 사진으로 적용" = 웜 톤).
 
-  python3 tools/make_film_photo.py <원본 사진.jpg> assets/img/home-photo.jpg
+  python3 tools/make_film_photo.py <원본 사진.jpg> assets/img/home-photo.jpg          # 웜 (지금 사이트)
+  python3 tools/make_film_photo.py <원본 사진.jpg> assets/img/home-photo.jpg cool     # 쿨 (2번 시안)
 
 - 원본(필름 효과 없는 사진)에 한 번만 적용 — 이미 바꾼 home-photo.jpg 에 다시 돌리면 효과가 겹침
-- 순서: 노출 +0.5 스톱 → 밝은 잎 가장자리 붉은 번짐(하레이션) → 살짝 퍼지는 빛 · 부드러움
-  → 필름 색(녹색은 청록 쪽 · 채도 88%) → 들린 검정 · 부드러운 어깨 톤 커브 → 그늘 청록 · 밝은 곳 거의 무채
+- 순서: 노출 올림 → 밝은 잎 가장자리 붉은 번짐(하레이션) → 살짝 퍼지는 빛 · 부드러움
+  → 필름 색 → 들린 검정 · 부드러운 어깨 톤 커브 → 그늘 · 밝은 곳 색 나눔
+  웜 = 녹색은 올리브 · 노랑 쪽, 밝은 곳 따뜻하게 / 쿨 = 녹색은 청록 쪽, 그늘 청록
   → 아주 약한 색수차 → 가장자리 어둡게 → 필름 입자(중간톤 · 그늘에서 더 보임)
 - 입자는 시드 고정이라 같은 원본이면 늘 같은 결과 · 번짐 반경은 2000px 폭 기준으로 크기에 맞춤
 - EXIF(위치 정보 포함)는 저장하지 않음 · 색 프로필(sRGB)만 원본에서 이어 붙임
@@ -15,6 +17,15 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.interpolate import PchipInterpolator
+
+WARM = dict(
+    ev=0.55, halo_th=0.30, halo_col=(1.0, 0.32, 0.10), halo_amt=0.55, bloom=0.06,
+    mat=[[0.90, 0.12, -0.02], [0.03, 0.93, 0.04], [0.04, 0.08, 0.88]], sat=0.86,
+    master=[(0, 0.065), (0.08, 0.13), (0.22, 0.27), (0.45, 0.48), (0.7, 0.72), (0.9, 0.88), (1, 0.95)],
+    r=[(0, 0.0), (0.25, 0.25), (0.6, 0.62), (1, 1.0)],
+    b=[(0, 0.035), (0.3, 0.3), (0.7, 0.68), (1, 0.95)],
+    sh=(-0.006, 0.010, 0.002), hl=(0.040, 0.016, -0.035),
+    vig=0.22, grain=0.030, gsize=1.0)
 
 COOL = dict(
     ev=0.5, halo_th=0.32, halo_col=(1.0, 0.40, 0.18), halo_amt=0.35, bloom=0.05,
@@ -115,7 +126,8 @@ if __name__ == '__main__':
     src_path, out_path = sys.argv[1], sys.argv[2]
     src = Image.open(src_path)
     x = np.asarray(src.convert('RGB')).astype(np.float32) / 255.0
-    im = Image.fromarray(develop(x, COOL, src.size[0] / 2000))
+    tone = {'warm': WARM, 'cool': COOL}[sys.argv[3] if len(sys.argv) > 3 else 'warm']
+    im = Image.fromarray(develop(x, tone, src.size[0] / 2000))
     kw = {'icc_profile': src.info['icc_profile']} if 'icc_profile' in src.info else {}
     im.save(out_path, quality=82, optimize=True, progressive=True, **kw)
     print(out_path, im.size)
