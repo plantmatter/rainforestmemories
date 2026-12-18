@@ -171,15 +171,22 @@ p, h1 { margin: 0; }
 .card {
   left: calc(310 * var(--u)); top: calc(196 * var(--u)); width: calc(580 * var(--cu)); height: calc(424 * var(--cu));
   display: block; text-decoration: none; color: var(--ink);
-  filter: drop-shadow(0 calc(3 * var(--cu)) calc(5 * var(--cu)) rgba(14, 20, 12, .42)) drop-shadow(0 calc(14 * var(--cu)) calc(22 * var(--cu)) rgba(14, 20, 12, .25));
   transform: rotate(-2.2deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;   /* 한 장으로 그린 뒤 돌림 — 9조각 경계에 실선이 안 생기게 */
 }
 .card:hover { transform: translateY(calc(-3 * var(--cu))) rotate(-2.5deg); }
+/* 그림자 = 직접 그린 한 장 (tools/make_note_paper.py → card-note-shade.webp · 사장님 지시 2026-12-18 "너무 작위적이니까 다시")
+   위 접착 띠는 얇은 선만 · 아래로 갈수록 들떠 넓고 옅게 · 말린 귀퉁이 밑이 가장 부드럽게 — 여백(왼 24 · 위 16 · 오른 40 · 아래 48 cu)은 도구와 같게 */
+.card::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(-24 * var(--cu)); top: calc(-16 * var(--cu)); width: calc(644 * var(--cu)); height: calc(488 * var(--cu));
+  background: url(/assets/img/card-note-shade.webp?v=1) 0 0 / 100% 100% no-repeat;
+}
 /* 종이 = 포스트잇 사진 (tools/make_note_paper.py) · 9조각: 말린 오른쪽 아래 귀퉁이는 비율 그대로(그림 1050 → 카드 580 = 0.552배), 가운데만 늘어남 */
 .card__paper {
   position: absolute; inset: 0; overflow: hidden;
   border-style: solid; border-width: 0;
-  border-image: url(/assets/img/card-note.webp?v=1) 14 370 64 14 fill / calc(7.7 * var(--cu)) calc(204.2 * var(--cu)) calc(35.3 * var(--cu)) calc(7.7 * var(--cu)) stretch;
+  border-image: url(/assets/img/card-note.webp?v=2) 14 370 64 14 fill / calc(7.7 * var(--cu)) calc(204.2 * var(--cu)) calc(35.3 * var(--cu)) calc(7.7 * var(--cu)) stretch;
 }
 .card__paper > * { position: absolute; }
 
