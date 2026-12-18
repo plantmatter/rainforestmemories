@@ -93,8 +93,13 @@ p, h1 { margin: 0; }
 
 /* ---------- 종이 판 ---------- */
 /* 종이 = 오래된 카드 종이 (사장님 지시 2026-12-18 · tools/make_main_paper.py) — 꽉 채우려 하지 말고 확대해서, 빈 곳이 안 보이게
-   카드 둘레 80px 를 잘라 낸 안쪽 종이를 비율 그대로 확대해 덮음(cover) */
-.paper { position: relative; overflow: hidden; background: #efe0c7 url(/assets/img/main-paper.webp?v=2) center / cover; }
+   카드 안쪽 종이를 비율 그대로 확대해 덮음(cover) · 아래 끝 = 카드의 실제 가장자리(바랜 띠 · 갈색 선)를 맞춤 ("종이 질감이 살아있게")
+   바탕색은 맨 아래 6px 를 비워 카드 끝의 부드러운 빠짐이 크림색에 묻히지 않게 */
+.paper {
+  position: relative; overflow: hidden;
+  background: url(/assets/img/main-paper.webp?v=3) center bottom / cover no-repeat,
+    linear-gradient(#efe0c7, #efe0c7) top / 100% calc(100% - 6px) no-repeat;
+}
 .art { position: relative; width: calc(1200 * var(--u)); height: calc(800 * var(--u)); margin: 0 auto; }
 .paper .art { color: var(--ink); height: calc(912 * var(--u)); }
 .art > * { position: absolute; }
@@ -152,6 +157,9 @@ p, h1 { margin: 0; }
 
 /* ---------- 사진 판 ---------- */
 .photo { position: relative; overflow: hidden; background: #3a4a35; }
+/* 종이 판 끝이 사진 위에 얹힌 듯 옅은 그림자 (사장님 지시 2026-12-18 · 종이 마감) */
+.photo::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: max(8px, calc(14 * var(--u))); z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(12, 16, 10, .42), rgba(12, 16, 10, 0)); }
 .photo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; }   /* 사진을 못 불러와도 대체 글씨가 보이지 않게 */
 .art--photo { --cu: var(--u); }
 
