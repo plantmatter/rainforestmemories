@@ -1,6 +1,6 @@
 /* Rainforest Memories — 메인 화면 (포스터)
    · 숫자 줄: 공개된 탐사 수 · 기록한 식물 수 (DB)
-   · 크림색 카드: 가장 최근 탐사로 이어짐 — 지역 모양(지도) · 지역 이름 두 줄
+   · 크림색 카드 'The Field Journal': 가장 최근 탐사로 이어짐 — 세계 지도 (지역 이름은 넣지 않음 · 사장님 지시 2026-12-18)
    · 스크롤을 내리면 구겨진 카드가 순서대로 펴짐 (받은 사진 다섯 장 · 글씨는 SVG filter 로 주름을 따라 휨) */
 (() => {
   const R = window.RM;
@@ -138,18 +138,6 @@
     });
   }
 
-  /* ---------- 카드 지역 이름 칸이 테두리 안에 들어가게 글씨 크기 맞춤 ---------- */
-  const fitCap = () => {
-    const cap = $('[data-card-cap]'); if (!cap) return;
-    cap.style.removeProperty('--cap');
-    const base = parseFloat(getComputedStyle(cap).getPropertyValue('--cap')) || 13.5;
-    let size = base;
-    cap.style.setProperty('--cap', size);
-    const room = cap.clientWidth;
-    const wide = () => Math.max(...[...cap.children].map((s) => s.scrollWidth));
-    while (size > 9 && wide() > room + .5) { size -= .25; cap.style.setProperty('--cap', size); }
-  };
-
   /* ---------- 스크롤을 내리면 구겨진 카드가 순서대로 펴짐 (사장님 지시 2026-12-18 "반대로 구겨진거에서 펴지게") ----------
      카드 가운데가 화면 맨 아래(100%)에 왔을 때부터 4(가장 구겨짐) → 3 → 2 → 1 → 카드 가운데가 화면 60% 높이에 오면 0(다 펴짐)
      (사장님 지시 2026-12-18 "여기서 다 펴지게" — 사진 판이 화면을 채우고 카드가 가운데쯤 보일 때는 이미 펴져 있게)
@@ -182,26 +170,19 @@
 
   /* ---------- 숫자 · 최근 탐사 ---------- */
   const setCount = (k, n) => { const el = $(`[data-count="${k}"]`); if (el) el.textContent = String(n); };
-  R.db('expeditions?select=id,region,region_shape,start_date&visible=eq.true&order=start_date.desc')
+  R.db('expeditions?select=id,region,start_date&visible=eq.true&order=start_date.desc')
     .then((rows) => {
       setCount('exp', rows.length);
       const x = rows[0]; if (!x) return;
       const card = $('[data-card]');
       card.href = `/expedition/?id=${encodeURIComponent(x.id)}`;
       const region = (x.region && (x.region.en || x.region.ko)) || '';
-      const parts = region.split(',').map((s) => s.trim()).filter(Boolean);
-      const lines = parts.length > 1 ? [`${parts[0]},`, parts.slice(1).join(', ')] : [parts[0] || 'Field notes', R.fmtDate(x.start_date)];
-      $('[data-card-cap]').innerHTML = lines.map((s) => `<span>${R.esc(s)}</span>`).join('');
-      card.querySelector('.sr').textContent = `The Field Journal — ${region}`;
-      const map = $('[data-card-map]');
-      if (x.region_shape) { map.dataset.map = x.region_shape; R.fillMaps(card); } else map.classList.add('is-logo');
-      fitCap();
+      if (region) card.querySelector('.sr').textContent = `The Field Journal — ${region}`;   // 화면 읽기용으로만
     })
-    .catch(() => { setCount('exp', 0); $('[data-card-map]').classList.add('is-logo'); });
+    .catch(() => setCount('exp', 0));
   R.db('plants?select=id&visible=eq.true')
     .then((rows) => setCount('plants', rows.length))
     .catch(() => setCount('plants', 0));
 
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCap); else fitCap();
-  matchMedia('(max-width: 819px)').addEventListener('change', fitCap);
+  R.fillMaps($('[data-card]') || document);   // 카드 세계 지도 (DB 와 상관없이 늘 세계 지도)
 })();
