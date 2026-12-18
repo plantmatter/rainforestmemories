@@ -92,14 +92,9 @@ p, h1 { margin: 0; }
 .band--bot .band__lang { opacity: 1; } /* 카피라이트와 같은 진하기 */
 
 /* ---------- 종이 판 ---------- */
-/* 종이 = 오래된 카드 종이 (사장님 지시 2026-12-18 · tools/make_main_paper.py) — 바랜 가장자리 · 닳은 모서리까지 그대로
-   9조각(border-image 80): 네 귀퉁이 · 가장자리는 카드 비율 그대로(폭의 4.43%), 가운데만 화면에 맞춰 늘어남 · 둥근 귀퉁이 밖은 뒤의 숲 초록 */
-.paper { position: relative; overflow: hidden; isolation: isolate; }
-.paper::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border-style: solid; border-width: 0;
-  border-image: url(/assets/img/main-paper.webp?v=1) 80 fill / 4.43vw stretch;
-}
+/* 종이 = 오래된 카드 종이 (사장님 지시 2026-12-18 · tools/make_main_paper.py) — 꽉 채우려 하지 말고 확대해서, 빈 곳이 안 보이게
+   카드 둘레 80px 를 잘라 낸 안쪽 종이를 비율 그대로 확대해 덮음(cover) */
+.paper { position: relative; overflow: hidden; background: #efe0c7 url(/assets/img/main-paper.webp?v=2) center / cover; }
 .art { position: relative; width: calc(1200 * var(--u)); height: calc(800 * var(--u)); margin: 0 auto; }
 .paper .art { color: var(--ink); height: calc(912 * var(--u)); }
 .art > * { position: absolute; }

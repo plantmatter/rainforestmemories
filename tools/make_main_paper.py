@@ -2,8 +2,9 @@
 
   python3 tools/make_main_paper.py <카드.webp> assets/img/main-paper.webp
 
-- 카드 둘레(바랜 노란 가장자리 · 닳은 모서리 · 둥근 귀퉁이)까지 그대로 — 바깥 투명한 곳만 잘라 냄
-- 색 · 결은 손대지 않음 · 화면에서는 home.css .paper::before 가 9조각(border-image 80)으로 붙임
+- 꽉 채우려 하지 말고 확대해서 — 빈 곳(투명 바깥 · 둥근 귀퉁이)이 안 보이게 (사장님 지시 2026-12-18)
+  → 카드 둘레 80px(바랜 가장자리 · 닳은 귀퉁이 · 둥근 귀퉁이)를 잘라 낸 안쪽 종이만 씀
+- 색 · 결은 손대지 않음 · 화면에서는 home.css .paper 가 비율 그대로 확대해 꽉 채움(cover)
 """
 import sys
 import numpy as np
@@ -13,9 +14,10 @@ src, out = sys.argv[1], sys.argv[2]
 im = Image.open(src).convert('RGBA')
 A = np.asarray(im)[:, :, 3]
 ys, xs = np.where(A > 8)
-box = (int(xs.min()) - 2, int(ys.min()) - 2, int(xs.max()) + 3, int(ys.max()) + 3)
+IN = 80  # 이만큼 안쪽부터는 바랜 색 · 닳은 자국 없음 (가장자리 색 차이가 결의 잡음 수준)
+box = (int(xs.min()) - 2 + IN, int(ys.min()) - 2 + IN, int(xs.max()) + 3 - IN, int(ys.max()) + 3 - IN)
 im = im.crop(box)
-R = np.asarray(im)[:, :, 3]
-assert R[80:-80, 80:-80].min() == 255, '카드 안쪽에 빈 곳이 있음'
+assert np.asarray(im)[:, :, 3].min() == 255, '잘라 낸 안쪽에 빈 곳이 있음'
+im = im.convert('RGB')
 print('box', box, 'size', im.size)
 im.save(out, 'WEBP', quality=88, method=6)
