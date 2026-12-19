@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Homemade+Apple&family=Figtree:wght@300&family=Noto+Sans+KR:wght@300&family=Noto+Sans+JP:wght@300&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=53">
+<link rel="stylesheet" href="/assets/css/home.css?v=54">
 </head>
 <body class="home" data-page="home">
 
@@ -151,7 +151,7 @@
   <!-- 명함 케이스 (사장님 지시 2026-12-19 "이거는 어디로 배치할까?" → 카드 옆 · "크기 좀 더 있게" → "요거로 변경" = 받은 투명 배경 판 'gecko-case-transparent') — 케이스는 그 자리 · 꼭지와 명함만 움직임
        케이스를 누르면 명함이 나오고, 명함을 누르면 앞면 ↔ 연락처 면 · [크게 보기] (home.css .nc · home.js 명함) · 연락처는 그림으로만 (글자로 따로 넣지 않음)
        자리 = 페이지(main) 기준 포스터 단위 (home.css .namecard --nx · --ny · --nw) — 종이 판 · 사진 판 어디에든 걸쳐 둘 수 있음 -->
-  <div class="namecard namecard--photo">
+  <div class="namecard namecard--photo namecard--hint-end">
     <div class="nc" data-side="0" role="group" data-nc>
       <div class="nc__desk">
         <button type="button" class="nc__cover" aria-expanded="false" aria-controls="gecko-card"></button>
