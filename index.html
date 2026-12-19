@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Serif:opsz,wdth,wght@8..144,50..100,300..500&family=Homemade+Apple&family=Figtree:wght@300&family=Noto+Sans+KR:wght@300&family=Noto+Sans+JP:wght@300&display=swap">
-<link rel="stylesheet" href="/assets/css/home.css?v=51">
+<link rel="stylesheet" href="/assets/css/home.css?v=52">
 </head>
 <body class="home" data-page="home">
 
@@ -115,6 +115,25 @@
           <span class="sr">The Field Journal — latest expedition</span>
         </span>
       </a>
+      <!-- 명함 케이스 (사장님 지시 2026-12-19 "이거는 어디로 배치할까?" → 카드 옆 · "크기 좀 더 있게") — 받은 '책방의 게코 · 철제 명함 케이스' 파일 · 배경은 안 씀
+           케이스를 누르면 명함이 나오고, 명함을 누르면 앞면 ↔ 연락처 면 · [크게 보기] (home.css .nc · home.js 명함) · 연락처는 그림으로만 (글자로 따로 넣지 않음) -->
+      <div class="namecard">
+        <div class="nc" data-side="0" role="group" data-nc>
+          <div class="nc__desk">
+            <button type="button" class="nc__cover" aria-expanded="false" aria-controls="gecko-card"></button>
+            <div class="nc__outlet">
+              <div class="nc__card" id="gecko-card" hidden>
+                <div class="nc__face"><button type="button" class="nc__flip"></button></div>
+              </div>
+            </div>
+            <div class="nc__hint" aria-live="polite"><span></span><button type="button" data-turn hidden></button><button type="button" data-zoom hidden aria-haspopup="dialog"></button></div>
+          </div>
+          <dialog class="nc__reader">
+            <button class="nc__large" type="button"></button>
+            <div class="nc__controls"><button type="button" data-other></button><button type="button" data-dismiss></button></div>
+          </dialog>
+        </div>
+      </div>
       <!-- 구겨진 종이 위 글씨가 주름을 따라 휘게 (crumple-map-1~4.png · tools/make_card_sheets.py · 밀리는 거리 = scale × 카드 가로) -->
       <svg class="fx" aria-hidden="true" focusable="false">
       <filter id="crumple-1" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
@@ -183,6 +202,6 @@
 </div>
 
 <script src="/assets/js/rm.js?v=4"></script>
-<script src="/assets/js/home.js?v=20"></script>
+<script src="/assets/js/home.js?v=21"></script>
 </body>
 </html>

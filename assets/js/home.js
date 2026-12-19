@@ -248,6 +248,108 @@
     update();
   }
 
+  /* ---------- 명함 케이스 (사장님 지시 2026-12-19 "이거는 어디로 배치할까?" → 사진 판 카드 옆 · "크기 좀 더 있게") ----------
+     받은 '책방의 게코 · 철제 명함 케이스' 파일의 움직임 그대로 — 케이스를 누르면 명함이 아래로 나옴 (닫혀 있을 때는 판이 조금 크게 · 나오면 원래 크기)
+     다시 케이스를 누르거나 Esc = 명함이 들어감 (연락처 면이면 먼저 앞면으로 뒤집고) · 명함 · [연락처 보기] = 뒤집기 · [크게 보기] = 화면 가운데 큰 명함
+     **스톱모션 한 장 0.14초** (검색 · 로그인과 같게) · 움직임 줄이기 설정이면 바로 · 그림은 화면 가까이 오면 받음 */
+  const nc = $('[data-nc]');
+  if (nc) {
+    const NC = {
+      ko: { group: '책방의 게코 명함 케이스', hint: '케이스를 눌러 명함을 꺼내세요', take: '명함 꺼내기', put: '명함 넣기', front: '책방의 게코 명함 앞면 · 눌러서 연락처 보기', back: '연락처 면 · 눌러서 앞면 보기',
+        toFront: '명함 앞면 보기', contact: '연락처 보기', seeFront: '앞면 보기', zoom: '크게 보기', reader: '명함 크게 보기', close: '닫기' },
+      en: { group: 'Gecko in the Library business card case', hint: 'Tap the case to take out the card', take: 'Take out the card', put: 'Put the card back', front: 'Gecko in the Library card, front · tap to see contact details', back: 'Contact side · tap to see the front',
+        toFront: 'See the front of the card', contact: 'See contact', seeFront: 'See front', zoom: 'View larger', reader: 'Business card, larger', close: 'Close' },
+      ja: { group: 'Gecko in the Library 名刺ケース', hint: 'ケースを押して名刺を取り出してください', take: '名刺を取り出す', put: '名刺をしまう', front: 'Gecko in the Library 名刺の表面・押すと連絡先', back: '連絡先の面・押すと表面',
+        toFront: '名刺の表面を見る', contact: '連絡先を見る', seeFront: '表面を見る', zoom: '大きく見る', reader: '名刺を大きく見る', close: '閉じる' },
+    };
+    const T = () => NC[R.lang] || NC.en;
+    const q = (s) => nc.querySelector(s);
+    const cover = q('.nc__cover'); const card = q('.nc__card'); const flip = q('.nc__flip'); const reader = q('.nc__reader'); const large = q('.nc__large');
+    const zoom = q('[data-zoom]'); const other = q('[data-other]'); const turn = q('[data-turn]'); const dismiss = q('[data-dismiss]'); const hint = q('.nc__hint span');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const STEP = 140;   // 한 장 0.14초
+    let pos = 0; let side = 0; let timer = 0; let target = false; let turning = false;
+    // 장면 0(들어 있음) ~ 4(다 나옴): [명함이 나온 정도 %, 케이스 기울기, 케이스 크기, 명함 기울기] — 꺼낼 때 · 넣을 때 다름
+    const OUT = [[0, 0, 0, 0], [10, 0, .985, 0], [40, -.3, 1, 1], [85, -.6, 1, .4], [105.5, 0, 1, 0]];
+    const BACK = [[0, 0, 1, 0], [15, .15, 1, -.4], [51, .55, 1, -.6], [90, .35, .991, 0], OUT[4]];
+    const prop = (k, v) => nc.style.setProperty(`--${k}`, v);
+    const words = () => {
+      const t = T();
+      nc.setAttribute('aria-label', t.group); reader.setAttribute('aria-label', t.reader);
+      cover.setAttribute('aria-label', target ? t.put : t.take);
+      flip.setAttribute('aria-label', side ? t.toFront : t.front);
+      large.setAttribute('aria-label', side ? t.back : t.front);
+      other.textContent = side ? t.seeFront : t.contact; turn.textContent = side ? t.seeFront : t.contact;
+      zoom.textContent = t.zoom; dismiss.textContent = t.close;
+      if (!nc.hasAttribute('data-moving')) hint.textContent = pos ? '' : t.hint;
+    };
+    const pose = (i) => {
+      const [rise, lean, depth, tilt] = (target ? OUT : BACK)[i];
+      pos = i; card.hidden = i === 0;
+      prop('rise', `${rise}%`); prop('lean', `${lean}deg`); prop('tilt', `${tilt}deg`); prop('depth', depth || 1);
+      prop('push', i === 1 && target ? '2.7%' : i === 3 && !target ? '2.6%' : '0%');   // 꺼낼 때 · 넣을 때 위 꼭지가 눌림
+      const mix = 1 - rise / 105.5; prop('raise', `${10 * mix}%`); prop('zoom', 1 + 0.21 * mix);
+      prop('hint', i === 4 ? '43%' : '0%');
+    };
+    const face = (n, yaw = 0, light = 1) => {
+      side = n; nc.dataset.side = String(n);
+      prop('yaw', `${yaw}deg`); prop('luma', light);
+      words();
+    };
+    const state = (busy) => {
+      nc.toggleAttribute('data-moving', busy); card.inert = busy || pos !== 4;
+      zoom.hidden = turn.hidden = busy || pos !== 4;
+      cover.setAttribute('aria-expanded', String(target));
+      words();
+    };
+    const turnCard = (done, focus = false) => {   // 뒤집기 = 네 장 (옆으로 돌아가며 어두워졌다 반대 면)
+      if (turning || pos !== 4 || !target) return;
+      clearTimeout(timer); turning = true; state(true);
+      const s = side; const sign = s ? -1 : 1;
+      const motions = [[s, 48, 0.93], [s, 87, 0.66], [1 - s, -54, 0.87], [1 - s, 0, 1]];
+      let f = reduced.matches ? 3 : 0;
+      const update = () => {
+        const [n, deg, l] = motions[f]; face(n, sign * deg, l);
+        if (++f < 4) { timer = setTimeout(update, STEP); return; }
+        turning = false; state(false);
+        if (done) done(); else if (focus) flip.focus({ preventScroll: true });
+      };
+      update();
+    };
+    const move = (want, focus = false) => {
+      if (!want && pos === 4 && side && !turning && !reduced.matches) { turnCard(() => move(false, focus)); return; }
+      clearTimeout(timer); turning = false; target = want; face(0); state(true);
+      const end = want ? 4 : 0;
+      const advance = () => {
+        if (pos !== end) pose(reduced.matches ? end : pos + Math.sign(end - pos));
+        if (pos !== end) { timer = setTimeout(advance, STEP); return; }
+        state(false);
+        if (focus) (want ? flip : cover).focus({ preventScroll: true });
+      };
+      advance();
+    };
+    cover.addEventListener('click', (e) => move(!target, e.detail === 0));
+    flip.addEventListener('click', (e) => turnCard(null, e.detail === 0));
+    turn.addEventListener('click', (e) => turnCard(null, e.detail === 0));
+    zoom.addEventListener('click', () => { if (pos === 4 && !turning) reader.showModal(); });
+    other.addEventListener('click', () => turnCard(null, false));
+    large.addEventListener('click', () => turnCard(null, false));
+    dismiss.addEventListener('click', () => reader.close());
+    reader.addEventListener('click', (e) => { if (e.target === reader) reader.close(); });
+    document.addEventListener('keydown', (e) => {
+      if (reader.open) { if (e.key === 'Escape') { e.preventDefault(); reader.close(); } return; }
+      if (e.key === 'Escape' && target) move(false, nc.contains(document.activeElement));
+    });
+    // 그림은 화면 가까이 오면 받음 (케이스 1MB · 앞면 0.6MB · 연락처 면 0.3MB)
+    const near = () => nc.classList.add('is-near');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { near(); io.disconnect(); } }, { rootMargin: '600px 0px' });
+      io.observe(nc);
+    } else near();
+    R.onLang(words);
+    pose(0); face(0); state(false);
+  }
+
   /* ---------- 숫자 · 최근 탐사 ---------- */
   const setCount = (k, n) => { const el = $(`[data-count="${k}"]`); if (el) el.textContent = String(n); };
   R.db('expeditions?select=id,region,start_date&visible=eq.true&order=start_date.desc')
