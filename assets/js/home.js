@@ -249,7 +249,7 @@
   }
 
   /* ---------- 명함 케이스 (사장님 지시 2026-12-19 "이거는 어디로 배치할까?" → 사진 판 카드 옆 · "크기 좀 더 있게") ----------
-     받은 '책방의 게코 · 철제 명함 케이스' 파일의 움직임 그대로 — 케이스를 누르면 명함이 아래로 나옴 (닫혀 있을 때는 판이 조금 크게 · 나오면 원래 크기)
+     받은 '책방의 게코 · 철제 명함 케이스' 투명 배경 판(gecko-case-transparent · "요거로 변경")의 움직임 그대로 — 케이스는 그 자리, 누르면 위 꼭지가 눌리고 명함만 아래로 나옴
      다시 케이스를 누르거나 Esc = 명함이 들어감 (연락처 면이면 먼저 앞면으로 뒤집고) · 명함 · [연락처 보기] = 뒤집기 · [크게 보기] = 화면 가운데 큰 명함
      **스톱모션 한 장 0.14초** (검색 · 로그인과 같게) · 움직임 줄이기 설정이면 바로 · 그림은 화면 가까이 오면 받음 */
   const nc = $('[data-nc]');
@@ -269,9 +269,9 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const STEP = 140;   // 한 장 0.14초
     let pos = 0; let side = 0; let timer = 0; let target = false; let turning = false;
-    // 장면 0(들어 있음) ~ 4(다 나옴): [명함이 나온 정도 %, 케이스 기울기, 케이스 크기, 명함 기울기] — 꺼낼 때 · 넣을 때 다름
-    const OUT = [[0, 0, 0, 0], [10, 0, .985, 0], [40, -.3, 1, 1], [85, -.6, 1, .4], [105.5, 0, 1, 0]];
-    const BACK = [[0, 0, 1, 0], [15, .15, 1, -.4], [51, .55, 1, -.6], [90, .35, .991, 0], OUT[4]];
+    // 장면 0(들어 있음) ~ 4(다 나옴): [명함이 나온 정도 %, 명함 기울기] — 꺼낼 때 · 넣을 때 다름 · 케이스는 움직이지 않음
+    const OUT = [[0, 0], [10, 0], [40, 1], [85, 0.4], [105.5, 0]];
+    const BACK = [[0, 0], [15, -0.4], [51, -0.6], [90, 0], OUT[4]];
     const prop = (k, v) => nc.style.setProperty(`--${k}`, v);
     const words = () => {
       const t = T();
@@ -284,11 +284,10 @@
       if (!nc.hasAttribute('data-moving')) hint.textContent = pos ? '' : t.hint;
     };
     const pose = (i) => {
-      const [rise, lean, depth, tilt] = (target ? OUT : BACK)[i];
-      pos = i; card.hidden = i === 0;
-      prop('rise', `${rise}%`); prop('lean', `${lean}deg`); prop('tilt', `${tilt}deg`); prop('depth', depth || 1);
+      const [rise, tilt] = (target ? OUT : BACK)[i];
+      pos = i; card.hidden = i === 0; nc.toggleAttribute('data-extended', i > 0);
+      prop('rise', `${rise}%`); prop('tilt', `${tilt}deg`);
       prop('push', i === 1 && target ? '2.7%' : i === 3 && !target ? '2.6%' : '0%');   // 꺼낼 때 · 넣을 때 위 꼭지가 눌림
-      const mix = 1 - rise / 105.5; prop('raise', `${10 * mix}%`); prop('zoom', 1 + 0.21 * mix);
       prop('hint', i === 4 ? '43%' : '0%');
     };
     const face = (n, yaw = 0, light = 1) => {
